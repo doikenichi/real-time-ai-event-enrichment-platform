@@ -10,6 +10,11 @@ for dir in "$workspace_dir" "$PWD" "/workspaces/*"; do
     || git config --global --add safe.directory "$dir"
 done
 
+# Named volumes are created as root; give them to the dev user. Docker also creates the missing
+# parents of a mount point as root, so fix those too (scripts/tests/test_devcontainer.py checks it).
+sudo chown "$(id -u):$(id -g)" ~/.cache ~/.config ~/.local ~/.local/share
+sudo chown -R "$(id -u):$(id -g)" ~/.claude ~/.codex ~/.cache/uv ~/.config/gh ~/.local/share/uv ~/.local/share/pnpm
+
 # The `lab` helper on the PATH (scripts/lab: start, test, watch, check, save, stop, finish)
 mkdir -p ~/.local/bin && ln -sf "$(pwd -P)/scripts/lab" ~/.local/bin/lab
 
@@ -20,6 +25,11 @@ sudo chown -R "$(id -u):$(id -g)" ~/.claude ~/.codex ~/.cache/uv ~/.local/share/
 #   .python-version → uv (and pyenv or mise on a host)
 #   .nvmrc          → nvm (installed by the node feature; also fnm or mise on a host)
 uv python install            # reads .python-version
+if [ -f pyproject.toml ]; then
+  # Select the managed runtime explicitly to replace environments from earlier setups.
+  workspace_python="$(uv python find --system)"
+  uv sync --all-packages --python "$workspace_python"
+fi
 source "${NVM_DIR:-/usr/local/share/nvm}/nvm.sh" && nvm install && nvm alias default "$(cat .nvmrc)"
 
 # CLI tools pinned to the versions checked on 2026-11-27 (bump them through a PR)
@@ -33,25 +43,12 @@ if [ -f pyproject.toml ]; then uv sync --all-packages; fi
 if [ -f pnpm-workspace.yaml ]; then pnpm install --frozen-lockfile; fi
 if [ -f .pre-commit-config.yaml ]; then uvx pre-commit install; fi
 
-# Set git email to the GitHub noreply address so commits never expose a private email.
-# Runs immediately if gh is already authenticated (e.g. on a container rebuild with a
-# persisted login volume); otherwise prints a one-liner to run after 'gh auth login'.
-if gh auth status &>/dev/null; then
-  noreply="$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"
-  git config --global user.email "$noreply"
-  echo "Git email set to $noreply"
-else
-  cat <<'HINT'
-After 'gh auth login', set your git email once with:
-  gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"' \
-    | xargs git config --global user.email
-HINT
-fi
+bash .devcontainer/git-identity.sh
 
 cat <<'MSG'
 
 Dev container ready. First time on this machine only:
-  gh auth login          # GitHub (then re-run the git email snippet above)
+  gh auth login          # GitHub, then: bash .devcontainer/git-identity.sh
   claude                 # Claude Code: sign in with your Claude subscription
   codex login            # Codex: Sign in with ChatGPT (or: codex login --device-auth)
 Logins are kept in Docker volumes on this machine and survive rebuilds.

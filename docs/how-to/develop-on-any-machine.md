@@ -21,7 +21,13 @@ gh auth login
 claude          # Claude subscription login
 codex login     # Sign in with ChatGPT (or: codex login --device-auth)
 ```
-Logins, the uv cache and the pnpm store live in Docker volumes on that machine, so they survive rebuilds. They are never committed and never copied between machines.
+Then set the git identity for the repository (also done on each attach, if it is missing):
+```bash
+bash .devcontainer/git-identity.sh
+```
+It writes your name and GitHub noreply address to `.git/config`, which stays with the project folder.
+
+Logins (GitHub, Claude Code, Codex), uv-managed Python, the uv cache and the pnpm store live in Docker volumes on that machine, so they survive rebuilds.
 
 ## Switching machines
 Commit and push on one machine, pull on the other. That's all: the container definition is in git, so both machines get the same tools and versions.
@@ -40,12 +46,14 @@ The same `.devcontainer/` opens in a browser through GitHub Codespaces. Personal
   - Why uv instead of pyenv: uv installs prebuilt Python builds in seconds and reads the same `.python-version` file, while pyenv compiles Python from source. Install pyenv only on a host where you won't use the container.
 - **Upgrading a runtime** is a one-line PR: change `.nvmrc` (and the node feature version) or `.python-version`, rebuild the container, and let CI prove it.
 - **Docker-in-Docker,** not docker-outside-of-docker: Testcontainers, Compose bind mounts and kind clusters behave the same on every host, at the cost of a separate image cache inside the container (kept in a volume).
-- **`post-create.sh`:** installs Python 3.15 (from `.python-version`), the pinned CLIs, and the project dependencies once the workspaces exist.
+- **`post-create.sh`:** installs Python from `.python-version` and syncs the workspace's `.venv` against that runtime before setting up the other tools. The editor waits for setup to finish before loading the workspace.
 - Versions are pinned. Updating them is a PR, like any other change. See ADR-0011.
 
 ## Troubleshooting
 | Symptom | Fix |
 |---|---|
+| Ruff reports `ENOENT` for `.venv/bin/python` in an older container | Run **Dev Containers: Rebuild Container** to add the Python volume and repair the workspace environment |
+| `git commit` says `Author identity unknown` | Run `gh auth login`, then `bash .devcontainer/git-identity.sh` |
 | Docker commands fail inside the container | Rebuild the container; check Docker Desktop is running with enough memory |
 | `codex login` callback doesn't return | Use `codex login --device-auth` |
 | Disk filling up | `docker volume ls`, then remove old `dind-*`, cache or store volumes |

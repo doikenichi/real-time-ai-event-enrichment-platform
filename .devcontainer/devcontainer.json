@@ -13,16 +13,25 @@
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
 
-  // Logins and caches survive rebuilds on this machine (never committed, never shared between machines)
+  // Logins, caches, and managed Python survive rebuilds on this machine.
   "mounts": [
     "source=claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
     "source=codex-config-${devcontainerId},target=/home/vscode/.codex,type=volume",
+    "source=gh-config-${devcontainerId},target=/home/vscode/.config/gh,type=volume",
     "source=uv-cache-${devcontainerId},target=/home/vscode/.cache/uv,type=volume",
+    "source=uv-python-${devcontainerId},target=/home/vscode/.local/share/uv,type=volume",
     "source=pnpm-store-${devcontainerId},target=/home/vscode/.local/share/pnpm,type=volume"
   ],
 
+  // Claude Code keeps folder trust and account state in .claude.json, by default in the home folder,
+  // outside the volume. This moves it into ~/.claude, so you trust the workspace once per machine.
+  "containerEnv": { "CLAUDE_CONFIG_DIR": "/home/vscode/.claude" },
+
   "remoteUser": "vscode",
   "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "waitFor": "postCreateCommand",
+  // Fills in a missing git identity once you have run `gh auth login`
+  "postAttachCommand": "bash .devcontainer/git-identity.sh",
 
   // Dashboard, ingest-api, Grafana, Kafka UI; Codex's "Sign in with ChatGPT" callback
   "forwardPorts": [3000, 8000, 3001, 8080, 1455],
