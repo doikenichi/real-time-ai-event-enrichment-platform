@@ -14,7 +14,17 @@ Run `bash challenges/day-001/check-drill-c.sh`. **Expected:** `FAIL .github/rule
 Create `.github/rulesets/protect-main.json`. Use GitHub's REST API docs for creating a repository ruleset ([Create a repository ruleset](https://docs.github.com/en/rest/repos/rules#create-a-repository-ruleset)): the request body is exactly this file. It needs:
 - a `name`, `"target": "branch"` and `"enforcement": "active"`
 - `conditions.ref_name.include` with the special value for the default branch (search the docs page for `~DEFAULT_BRANCH`)
-- `rules`: the four types from step 1. The `pull_request` rule needs `parameters`; set 0 required approvals and require conversations to be resolved. The docs list the other parameters it needs.
+- `rules`: a list with **four separate objects**, one for each of these types: `pull_request`, `non_fast_forward`, `deletion` and `required_linear_history`.
+  - Three of them (`non_fast_forward`, `deletion`, `required_linear_history`) have only a `type`.
+  - Only `pull_request` also has `parameters`. Include every parameter the docs mark **Required** for it, with 0 required approvals and conversations that must be resolved.
+
+  The shape, using two *other* rule types (don't copy these into your file):
+  ```json
+  "rules": [
+    { "type": "required_signatures" },
+    { "type": "merge_queue", "parameters": { "...": "..." } }
+  ]
+  ```
 
 **Done when:** `bash challenges/day-001/check-drill-c.sh` → `All drill checks passed.` **Commit:** `lab save "main protection ruleset as code"`
 
