@@ -1,0 +1,5 @@
+DDIA edition: your file is the 1st edition (2017), but docs/READING.md uses 2nd edition numbering. Stream processing is chapter 11 in your file and chapter 12 in the reading map. I'll match by chapter title and point out the difference. If you have the 2nd edition, convert it into the same folder; otherwise I can update the map.
+Alex Xu: the two files look like the same book. It's also not the Machine Learning System Design Interview in your reading map, so I won't use one in place of the other.
+Not in the folder: that ML interview book, Lean Inception, The Design of Everyday Things, Node.js Design Patterns, Fluent Python and Architecture Patterns with Python.
+
+must run rclone config

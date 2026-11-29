@@ -20,6 +20,7 @@ build/
 
 # Node / TypeScript
 node_modules/
+.pnpm-store/
 .next/
 out/
 coverage/

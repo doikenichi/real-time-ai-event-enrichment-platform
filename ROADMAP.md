@@ -22,7 +22,7 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] `web/dashboard`: Next.js app with strict TypeScript and a first component test (vitest + Testing Library)
 - [x] Dev container (mentor-provided, ADR-0011): one `.devcontainer/` for every machine and Codespaces; host needs only git, Docker and an editor (`docs/how-to/develop-on-any-machine.md`)
 - [ ] Dev container as code: Dependabot for the `devcontainers` and `docker` ecosystems, a `devcontainer-lock.json`, and a CircleCI job that builds the container and runs a smoke test (`uv --version`, `pnpm --version`, `docker info`)
-- [ ] Shift left: pre-commit with ruff, mypy, eslint, tsc, gitleaks, hadolint
+- [ ] Shift left: pre-commit with ruff, mypy, oxlint, oxfmt, tsc, gitleaks, hadolint
 - [ ] Docker: multi-stage, non-root images for `ingest-api`, health checks
 - [ ] CircleCI: first pipeline (lint → unit tests), caching, test results (JUnit) stored as artifacts
 - [ ] Test results as data (ADR-0009): every runner writes JUnit for CircleCI plus CTRF JSON (pytest, Vitest, Playwright), stored as artifacts
@@ -59,7 +59,7 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] Dashboard: live event list over SSE, with reconnects
 - [ ] CircleCI: integration job on the `machine` executor
 - [ ] Dependency security: Dependabot alerts and security updates; `dependabot.yml` for uv, npm/pnpm, docker and github-actions; license allow-list check
-- [ ] SAST: CodeQL (security-extended) for Python and TypeScript; Semgrep in CircleCI with a severity gate; ruff `S` rules and eslint security rules
+- [ ] SAST: CodeQL (security-extended) for Python and TypeScript; Semgrep in CircleCI with a severity gate; ruff `S` rules and Oxlint's security-relevant rules (ADR-0012)
 - [ ] The ruleset requires the CI checks to pass before merge
 - [ ] First NFR: a quality scenario with numbers for `POST /events` (spec and arc42 §10), and a k6 smoke test (TypeScript, thresholds) in `tests/perf/` run on every PR
 - [ ] Kafka throughput baseline: produce/consume perf tools, end-to-end latency and consumer lag

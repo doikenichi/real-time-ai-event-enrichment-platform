@@ -142,13 +142,13 @@ openspec validate add-service-health-probes --strict
 
 **1. Spec (≈3 min):** read `openspec/changes/add-dashboard-service-status/`, and add the scenario for an **"unknown"** state (before the first readiness result arrives).
 
-**2. Red (≈6 min):**
+**2. Red (≈6 min):** run `bash challenges/day-001/setup-b.sh`. It also upgrades to the latest releases and swaps ESLint for Oxlint and Oxfmt ([ADR-0012](../../docs/adr/0012-oxlint-and-oxfmt-for-typescript.md)). The core of what it does:
 
 ```bash
 printf 'packages:\n  - "web/*"\n' > pnpm-workspace.yaml
 pnpm create next-app@latest web/dashboard --ts --app --eslint --use-pnpm --no-tailwind --no-src-dir --import-alias "@/*" --yes   # --yes accepts the defaults for any newer prompts
 cd web/dashboard
-pnpm add -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom vite-tsconfig-paths
+pnpm add -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom
 cp -r ../../challenges/day-001/starter/web/dashboard/__tests__ .
 ```
 
@@ -165,7 +165,7 @@ Create `vitest.config.mts` as in the Next.js guide (`environment: 'jsdom'`), add
 **Done when:**
 
 ```bash
-cd web/dashboard && pnpm test --run && pnpm exec tsc --noEmit && pnpm lint
+cd web/dashboard && pnpm test --run && pnpm exec tsc --noEmit && pnpm lint && pnpm format:check
 openspec validate add-dashboard-service-status --strict
 ```
 
