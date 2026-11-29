@@ -11,15 +11,15 @@ Every weekday has **3 challenges** (A, B, C), each taking 10–20 minutes, at mo
 Every challenge follows **spec → test → code → docs**: an OpenSpec change with Given/When/Then scenarios, TDD (red → green → refactor), then updated UML/C4 diagrams, contracts and ADRs. The shared skills from [spec-driven-tdd-agent-skills](https://github.com/doikenichi/spec-driven-tdd-agent-skills) guide each step. Each challenge links to a book chapter from [docs/READING.md](docs/READING.md) (skill `reading-companion`). Security is secure-by-default from day 1 (skill `security-hardening`). Distributed-systems testing is a core thread (skill `distributed-event-testing`): every event-flow milestone includes its failure-mode tests. Non-functional quality (performance, resilience, accessibility) is tested from Phase 1 onward (skill `performance-and-nfr-testing`). Phases are guides, not deadlines. The mentor moves to the next milestone only once the current one is done.
 
 ## Phase 0 — Foundations (about 2 weeks)
-- [ ] Repo security baseline: a ruleset on `main` (PRs only, no force pushes or deletion, conversation resolution), linear history with rebase merges (keeps TDD commits), no merge commits, delete branches after merge, disable unused features
+- [ ] Repo security baseline: a ruleset on `main` (PRs only, no force pushes or deletion, conversation resolution), linear history with **rebase merges only** (keeps TDD commits; squash and merge commits off, in the ruleset's `allowed_merge_methods` too), delete branches after merge, disable unused features *(day 001: done except rebase-only, which is day 002, and unused features)*
 - [ ] `SECURITY.md` and private vulnerability reporting; review the secret scanning and push protection settings (with custom patterns)
 - [ ] `CODEOWNERS`, a PR template with a security checklist, issue templates (bug, feature, security hardening)
 - [ ] Spec-driven setup: `openspec init` (configured for Claude Code and Codex), first capability spec `event-ingest`
 - [ ] Contracts skeleton: `docs/contracts/openapi.yaml`, `asyncapi.yaml`, and the first JSON Schema
 - [ ] Monorepo tooling: uv workspace (Python), pnpm workspace (TypeScript), `.editorconfig`, Makefile or justfile tasks
-- [ ] `ingest-api`: async FastAPI app, `/healthz` and `/readyz`, `POST /events` with Pydantic v2 models, unit tests
+- [ ] `ingest-api`: async FastAPI app, `/livez` and `/readyz` (Kubernetes deprecated the combined `/healthz`), `POST /events` with Pydantic v2 models, unit tests *(day 001: probes; day 002: the `CameraDetection` model)*
 - [ ] Event schema v1 for the surveillance domain (`CameraDetection`, `CameraHeartbeat`, `Incident`) shared through JSON Schema; privacy rule: no identity fields in any schema
-- [ ] `web/dashboard`: Next.js app with strict TypeScript and a first component test (vitest + Testing Library)
+- [x] `web/dashboard`: Next.js app with strict TypeScript and a first component test (vitest + Testing Library) *(day 001)*
 - [x] Dev container (mentor-provided, ADR-0011): one `.devcontainer/` for every machine and Codespaces; host needs only git, Docker and an editor (`docs/how-to/develop-on-any-machine.md`)
 - [ ] Dev container as code: Dependabot for the `devcontainers` and `docker` ecosystems, a `devcontainer-lock.json`, and a CircleCI job that builds the container and runs a smoke test (`uv --version`, `pnpm --version`, `docker info`)
 - [ ] Shift left: pre-commit with ruff, mypy, oxlint, oxfmt, tsc, gitleaks, hadolint
@@ -27,7 +27,7 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] CircleCI: first pipeline (lint → unit tests), caching, test results (JUnit) stored as artifacts
 - [ ] Test results as data (ADR-0009): every runner writes JUnit for CircleCI plus CTRF JSON (pytest, Vitest, Playwright), stored as artifacts
 - [ ] Allure 3 report for every CircleCI run (all levels, BDD steps and attachments, categories for known failure types), stored as an artifact; history carried between runs
-- [ ] ADR-0005: monorepo layout and tooling
+- [x] ADR-0005: monorepo layout and tooling *(day 001)*
 - [ ] First exploratory session (EST ch. 3): charter and session sheet for `ingest-api` health and `POST /events`, varying input, state and environment; bugs become regression scenarios
 - [ ] Threat model v0: STRIDE for the ingest flow, plus a data-flow diagram in arc42 §11
 

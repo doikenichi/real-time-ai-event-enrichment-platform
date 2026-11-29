@@ -60,11 +60,16 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 | Downstream validation and reconciliation | *TBD (Phase 2)* |
 | Trace-based e2e test | *TBD (Phase 4)* |
 | Fault injection (Toxiproxy) | *TBD (Phase 5)* |
+| Regression test from a review finding (a spy proves liveness never calls dependencies) | `services/ingest-api/tests/test_health.py` (day 002) |
+| Schema validation that refuses unknown and identity fields | `services/ingest-api/src/ingest_api/events.py`, `docs/contracts/schemas/camera-detection.v1.json` (day 002) |
 
 ---
 
 ## Practice answers
 Write your drill answers here, newest first. The mentor reviews them in the next day's `REVIEW.md`.
+
+### Day 002 (full stack): an unknown field such as `face_embedding`: reject, ignore or strip?
+> *Your answer here.*
 
 ### Day 001 (QA/SDET): test strategy for a brand-new microservice with no tests
 > *Your answer here.*
@@ -94,6 +99,7 @@ Write your drill answers here, newest first. The mentor reviews them in the next
 - How would you explore an event-driven system that has no UI? (follow one event by correlation id, vary duplicates, order and faults, watch traces and topics)
 
 ### Full stack focus
+- A producer sends your API an event with a field your schema doesn't define, such as `face_embedding`. Reject, ignore or strip it? How do you decide, and how do you test it? *(Day 002)*
 - How would you design an idempotent API?
 - How do you choose a Kafka partition key, and what goes wrong with a bad one?
 - How do you stream live updates to a web UI (SSE vs WebSockets), and how do you test it?
