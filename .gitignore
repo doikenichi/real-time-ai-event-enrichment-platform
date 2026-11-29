@@ -59,3 +59,6 @@ data/footage/
 # Practice drills (never shipped; see challenges/day-NNN/drill-*.md)
 practice/
 **/practice/
+
+# Next.js local config (telemetry preference), per machine
+/web/dashboard/cache/
