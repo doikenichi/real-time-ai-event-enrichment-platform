@@ -32,6 +32,10 @@ npm install -g \
   @anthropic-ai/claude-code@2.1.332 \
   @openai/codex@0.172.0
 
+# OpenSpec tab completion. The home folder is recreated on rebuild, so install it every time.
+openspec completion install bash
+openspec completion install zsh
+
 # Project dependencies, once the workspaces exist (Day 001 creates them)
 if [ -f pyproject.toml ]; then uv sync --all-packages; fi
 if [ -f pnpm-workspace.yaml ]; then pnpm install --frozen-lockfile; fi

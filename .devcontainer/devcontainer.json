@@ -26,7 +26,8 @@
 
   // Claude Code keeps folder trust and account state in .claude.json, by default in the home folder,
   // outside the volume. This moves it into ~/.claude, so you trust the workspace once per machine.
-  "containerEnv": { "CLAUDE_CONFIG_DIR": "/home/vscode/.claude" },
+  // OPENSPEC_TELEMETRY=0 opts out of OpenSpec's anonymous usage stats.
+  "containerEnv": { "CLAUDE_CONFIG_DIR": "/home/vscode/.claude", "OPENSPEC_TELEMETRY": "0" },
 
   "remoteUser": "vscode",
   "postCreateCommand": "bash .devcontainer/post-create.sh",
