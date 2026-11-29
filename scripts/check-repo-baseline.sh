@@ -6,7 +6,8 @@
 # Needs the GitHub CLI (`gh auth login`) with admin access to the repo.
 set -uo pipefail
 
-REPO="${1:-$(gh repo view --json nameWithOwner --jq .nameWithOwner)}"
+# owner/repo from the argument, else from the origin remote (REST only, so it also works where GraphQL isn't available)
+REPO="${1:-$(git remote get-url origin | sed -E 's#(git@|https://)github\.com[:/]##; s#\.git$##')}"
 failures=0
 
 pass() { printf '  \033[32mPASS\033[0m %s\n' "$1"; }

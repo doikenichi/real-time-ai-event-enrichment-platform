@@ -19,20 +19,26 @@ Each new concept is introduced once with a worked example, then practised until 
 
 | Concept | Track | Introduced | Practised | Status |
 |---|---|---|---|---|
-| Red → green → refactor | A, B | day 001 | 0 | new |
-| Reading a failing test and its error | A, B | day 001 | 0 | new |
-| Python functions and type hints | A | day 001 | 0 | new |
+| Red → green → refactor | A, B, C | day 001 | 1 (day 002) | practising |
+| Reading a failing test and its error | A, B | day 001 | 1 (day 002) | practising |
+| Python functions and type hints | A | day 001 | 1 (day 002) | practising |
 | FastAPI routes and the app factory | A | day 001 | 0 | new |
 | async / await | A | day 001 | 0 | new |
-| Dependency injection (passing collaborators in) | A | day 001 | 0 | new |
-| Concurrency with `asyncio.gather` | A | day 001 | 0 | new |
-| Timeouts with `asyncio.timeout` | A | day 001 | 0 | new |
-| HTTP status codes and problem details | A | day 001 | 0 | new |
-| ruff and mypy | A | day 001 | 0 | new |
-| TypeScript types, union types, `Record` | B | day 001 | 0 | new |
-| React components and props | B | day 001 | 0 | new |
-| Testing Library queries by role | B | day 001 | 0 | new |
-| GitHub rulesets and repo security settings | C | day 001 | 0 | new |
+| Dependency injection (passing collaborators in) | A | day 001 | 1 (day 002, drill A) | practising |
+| Concurrency with `asyncio.gather` | A | day 001 | 0 | applied without help; `TaskGroup` shown in review |
+| Timeouts with `asyncio.timeout` | A | day 001 | 0 | applied without help |
+| HTTP status codes and problem details | A | day 001 | 0 | needs practice (problem+json on a 200; 503 titled as 504) |
+| ruff and mypy | A | day 001 | 1 (day 002) | practising |
+| TypeScript types, union types, `Record` | B | day 001 | 1 (day 002) | practising |
+| React components and props | B | day 001 | 1 (day 002) | practising |
+| Testing Library queries by role | B | day 001 | 1 (day 002) | practising (used native `<output>`, beyond the guide) |
+| GitHub rulesets and repo security settings | C | day 001 | 1 (day 002) | practising |
+| A test proves the rule, not the symptom (regression tests, spies) | A | day 002 | 0 | new |
+| Pydantic models, constraints and `extra="forbid"` | A | day 002 | 0 | new |
+| Typed arrays of objects | B | day 002 | 0 | new |
+| Rendering lists with `key`; testing a page | B | day 002 | 0 | new |
+| Reading API JSON with `jq` | C | day 002 | 0 | new |
+| Declarative, idempotent apply (`PUT`) | C | day 002 | 0 | new |
 
 Statuses: **new** (seen once) → **practising** → **routine** (used without hints twice). Day 001 introduced more concepts than the limit, because it bootstraps everything; the next days repeat these before adding new ones.
 
