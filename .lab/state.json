@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "current_day": 1,
-  "next_day": 2,
+  "current_day": 2,
+  "next_day": 3,
   "phase": 0,
-  "milestone": "Phase 0 — Foundations: repo security baseline, spec-driven setup, monorepo tooling, ingest-api, dashboard",
+  "milestone": "Phase 0 — Foundations: event schema v1 (CameraDetection), dashboard home page, rebase-only merges; next: POST /events, CameraHeartbeat, first exploratory session, CircleCI",
   "timezone": "America/Edmonton",
-  "last_reviewed_commit": "364241eb147b67ba879f6f9ecb72537140314a25",
+  "last_reviewed_commit": "31664efc9d685513d7b30828b31872f3e6d52f17",
   "days": [
     {
       "day": 1,
@@ -18,7 +18,7 @@
           "title": "ingest-api liveness and readiness probes (uv workspace, TDD)",
           "openspec_change": "add-service-health-probes",
           "minutes": 20,
-          "status": "assigned"
+          "status": "done"
         },
         {
           "id": "B",
@@ -26,7 +26,7 @@
           "title": "Next.js dashboard and an accessible ServiceStatus component (Vitest)",
           "openspec_change": "add-dashboard-service-status",
           "minutes": 20,
-          "status": "assigned"
+          "status": "partial"
         },
         {
           "id": "C",
@@ -34,21 +34,69 @@
           "title": "Repository security baseline, verified by scripts/check-repo-baseline.sh",
           "openspec_change": "add-repository-security-baseline",
           "minutes": 15,
-          "status": "assigned"
+          "status": "done"
         }
       ],
       "interview_drill": {
         "angle": "QA/SDET",
         "question": "You join a team that has a brand-new microservice with no tests. How do you build its test strategy, and what do you automate first?"
+      },
+      "review": "challenges/day-001/REVIEW.md",
+      "notes": "A done with a must-fix (liveness ran readiness checks) -> day 002 drill A; B partial (page and README) -> day 002 B; C done (squash still allowed) -> day 002 C"
+    },
+    {
+      "day": 2,
+      "date": "2026-11-30",
+      "theme": "The first camera event, the dashboard page, and rebase-only merges",
+      "feature_wave": 1,
+      "challenges": [
+        {
+          "id": "A",
+          "track": "backend",
+          "title": "CameraDetection event v1, privacy by design (+ liveness regression test)",
+          "feature": "F1 (wave 1), J2",
+          "openspec_change": "add-camera-detection-event",
+          "minutes_at_pace": 30,
+          "level": 1,
+          "status": "assigned"
+        },
+        {
+          "id": "B",
+          "track": "full stack",
+          "title": "The home page shows service status",
+          "feature": "F2 (wave 1), J1",
+          "openspec_change": "show-service-status-on-home",
+          "minutes_at_pace": 17,
+          "level": 1,
+          "status": "assigned"
+        },
+        {
+          "id": "C",
+          "track": "cloud-devops-ai",
+          "title": "Rebase merges only, as code",
+          "feature": "wave 1 delivery enabler",
+          "openspec_change": "require-rebase-merges",
+          "minutes_at_pace": 12,
+          "level": 2,
+          "status": "assigned"
+        }
+      ],
+      "interview_drill": {
+        "angle": "full stack",
+        "question": "A producer sends your API a camera event with a field your schema doesn't define, such as face_embedding. Reject, ignore or strip it? How do you decide, and how do you test it?"
       }
     }
   ],
-  "carry_over": [],
+  "carry_over": [
+    "day 001 B (page and README) folded into day 002 B",
+    "day 001 A liveness fix folded into day 002 drill A"
+  ],
   "skills_to_reinforce": [
-    "spec-first scenarios",
-    "red-green-refactor commits",
-    "liveness vs readiness",
-    "accessible queries by role"
+    "a test proves the rule, not the symptom",
+    "HTTP semantics: problem details only for errors",
+    "spec, test and code say the same number",
+    "day-NNN commit prefix (lab save)",
+    "rebase merges"
   ],
   "accounts_needed": {
     "circleci": "needed soon in Phase 0 (sign in with GitHub, enable this repo)",
@@ -59,7 +107,8 @@
   },
   "notes": [
     "Learner can record real footage from own premises for real video analysis and extract frames (ffmpeg). Plan it with F19 (Phase 8): footage stays in git-ignored data/footage/, recorded detector/vision outputs in tests, privacy rules from ADR-0007.",
-    "2026-11-27: added ADR-0009 (CTRF, Allure 3, ReportPortal, testing indicators in F17), ADR-0010 (Argo CD GitOps on the local cluster), ADR-0011 (dev container, mentor-provided). New tools go into .devcontainer in the phase that needs them."
+    "2026-11-27: added ADR-0009 (CTRF, Allure 3, ReportPortal, testing indicators in F17), ADR-0010 (Argo CD GitOps on the local cluster), ADR-0011 (dev container, mentor-provided). New tools go into .devcontainer in the phase that needs them.",
+    "2026-11-29: the skills repo (doikenichi/spec-driven-tdd-agent-skills) wasn't attached to this session, so the skills re-sync check was skipped. PyPI and npm weren't reachable from the mentor sandbox, so Python and TS tests were reviewed statically; the new Pydantic model and its tests were verified with Pydantic 2.13 on Python 3.13."
   ],
   "learner": {
     "experience": {
@@ -73,6 +122,6 @@
       "B": 1,
       "C": 2
     },
-    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress."
+    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged."
   }
 }
