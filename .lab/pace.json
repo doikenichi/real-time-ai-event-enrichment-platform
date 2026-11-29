@@ -15,7 +15,8 @@
       },
       "estimated_minutes_with_guide": {
         "A": 50,
-        "B": 45
+        "B": 45,
+        "C": 35
       },
       "reported": {
         "A": {
@@ -24,30 +25,63 @@
           "note": "at least 2.5 hours (learner, 2026-11-28)"
         },
         "B": {
-          "status": "not started"
+          "status": "partial",
+          "note": "not reported in FEEDBACK.md; reviewed as partial (page and README not done)"
         },
         "C": {
-          "status": "not started"
+          "status": "done",
+          "note": "not reported in FEEDBACK.md; all baseline checks pass (checked live)"
         }
       },
       "measured": {
-        "active_minutes": 102.8,
+        "active_minutes": 255.1,
+        "timer_minutes": 45.5,
         "minutes_by_challenge": {
           "A": 58.9,
-          "docs": 25.9
+          "B": 35.9,
+          "C": 73.8,
+          "docs": 33.3,
+          "challenge-files": 6.2,
+          "other": 47.0
         },
-        "note": "scripts/pace_report.py --pr 4 --pr 13 --since 2026-11-27T03:20:00+00:00; commits undercount reading and setup"
+        "median_minutes_between_commits": 6.0,
+        "tdd": {
+          "test_only_commits": 1,
+          "code_commits_without_tests": 8
+        },
+        "friction": {
+          "challenge_file_edits": 9,
+          "lint_or_type_fix_commits": 1,
+          "messages_without_day_prefix": 6
+        },
+        "answer_sheets_opened": 0,
+        "note": "scripts/pace_report.py --pr 13 --day day-001 (2026-11-29); commits undercount reading and setup"
       },
       "pace_factor": {
-        "A": {
-          "vs_estimate_20_min": 7.5,
-          "vs_guide_estimate_50_min": 3.0,
-          "note": "at least; planning uses 3.0 against the guide estimate"
-        }
+        "A": 3.0,
+        "B": 1.0,
+        "C": 2.1,
+        "average": 2.0,
+        "note": "A from reported >=150 min vs 50; B from the timer (45 min) vs 45; C from commits (74 min) vs 35. Day 002 is planned at 2.0."
       },
       "instruction_errors": [
         "guide-a used `pytest -k livez`, which matches no test; the learner fixed it to `-k liveness`"
       ]
+    },
+    {
+      "day": 2,
+      "prs": [],
+      "estimated_minutes_expert": {
+        "A": 15,
+        "B": 8.5,
+        "C": 6
+      },
+      "estimated_minutes_at_pace": {
+        "A": 30,
+        "B": 17,
+        "C": 12
+      },
+      "planned_pace_factor": 2.0
     }
   ]
 }
