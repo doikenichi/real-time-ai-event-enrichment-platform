@@ -20,6 +20,7 @@ build/
 
 # Node / TypeScript
 node_modules/
+.pnpm-store/
 .next/
 out/
 coverage/
@@ -50,3 +51,14 @@ data/footage/
 *.mkv
 *.mov
 *.avi
+
+# Personal skill for the local, git-ignored books (not part of the shared skills)
+.agents/skills/book-library/
+.claude/skills/book-library
+
+# Practice drills (never shipped; see challenges/day-NNN/drill-*.md)
+practice/
+**/practice/
+
+# Next.js local config (telemetry preference), per machine
+/web/dashboard/cache/

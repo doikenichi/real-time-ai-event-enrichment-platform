@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Copies the git-ignored books and the book-library skill to and from private storage with rclone.
+# It only ever copies: nothing is deleted on either side, and newer files are not overwritten.
+#
+#   scripts/books-sync push
+#   scripts/books-sync pull [--if-configured]
+#
+# BOOKS_REMOTE sets the storage folder (default: books:lab-library, an rclone remote named "books").
+set -euo pipefail
+
+usage="usage: books-sync push | pull [--if-configured]"
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+remote="${BOOKS_REMOTE:-books:lab-library}"
+books="$root/docs/books"
+skill="$root/.agents/skills/book-library"
+action="${1:-}"
+optional="${2:-}"
+
+case "$action $optional" in
+  "push " | "pull " | "pull --if-configured") ;;
+  *) echo "$usage" >&2; exit 2 ;;
+esac
+
+# A remote without a colon is a plain folder, which needs no login.
+configured() {
+  command -v rclone >/dev/null || return 1
+  [[ "$remote" != *:* ]] || rclone listremotes | grep -Fxq "${remote%%:*}:"
+}
+
+if ! configured; then
+  echo "Private library not synced: no rclone remote for '$remote'."
+  echo "Run: rclone config (create a remote named '${remote%%:*}'), then scripts/books-sync pull"
+  if [[ "$optional" == "--if-configured" ]]; then exit 0; else exit 1; fi
+fi
+
+# Only the book files: the converter, its tests and virtual environment stay where they are.
+only_books=(--filter "- .venv/**" --filter "+ *.{pdf,html}" --filter "- *")
+only_skill=(--exclude "__pycache__/**")
+copy=(rclone copy --update --stats-one-line -v)
+
+if [[ "$action" == push ]]; then
+  "${copy[@]}" "$books" "$remote/books" "${only_books[@]}"
+  "${copy[@]}" "$skill" "$remote/book-library" "${only_skill[@]}"
+else
+  "${copy[@]}" "$remote/books" "$books" "${only_books[@]}"
+  "${copy[@]}" "$remote/book-library" "$skill" "${only_skill[@]}"
+  link="$root/.claude/skills/book-library"
+  mkdir -p "$(dirname "$link")"
+  [[ -e "$link" || -L "$link" ]] || ln -s ../../.agents/skills/book-library "$link"
+fi
