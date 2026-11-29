@@ -49,6 +49,10 @@ See [ROADMAP.md](ROADMAP.md) for the curriculum, [docs/READING.md](docs/READING.
 
 Instructions for coding agents live in [AGENTS.md](AGENTS.md), shared by Claude Code and Codex. Workflow skills come from [spec-driven-tdd-agent-skills](https://github.com/doikenichi/spec-driven-tdd-agent-skills) and are installed in `.claude/skills/` and `.agents/skills/`.
 
+## Security
+
+To report a vulnerability, follow [SECURITY.md](SECURITY.md). Report it privately, never in a public issue.
+
 ## Stack (all free for personal use; open source preferred)
 
 | Area | Tools |

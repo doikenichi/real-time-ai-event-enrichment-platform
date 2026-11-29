@@ -33,7 +33,15 @@ The repository SHALL define code owners and a pull request template.
 - **WHEN** its files are listed
 - **THEN** `.github/CODEOWNERS` and `.github/pull_request_template.md` exist
 
-<!-- TODO (learner): your PR template's checklist is part of the spec.
-     Add a requirement listing what every PR must confirm
-     (spec updated, tests first, docs, security checklist, and so on).
-     Then run: openspec validate add-repository-security-baseline --strict -->
+### Requirement: Pull request checklist
+The pull request template SHALL contain a checklist asking the author to confirm that the spec is updated, tests were written first and pass, docs are updated, and the security and privacy checks are done.
+
+#### Scenario: the pull request template lists every confirmation
+- **GIVEN** `.github/pull_request_template.md` on the default branch
+- **WHEN** its contents are read
+- **THEN** it has an unticked checkbox for each of these:
+  - the spec (OpenSpec change and scenarios) is updated
+  - failing tests were written before the code, and all tests pass
+  - docs, diagrams and contracts are updated
+  - the security checklist is reviewed and no secrets are committed
+  - no data that identifies people is added (ADR-0007)
