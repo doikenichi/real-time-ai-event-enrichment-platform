@@ -1,6 +1,6 @@
 # How to develop on any machine (dev container)
 
-The whole toolchain (Python 3.15 with uv, Node.js 26 LTS with nvm and pnpm, Docker, GitHub CLI, OpenSpec, Claude Code and Codex) lives in a **dev container** defined in `.devcontainer/`. Each machine needs only three things.
+The whole toolchain (Python 3.15 with uv, Node.js 26 LTS with nvm and pnpm, Docker, GitHub CLI, rclone, OpenSpec, Claude Code and Codex) lives in a **dev container** defined in `.devcontainer/`. Each machine needs only three things.
 
 ## On each machine, once
 1. **git**
@@ -27,12 +27,33 @@ bash .devcontainer/git-identity.sh
 ```
 It writes your name and GitHub noreply address to `.git/config`, which stays with the project folder.
 
-Logins (GitHub, Claude Code, Codex), uv-managed Python, the uv cache and the pnpm store live in Docker volumes on that machine, so they survive rebuilds.
+Logins (GitHub, Claude Code, Codex, rclone), uv-managed Python, the uv cache and the pnpm store live in Docker volumes on that machine, so they survive rebuilds.
 
 ## Switching machines
 Commit and push on one machine, pull on the other. That's all: the container definition is in git, so both machines get the same tools and versions.
 
 **Your `.env`** (git-ignored) is the one thing that doesn't travel. Keep its values in a password manager, and copy them from `.env.example`.
+
+## Your books (private, never in git)
+The books in `docs/books/` (`*.pdf`, `*.html`) and the `book-library` skill are git-ignored. `scripts/books-sync` copies them through your own cloud storage with [rclone](https://rclone.org). Keep that folder private and unshared.
+
+**Once per machine**, create an rclone remote named `books`:
+```bash
+rclone config   # n (new remote) → name: books → pick your storage → follow the browser sign-in
+```
+**First time, on the machine that has the books:**
+```bash
+scripts/books-sync push
+```
+**On any other machine:**
+```bash
+scripts/books-sync pull
+```
+A rebuilt container pulls by itself once `books` is configured. Run `push` after adding a book or editing the skill.
+
+- Files are only copied, never deleted, and a newer file at the destination is kept. To remove a book, delete it on each machine and in the cloud folder.
+- The files go to `lab-library` on the remote. Set `BOOKS_REMOTE` to use another remote or folder.
+- The login is stored in a Docker volume on that machine. Never commit `rclone.conf`.
 
 ## No machine at all: GitHub Codespaces
 The same `.devcontainer/` opens in a browser through GitHub Codespaces. Personal accounts include 120 core hours and 15 GB of storage a month, which is about 30 hours on the 4-core machine this stack needs. Stop the codespace when you finish, and delete old ones to save storage.
@@ -53,6 +74,7 @@ The same `.devcontainer/` opens in a browser through GitHub Codespaces. Personal
 | Symptom | Fix |
 |---|---|
 | Ruff reports `ENOENT` for `.venv/bin/python` in an older container | Run **Dev Containers: Rebuild Container** to add the Python volume and repair the workspace environment |
+| Git reports `detected dubious ownership` in the dev container | Rebuild the container to load the startup hook. For the current session, run `bash .devcontainer/trust-workspace.sh` from the checkout root inside the container. |
 | `git commit` says `Author identity unknown` | Run `gh auth login`, then `bash .devcontainer/git-identity.sh` |
 | Docker commands fail inside the container | Rebuild the container; check Docker Desktop is running with enough memory |
 | `codex login` callback doesn't return | Use `codex login --device-auth` |

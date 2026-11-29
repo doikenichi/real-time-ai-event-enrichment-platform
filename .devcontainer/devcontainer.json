@@ -18,6 +18,7 @@
     "source=claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
     "source=codex-config-${devcontainerId},target=/home/vscode/.codex,type=volume",
     "source=gh-config-${devcontainerId},target=/home/vscode/.config/gh,type=volume",
+    "source=rclone-config-${devcontainerId},target=/home/vscode/.config/rclone,type=volume",
     "source=uv-cache-${devcontainerId},target=/home/vscode/.cache/uv,type=volume",
     "source=uv-python-${devcontainerId},target=/home/vscode/.local/share/uv,type=volume",
     "source=pnpm-store-${devcontainerId},target=/home/vscode/.local/share/pnpm,type=volume"
@@ -29,13 +30,14 @@
 
   "remoteUser": "vscode",
   "postCreateCommand": "bash .devcontainer/post-create.sh",
-  "waitFor": "postCreateCommand",
+  "postStartCommand": "bash .devcontainer/trust-workspace.sh",
+  "waitFor": "postStartCommand",
   // Fills in a missing git identity once you have run `gh auth login`
   "postAttachCommand": "bash .devcontainer/git-identity.sh",
 
-  // Dashboard, ingest-api, Grafana, Kafka UI; Codex's "Sign in with ChatGPT" callback
-  "forwardPorts": [3000, 8000, 3001, 8080, 1455],
-  "portsAttributes": { "1455": { "label": "codex login callback", "onAutoForward": "silent" } },
+  // Dashboard, ingest-api, Grafana, Kafka UI; Codex's "Sign in with ChatGPT" callback; rclone's login callback
+  "forwardPorts": [3000, 8000, 3001, 8080, 1455, 53682],
+  "portsAttributes": { "1455": { "label": "codex login callback", "onAutoForward": "silent" }, "53682": { "label": "rclone login callback", "onAutoForward": "silent" } },
 
   "hostRequirements": { "cpus": 4, "memory": "8gb" },
 

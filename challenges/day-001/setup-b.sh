@@ -3,7 +3,7 @@
 # and copies in the failing tests. Setup isn't the lesson, so it's scripted.
 # Run from the repo root, inside the dev container:  bash challenges/day-001/setup-b.sh
 set -euo pipefail
-cd "$(git rev-parse --show-toplevel)"
+CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 
 if [ ! -f pnpm-workspace.yaml ]; then
   printf 'packages:\n  - "web/*"\n' > pnpm-workspace.yaml

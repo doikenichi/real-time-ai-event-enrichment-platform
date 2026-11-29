@@ -40,7 +40,7 @@ lab start 001                       # if you aren't on work/day-001 with the tim
 bash challenges/day-001/setup-b.sh
 lab test b
 ```
-The script creates the Next.js app in `web/dashboard`, adds Vitest and Testing Library, writes `vitest.config.mts` (a fake browser for the tests), and copies in the failing tests. Open `web/dashboard/vitest.config.mts` once: two settings, each with a comment.
+The script finds the checkout from its own location, creates the Next.js app in `web/dashboard`, adds Vitest and Testing Library, writes `vitest.config.mts` (a fake browser for the tests), and copies in the failing tests. Open `web/dashboard/vitest.config.mts` once: two settings, each with a comment.
 
 **Expected:** an error like `Failed to resolve import "../components/service-status"`. That's the right red: the component doesn't exist yet.
 

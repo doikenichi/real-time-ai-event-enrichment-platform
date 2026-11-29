@@ -95,3 +95,28 @@ def test_mounted_volumes_are_writable_by_the_developer(target: PurePosixPath) ->
         *(p for p in target.parents if p.is_relative_to(HOME) and p != HOME),
     ]
     assert [p for p in needed if p not in owned] == []
+
+
+def test_container_starts_with_a_mounted_checkout(tmp_path: Path) -> None:
+    workspace = tmp_path / "mounted workspace"
+    workspace.mkdir()
+    env = {
+        "PATH": os.environ["PATH"],
+        "HOME": str(tmp_path),
+        "GIT_CONFIG_NOSYSTEM": "1",
+    }
+    config = (ROOT / ".devcontainer/devcontainer.json").read_text()
+    startup = re.search(r'"postStartCommand": "bash (.+?)"', config)
+    assert startup is not None
+    trust_script = ROOT / startup[1]
+    assert trust_script.name in (ROOT / ".devcontainer/post-create.sh").read_text()
+
+    for _ in range(2):
+        subprocess.run(["bash", trust_script], cwd=workspace, env=env, check=True)
+
+    entries = subprocess.check_output(
+        ["git", "config", "--global", "--get-all", "safe.directory"],
+        env=env,
+        text=True,
+    )
+    assert entries.splitlines() == [str(workspace.resolve())]
