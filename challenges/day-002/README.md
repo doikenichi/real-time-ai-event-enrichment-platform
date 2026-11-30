@@ -160,5 +160,7 @@ openspec validate require-rebase-merges --strict
 
 Use today as evidence: `extra="forbid"` and its `extra_forbidden` test, the published JSON Schema (`additionalProperties: false`), the trade-off with the *tolerant reader* pattern (ignoring unknown fields helps schema evolution), and where stripping fits (an adapter for third-party payloads such as Frigate, F6). Write your answer in `docs/interview/README.md` under "Practice answers". It gets reviewed tomorrow.
 
+**Coming next (Day 003, A):** your answer is in `docs/interview/README.md` with feedback, and it becomes a challenge: `POST /events` refuses unknown fields and logs their **names, never their values** (`openspec/changes/log-rejected-fields-safely/`).
+
 ## After merging
 `openspec archive add-camera-detection-event -y`, `openspec archive show-service-status-on-home -y` and `openspec archive require-rebase-merges -y` (and `add-repository-security-baseline`, if you haven't yet).

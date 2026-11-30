@@ -69,7 +69,15 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 Write your drill answers here, newest first. The mentor reviews them in the next day's `REVIEW.md`.
 
 ### Day 002 (full stack): an unknown field such as `face_embedding`: reject, ignore or strip?
-> *Your answer here.*
+> It depends on the contract. Reject it if the contract says the schema must always be aligned; or ignore it, to be fault tolerant, and log the issue as a warning to a monitoring tool.
+
+**Mentor feedback (2026-11-30):**
+- **Strong:** "it depends on the contract" is how a senior answer starts, and pairing tolerance with monitoring shows you think about operations, not only code.
+- **Missing: identity data changes the answer.** `face_embedding` is identity data (ADR-0007). Ignoring it means it already crossed your boundary, and logging the payload would copy face data into the monitoring tool, which is a privacy breach. Log the **field name**, the producer and a counter metric, **never the value**.
+- **Missing: where in the pipeline.** Be strict at your own ingest boundary (`extra="forbid"`: producers find out in their contract tests), tolerant further downstream (the *tolerant reader* pattern, for schema evolution), and *strip* known identity keys in an adapter for third-party sources such as Frigate (F6).
+- **Missing: how to test it.** A test for the `extra_forbidden` rejection (Day 002); a test that the warning names the field but doesn't contain its value; producer/consumer contract tests; and later, Schema Registry compatibility checks in CI.
+- **Shape it in 4 beats:** depends on the contract and the boundary → identity fields are part of the contract → every path is observable, safely → how it's tested. About 60–90 seconds spoken.
+- **Not built yet:** safe logging of rejected fields is planned as Day 003, challenge A (`log-rejected-fields-safely`). After it, add it to the evidence table.
 
 ### Day 001 (QA/SDET): test strategy for a brand-new microservice with no tests
 > *Your answer here.*

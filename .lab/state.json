@@ -123,5 +123,19 @@
       "C": 2
     },
     "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged."
-  }
+  },
+  "planned_next": [
+    {
+      "day": 3,
+      "track": "A",
+      "title": "POST /events, with refused fields logged safely (names, never values)",
+      "openspec_change": "log-rejected-fields-safely",
+      "feature": "F1 (wave 1), J2; prepares F6",
+      "new_concepts": [
+        "a POST endpoint with a Pydantic body and 422 problem details",
+        "safe logging tested with pytest caplog"
+      ],
+      "origin": "the learner's Day 002 interview answer and its feedback (2026-11-30)"
+    }
+  ]
 }
