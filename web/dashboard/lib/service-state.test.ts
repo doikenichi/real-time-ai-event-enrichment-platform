@@ -16,7 +16,7 @@ describe("service state labels", () => {
   });
 
   test("every state has words, never just a colour", () => {
-    const states: ServiceState[] = ["ready", "unavailable"];
+    const states: ServiceState[] = ["ready", "unavailable", "unknown"];
     for (const state of states) {
       expect(STATE_LABELS[state].length).toBeGreaterThan(0);
     }
