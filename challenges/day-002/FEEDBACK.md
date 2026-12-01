@@ -5,7 +5,7 @@ Fill this in when you stop for the day (2 minutes). Rough numbers are fine: "at 
 | Challenge | Status (done / partial / not started) | Time, roughly (including reading and setup) | Difficulty (1 easy – 5 lost) | Instructions clear? (1 confusing – 5 clear) | Hints opened |
 |---|---|---|---|---|---|
 | A | done | almost an hour or more | 3 | 5 | 2 |
-| B | | | | | |
+| B | done | 76 min | 3 | 4 | 2 |
 | C | | | | | |
 
 **Where I got stuck** (step number, what happened):
