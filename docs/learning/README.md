@@ -56,6 +56,13 @@ lab answer a 001          # a specific day
 ```
 It asks "have you tried?" first, and notes in your session log that you opened it, which counts as a hint in the review, not a failure.
 
+## Warm-up in the chat (outside the 60 minutes)
+Before a lab session, ask Claude in the chat for the **lab warm-up** (skill `lab-warmup`), about 10–15 minutes:
+1. **Review:** a quiz on 5–7 past concepts that are due (spaced repetition: about 1, 3, 7 and 21 days after you last used them), plus anything in `skills_to_reinforce` or missed in a recent warm-up.
+2. **Preview:** flashcards for today's new concepts, and one "predict the outcome" question.
+
+Then start the timer with `lab start NNN`. The warm-up isn't counted in the lab's 60 minutes or in the pace factor. If you want, add one line to the day's `FEEDBACK.md`, "Warm-up: missed X, Y", and the mentor brings those concepts back sooner. For the warm-up to work well, every concept card's "Status" line must be up to date, and the concept ladder must record when each concept was last practised.
+
 ## Feedback and pace
 Two sources tell the mentor how a day really went. The mentor uses them to size the next day.
 
