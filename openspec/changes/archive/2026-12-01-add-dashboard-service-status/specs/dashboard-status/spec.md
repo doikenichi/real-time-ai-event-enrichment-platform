@@ -13,10 +13,15 @@ The dashboard SHALL show each service's readiness as an accessible status elemen
 - **WHEN** the status indicator renders
 - **THEN** a status labelled `ingest-api` shows the text "Unavailable"
 
-<!-- TODO (learner): add the scenario for an "unknown" state
+<!-- TODO (learner): add the scenario for an "unavailable" state
      (for example, before the first readiness result arrives).
      Then run: openspec validate add-dashboard-service-status --strict -->
-#### Scenario: shows the service as unknown when it is unresponsive
+#### Scenario: shows the service as unavailable when it is unresponsive
 - **GIVEN** the service `ingest-api` is unresponsive
 - **WHEN** the status indicator renders
-- **THEN** a status labelled `ingest-api` shows the text "unknown"
+- **THEN** a status labelled `ingest-api` shows the text "Unavailable"
+
+#### Scenario: shows the service as unknown before the first readiness result arrives
+- **GIVEN** the service `ingest-api` have not yet replied
+- **WHEN** the status indicator renders
+- **THEN** a status labelled `ingest-api` shows the text "Unknown"

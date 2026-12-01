@@ -25,7 +25,13 @@ describe("ServiceStatus", () => {
 
   // TODO (your spec refinement): add the "unknown" scenario to the spec first, then its test.
   // Status must never be conveyed by colour alone (WCAG 1.4.1).
-  test("shows the service as unknown when it is unresponsive", () => {
+  test("shows the service as unavailable when it is unresponsive", () => {
+    render(<ServiceStatus name="ingest-api" state="unavailable" />);
+
+    expect(screen.getByRole("status", { name: "ingest-api" }).textContent).toContain("Unavailable");
+  });
+
+  test("shows the service as unknown before the first readiness result arrives", () => {
     render(<ServiceStatus name="ingest-api" state="unknown" />);
 
     expect(screen.getByRole("status", { name: "ingest-api" }).textContent).toContain("Unknown");
