@@ -6,13 +6,16 @@ The default branch SHALL accept pull requests only through rebase merges, enforc
 #### Scenario: only rebase merging is offered
 - **GIVEN** the repository settings
 - **WHEN** they are read
-- **THEN** rebase merging is allowed, and squash merging and merge commits are disabled
+- **THEN** rebase merging is allowed
+- **AND** squash merging is disabled
+- **AND** merge commits are disabled
 
 #### Scenario: the ruleset allows only rebase merges
 - **GIVEN** the active rules on the default branch
 - **WHEN** the `pull_request` rule is read
 - **THEN** its allowed merge methods are exactly `rebase`
 
-<!-- TODO (learner): add the scenario that proves the ruleset in git matches the one on GitHub
-     (hint: what should `.github/rulesets/protect-main.json` say about merge methods?).
-     Then run: openspec validate require-rebase-merges --strict -->
+#### Scenario: the local ruleset file declares only rebase merges
+- **GIVEN** `.github/rulesets/protect-main.json`
+- **WHEN** the `pull_request` rule is read
+- **THEN** its `allowed_merge_methods` list contains exactly `rebase`
