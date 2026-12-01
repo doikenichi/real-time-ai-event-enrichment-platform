@@ -18,7 +18,8 @@ echo "Repository security baseline for $REPO"
 
 # Scenario: the default branch only changes through pull requests
 default_branch=$(gh api "repos/$REPO" --jq .default_branch)
-rules=$(gh api "repos/$REPO/rules/branches/$default_branch" --jq '[.[].type] | join(",")' 2>/dev/null || echo "")
+rules_json=$(gh api "repos/$REPO/rules/branches/$default_branch" 2>/dev/null || echo "[]")
+rules=$(jq -r '[.[].type] | join(",")' <<<"$rules_json")
 has_rule() { case ",$rules," in *",$1,"*) echo true ;; *) echo false ;; esac; }
 check "ruleset on '$default_branch' requires a pull request" "$(has_rule pull_request)"
 check "ruleset on '$default_branch' blocks force pushes" "$(has_rule non_fast_forward)"
@@ -30,6 +31,9 @@ repo_json=$(gh api "repos/$REPO")
 check "rebase merge is allowed (keeps red/green commits)" "$(jq -r '.allow_rebase_merge' <<<"$repo_json")"
 check "merge commits are disabled" "$(jq -r '(.allow_merge_commit | not)' <<<"$repo_json")"
 check "head branches are deleted after merge" "$(jq -r '.delete_branch_on_merge' <<<"$repo_json")"
+check "squash merges are disabled" "$(jq -r '(.allow_squash_merge | not)' <<<"$repo_json")"
+check "the ruleset allows only rebase merges" \
+  "$(jq -r '[.[] | select(.type == "pull_request") | .parameters.allowed_merge_methods] == [["rebase"]]' <<<"$rules_json")"
 
 # Scenario: vulnerabilities can be reported privately
 check "private vulnerability reporting is enabled" \
