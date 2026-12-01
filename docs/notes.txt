@@ -4,9 +4,25 @@ Not in the folder: that ML interview book, Lean Inception, The Design of Everyda
 
 must run rclone config
 
+# GitHub CLI api
+# https://cli.github.com/manual/gh_api
+
+gh api \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  /repos/doikenichi/real-time-ai-event-enrichment-platform/rulesets
+
 gh api \
   --method POST \
   -H "Accept: application/vnd.github+json" \
   -H "X-GitHub-Api-Version: 2026-03-10" \
   /repos/doikenichi/real-time-ai-event-enrichment-platform/rulesets \
+  --input .github/rulesets/protect-main.json
+
+
+gh api \
+  --method PUT  \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  /repos/doikenichi/real-time-ai-event-enrichment-platform/rulesets/28356351 \
   --input .github/rulesets/protect-main.json
