@@ -1,0 +1,76 @@
+openapi: 3.1.1
+info:
+  title: Watchful ingest API
+  version: 0.1.0
+  description: >
+    Receives events from cameras and sensors (journey J2). Errors are RFC 9457 problem details,
+    and no error ever echoes a refused value (ADR-0007).
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:8000
+    description: local development (dev container)
+paths:
+  /livez:
+    get:
+      summary: Liveness probe. Never checks dependencies.
+      operationId: livez
+      responses:
+        "200":
+          description: The process is alive.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, const: alive }
+  /readyz:
+    get:
+      summary: Readiness probe. Runs every readiness check concurrently, within 1 second.
+      operationId: readyz
+      responses:
+        "200":
+          description: Every check passed; the service can take traffic.
+        "503":
+          description: A check failed, crashed or took longer than the budget.
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/ProblemDetails" }
+  # TODO (learner, Day 003 challenge A, step 7): add POST /events here.
+  #   - requestBody: application/json, schema $ref: "./schemas/camera-detection.v1.json"
+  #   - "202": the detection was accepted for processing
+  #   - "422": application/problem+json, schema $ref: "#/components/schemas/ValidationProblem"
+components:
+  schemas:
+    ProblemDetails:
+      description: RFC 9457 problem details.
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri-reference, default: about:blank }
+        title: { type: string }
+        status: { type: integer, minimum: 400, maximum: 599 }
+        detail: { type: string }
+    ValidationProblem:
+      description: >
+        Problem details for an invalid request, with one entry per problem. Entries name the field
+        and the reason, never the refused value.
+      allOf:
+        - $ref: "#/components/schemas/ProblemDetails"
+        - type: object
+          required: [errors]
+          properties:
+            errors:
+              type: array
+              items:
+                type: object
+                required: [pointer, reason]
+                additionalProperties: false
+                properties:
+                  pointer:
+                    type: string
+                    description: JSON Pointer (RFC 6901) to the field, as a URI fragment, e.g. "#/face_embedding".
+                  reason:
+                    type: string
+                    description: A fixed error code, e.g. "extra_forbidden" or "less_than_equal".
