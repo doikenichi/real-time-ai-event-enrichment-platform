@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "One entry per day. pace_factor = actual / estimated minutes, using reported minutes when given. Planning uses the average of the last 3 days.",
+  "note": "One entry per day. pace_factor = actual / EXPERT estimated minutes (the same baseline every day), using reported minutes when given. Planning uses the average of the last 3 days.",
   "days": [
     {
       "day": 1,
@@ -62,7 +62,8 @@
         "B": 1.0,
         "C": 2.1,
         "average": 2.0,
-        "note": "A from reported >=150 min vs 50; B from the timer (45 min) vs 45; C from commits (74 min) vs 35. Day 002 is planned at 2.0."
+        "note": "A from reported >=150 min vs 50; B from the timer (45 min) vs 45; C from commits (74 min) vs 35. Day 002 is planned at 2.0.",
+        "vs_expert": 4.9
       },
       "instruction_errors": [
         "guide-a used `pytest -k livez`, which matches no test; the learner fixed it to `-k liveness`"
@@ -70,7 +71,9 @@
     },
     {
       "day": 2,
-      "prs": [],
+      "prs": [
+        15
+      ],
       "estimated_minutes_expert": {
         "A": 15,
         "B": 8.5,
@@ -81,7 +84,80 @@
         "B": 17,
         "C": 12
       },
-      "planned_pace_factor": 2.0
+      "planned_pace_factor": 2.0,
+      "reported": {
+        "A": {
+          "status": "partial",
+          "minutes": 60,
+          "note": "'almost an hour or more' (FEEDBACK.md); reviewed partial: naive timestamps and any label still accepted"
+        },
+        "B": {
+          "status": "done",
+          "minutes": 76,
+          "note": "FEEDBACK.md; includes the Day 001 carry-over and a missed archive step"
+        },
+        "C": {
+          "status": "done",
+          "note": "not reported in FEEDBACK.md; commits show 18 min; all 14 baseline checks pass (checked live)"
+        }
+      },
+      "measured": {
+        "active_minutes": 181.2,
+        "timer_minutes": 103.9,
+        "minutes_by_challenge": {
+          "A": 56.3,
+          "B": 73.6,
+          "C": 18.0,
+          "spec": 3.6,
+          "docs": 1.6,
+          "challenge-files": 28.1
+        },
+        "median_minutes_between_commits": 7.2,
+        "tdd": {
+          "test_only_commits": 3,
+          "code_commits_without_tests": 4,
+          "note": "0e1146a was a 'red' test that was green on its first run (typo in the key)"
+        },
+        "friction": {
+          "challenge_file_edits": 6,
+          "lint_or_type_fix_commits": 0,
+          "messages_without_day_prefix": 4
+        },
+        "answer_sheets_opened": 0,
+        "hints_opened": {
+          "A": 2,
+          "B": 2
+        },
+        "note": "scripts/pace_report.py --pr 15 --day day-002 (2026-12-01); the timer started after drill A"
+      },
+      "pace_factor": {
+        "A": 4.0,
+        "B": 8.9,
+        "C": 3.0,
+        "day": 5.2,
+        "note": "vs expert estimates (A 15, B 8.5, C 6; day 29.5 min) using reported minutes (A 60, B 76) and commits for C (18): about 154 min. Day 002 was planned at 2.0 x expert, but Day 001's 2.0 was measured against guide estimates (already ~2.5 x expert): a mentor calibration error. Day 001 vs its expert estimates (20/20/15 = 55 min; actual 150 + 45 + 74 = 269) is 4.9."
+      },
+      "instruction_errors": [
+        "guide-a never asked to make label a Literal (step 3 said 'for now, use plain types' and no step came back to it)",
+        "README C docs step said 'README.md, Security' without saying which README; the paragraph went into the challenge README",
+        "learner asked for a worked parametrize example (added to day 003 drill A, step 4)"
+      ]
+    },
+    {
+      "day": 3,
+      "prs": [],
+      "estimated_minutes_expert": {
+        "drill-A": 4,
+        "A": 7,
+        "C-fix": 1
+      },
+      "estimated_minutes_at_pace": {
+        "drill-A": 20,
+        "A": 35,
+        "C-fix": 5
+      },
+      "planned_pace_factor": 5.0,
+      "note": "planning factor = average of day 1 (4.9) and day 2 (5.2) against the same expert baseline; one guided challenge plus a 5-minute fix"
     }
   ]
 }
