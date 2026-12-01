@@ -6,14 +6,15 @@ These tests are RED until you implement `ingest_api.app.create_app`.
 """
 
 import asyncio
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable, Coroutine
+from typing import Any
 
 import httpx
 import pytest
 from ingest_api.app import create_app
 
 # A readiness check is any async callable that returns True (ready) or False (not ready).
-ReadinessCheck = Callable[[], Awaitable[bool]]
+ReadinessCheck = Callable[[], Coroutine[Any, Any, bool]]
 
 
 async def ready() -> bool:
@@ -38,6 +39,21 @@ async def test_liveness_reports_alive_without_checking_dependencies() -> None:
         response = await client.get("/livez")
 
     assert response.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_liveness_never_runs_readiness_checks() -> None:
+    checks_called: list[str] = []
+
+    async def check() -> bool:
+        checks_called.append("called")
+        return True
+
+    async with client_for(check) as client:
+        response = await client.get("/livez")
+
+    assert response.status_code == 200
+    assert len(checks_called) == 1
 
 
 @pytest.mark.asyncio

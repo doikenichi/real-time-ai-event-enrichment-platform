@@ -1,55 +1,60 @@
 import asyncio
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable, Coroutine, Sequence
+from typing import Any
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
+ReadinessCheck = Callable[[], Coroutine[Any, Any, bool]]
 
-def create_app(readiness_checks: list[Callable[[], Awaitable[bool]]]) -> FastAPI:
-    """Create and configure the ingest API application."""
+ERROR_RESPONSE = JSONResponse(
+    status_code=503,
+    media_type="application/problem+json",
+    content={
+        "type": "about:blank",
+        "title": "Service Unavailable",
+        "status": 503,
+    },
+)
+
+RESPONSE_TIMEOUT = 0.8
+
+
+def create_app(readiness_checks: Sequence[ReadinessCheck]) -> FastAPI:
+    """Create the ingest API with injectable dependency readiness checks."""
     app = FastAPI(title="Ingest API")
 
     @app.get("/livez")
-    async def livez() -> dict[str, bool]:
-        """Report whether all configured readiness checks pass."""
-
-        # Stop at the first failed check so unhealthy dependencies are reported promptly.
-        for check in readiness_checks:
-            if not await check():
-                return {"ready": False}
-
-        # All readiness checks passed.
-        return {"ready": True}
+    async def livez() -> JSONResponse:
+        """Report that the process is alive without checking dependencies."""
+        return JSONResponse(
+            status_code=200,
+            media_type="application/json",
+            content={"status": "alive"},
+        )
 
     @app.get("/readyz")
     async def readyz() -> JSONResponse:
         """Report whether all configured readiness checks pass."""
-        error_response = JSONResponse(
-            status_code=503,
-            media_type="application/problem+json",
-            content={
-                "type": "about:blank",
-                "title": "Gateway Timeout",
-                "status": 503,
-            },
-        )
-        # Stop at the first failed check so unhealthy dependencies are reported promptly.
         try:
-            async with asyncio.timeout(0.8):
-                results = await asyncio.gather(*(task() for task in readiness_checks))
-            if all(results):
-                # All readiness checks passed.
+            async with asyncio.timeout(
+                RESPONSE_TIMEOUT
+            ):  # 1. one time budget for everything
+                async with asyncio.TaskGroup() as group:  # 2. start every check at once
+                    tasks = [group.create_task(check()) for check in readiness_checks]
+
+            if all(task.result() for task in tasks):  # 4. every check answered True
                 return JSONResponse(
                     status_code=200,
-                    media_type="application/problem+json",
+                    media_type="application/json",
                     content={
                         "type": "about:blank",
                         "title": "success",
                         "status": 200,
                     },
                 )
-            return error_response
-        except TimeoutError:
-            return error_response
+            return ERROR_RESPONSE
+        except (TimeoutError, ExceptionGroup):  # 3. too slow, or a check crashed
+            return ERROR_RESPONSE
 
     return app
