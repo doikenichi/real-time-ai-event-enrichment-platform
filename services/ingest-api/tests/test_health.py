@@ -53,7 +53,7 @@ async def test_liveness_never_runs_readiness_checks() -> None:
         response = await client.get("/livez")
 
     assert response.status_code == 200
-    assert len(checks_called) == 1
+    assert len(checks_called) == 0
 
 
 @pytest.mark.asyncio
