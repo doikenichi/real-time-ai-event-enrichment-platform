@@ -4,17 +4,17 @@ Fill this in when you stop for the day (2 minutes). Rough numbers are fine: "at 
 
 | Challenge | Status (done / partial / not started) | Time, roughly (including reading and setup) | Difficulty (1 easy – 5 lost) | Instructions clear? (1 confusing – 5 clear) | Hints opened |
 |---|---|---|---|---|---|
-| A | | | | | |
+| A | done | almost an hour or more | 3 | 5 | 2 |
 | B | | | | | |
 | C | | | | | |
 
 **Where I got stuck** (step number, what happened):
--
+- Starting the Pydantic class: I was unsure how to begin its definition.
 
 **What was wrong or unclear in the instructions** (commands that didn't work, words I didn't know):
--
+- The instructions were clear. I wanted more guidance on how `pytest.mark.parametrize` works, beyond the link.
 
 **What I'd like more or less of:**
--
+- More guided explanation and a small example of `pytest.mark.parametrize`.
 
 **Energy today** (low / ok / high):
