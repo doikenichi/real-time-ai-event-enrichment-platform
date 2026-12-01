@@ -10,6 +10,7 @@ Fill this in when you stop for the day (2 minutes). Rough numbers are fine: "at 
 
 **Where I got stuck** (step number, what happened):
 - Starting the Pydantic class: I was unsure how to begin its definition.
+- Guide B, step 1: I missed the instruction to archive the earlier OpenSpec change and spent time on it later.
 
 **What was wrong or unclear in the instructions** (commands that didn't work, words I didn't know):
 - The instructions were clear. I wanted more guidance on how `pytest.mark.parametrize` works, beyond the link.
