@@ -1,0 +1,28 @@
+/**
+ * Day 002 · Challenge B: tests for the "home page shows every monitored service" spec.
+ *
+ * Each test is named after a scenario in
+ * openspec/changes/show-service-status-on-home/specs/dashboard-status/spec.md.
+ * RED until app/page.tsx shows the heading and the statuses.
+ */
+import { render, screen } from "@testing-library/react";
+import { describe, expect, test } from "vitest";
+
+import Home from "../app/page";
+import { STATE_LABELS } from "../lib/service-state";
+
+describe("home page", () => {
+  test("the home page shows the status of every monitored service", () => {
+    render(<Home />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Watchful" })).toBeDefined();
+    // The test reads the words from the labels map, so it doesn't break if you rename "unknown".
+    expect(screen.getByRole("status", { name: "ingest-api" }).textContent).toContain(
+      STATE_LABELS.unknown,
+    );
+  });
+
+  // TODO (your spec refinement): add the scenario "the home page shows one status per
+  // monitored service" to the spec first, then its test here, named after it.
+  // Hint: getAllByRole returns every match, and MONITORED_SERVICES says how many there should be.
+});
