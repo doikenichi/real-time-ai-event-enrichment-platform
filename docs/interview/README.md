@@ -62,11 +62,16 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 | Fault injection (Toxiproxy) | *TBD (Phase 5)* |
 | Regression test from a review finding (a spy proves liveness never calls dependencies) | `services/ingest-api/tests/test_health.py` (day 002) |
 | Schema validation that refuses unknown and identity fields | `services/ingest-api/src/ingest_api/events.py`, `docs/contracts/schemas/camera-detection.v1.json` (day 002) |
+| A test that was green for the wrong reason, made red first and pinned to its reason (`timezone_aware`) | `services/ingest-api/tests/test_events.py` (day 002 review → day 003 drill A) |
+| 422 problem details that point to fields and never echo refused values | `services/ingest-api/tests/test_events_api.py`, `docs/contracts/openapi.yaml` (day 003) |
 
 ---
 
 ## Practice answers
 Write your drill answers here, newest first. The mentor reviews them in the next day's `REVIEW.md`.
+
+### Day 003 (QA/SDET): a new test is green on its first run. Is it green for the right reason?
+> *Your answer here.*
 
 ### Day 002 (full stack): an unknown field such as `face_embedding`: reject, ignore or strip?
 > It depends on the contract. Reject it if the contract says the schema must always be aligned; or ignore it, to be fault tolerant, and log the issue as a warning to a monitoring tool.
@@ -87,6 +92,7 @@ Write your drill answers here, newest first. The mentor reviews them in the next
 ## Question bank (the mentor adds to it)
 
 ### Asked in both
+- A new test is green on its first run. How do you know it's green for the right reason, and what stops such tests from reaching `main`? *(day 003, QA/SDET)*
 - How do you guarantee exactly-once processing with Kafka, and what are its limits?
 - How do you test eventual consistency without flaky tests?
 - How do you load-test an event-driven pipeline end to end?
