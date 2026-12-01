@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "current_day": 2,
-  "next_day": 3,
+  "current_day": 3,
+  "next_day": 4,
   "phase": 0,
-  "milestone": "Phase 0 — Foundations: event schema v1 (CameraDetection), dashboard home page, rebase-only merges; next: POST /events, CameraHeartbeat, first exploratory session, CircleCI",
+  "milestone": "Phase 0 — Foundations: POST /events with problem details without values (day 003); next: safe logging of refused fields, first exploratory session, CameraHeartbeat, CircleCI, dashboard with real readiness",
   "timezone": "America/Edmonton",
-  "last_reviewed_commit": "31664efc9d685513d7b30828b31872f3e6d52f17",
+  "last_reviewed_commit": "1c778a85d1961d677a27f741e1bf0f2578fe2629",
   "days": [
     {
       "day": 1,
@@ -58,7 +58,7 @@
           "openspec_change": "add-camera-detection-event",
           "minutes_at_pace": 30,
           "level": 1,
-          "status": "assigned"
+          "status": "partial"
         },
         {
           "id": "B",
@@ -68,7 +68,7 @@
           "openspec_change": "show-service-status-on-home",
           "minutes_at_pace": 17,
           "level": 1,
-          "status": "assigned"
+          "status": "done"
         },
         {
           "id": "C",
@@ -78,25 +78,66 @@
           "openspec_change": "require-rebase-merges",
           "minutes_at_pace": 12,
           "level": 2,
-          "status": "assigned"
+          "status": "done"
         }
       ],
       "interview_drill": {
         "angle": "full stack",
         "question": "A producer sends your API a camera event with a field your schema doesn't define, such as face_embedding. Reject, ignore or strip it? How do you decide, and how do you test it?"
+      },
+      "review": "challenges/day-002/REVIEW.md",
+      "notes": "A partial (time-zone test green for the wrong reason: key 'observed_at ' with a space; label not a Literal, partly a guide gap) -> day 003 drill A; B done (README says 'degraded'; living spec leftovers); C done (docs paragraph in the challenge README, an instruction error) -> day 003 C-fix. Pace factor vs expert 5.2 (day 001: 4.9)."
+    },
+    {
+      "day": 3,
+      "date": "2026-12-01",
+      "theme": "POST /events: the first door into Watchful",
+      "feature_wave": 1,
+      "challenges": [
+        {
+          "id": "A",
+          "track": "backend",
+          "title": "POST /events: 202, and 422 problem details that never echo refused values (+ drill: make the green tests prove the rules)",
+          "feature": "F1 (wave 1), J2; prepares F6",
+          "openspec_change": "accept-camera-detections",
+          "minutes_at_pace": 55,
+          "level": 1,
+          "new_concepts": [
+            "a POST route with a Pydantic body (202)",
+            "an exception handler for RequestValidationError -> problem details"
+          ],
+          "status": "assigned"
+        },
+        {
+          "id": "C-fix",
+          "track": "cloud-devops-ai",
+          "title": "'How changes land' moved to the root README",
+          "feature": "wave 1 delivery enabler",
+          "minutes_at_pace": 5,
+          "level": 3,
+          "status": "assigned"
+        }
+      ],
+      "interview_drill": {
+        "angle": "QA/SDET",
+        "question": "A teammate's new test, 'timestamps without a time zone are rejected', is green on the first run. How do you check it's green for the right reason, and what practices stop tests like that from reaching main?"
       }
     }
   ],
   "carry_over": [
-    "day 001 B (page and README) folded into day 002 B",
-    "day 001 A liveness fix folded into day 002 drill A"
+    "day 002 A (time zone, label) folded into day 003 drill A",
+    "day 002 C docs (root README) folded into day 003 C-fix",
+    "B: dashboard shows real readiness from ingest-api (F2) — next B turn",
+    "C: first CircleCI pipeline (lint -> unit tests, JUnit + CTRF) — next C turn; needs a CircleCI account",
+    "log-rejected-fields-safely (caplog) moved to day 004 A"
   ],
   "skills_to_reinforce": [
-    "a test proves the rule, not the symptom",
-    "HTTP semantics: problem details only for errors",
-    "spec, test and code say the same number",
-    "day-NNN commit prefix (lab save)",
-    "rebase merges"
+    "see red before green (was it ever red?)",
+    "assert the reason, not just that an error happened",
+    "problem details only for errors",
+    "spec, test and code say the same thing",
+    "day-NNN commit prefix: run lab save in the terminal",
+    "start the timer before the drill"
   ],
   "accounts_needed": {
     "circleci": "needed soon in Phase 0 (sign in with GitHub, enable this repo)",
@@ -108,7 +149,8 @@
   "notes": [
     "Learner can record real footage from own premises for real video analysis and extract frames (ffmpeg). Plan it with F19 (Phase 8): footage stays in git-ignored data/footage/, recorded detector/vision outputs in tests, privacy rules from ADR-0007.",
     "2026-11-27: added ADR-0009 (CTRF, Allure 3, ReportPortal, testing indicators in F17), ADR-0010 (Argo CD GitOps on the local cluster), ADR-0011 (dev container, mentor-provided). New tools go into .devcontainer in the phase that needs them.",
-    "2026-11-29: the skills repo (doikenichi/spec-driven-tdd-agent-skills) wasn't attached to this session, so the skills re-sync check was skipped. PyPI and npm weren't reachable from the mentor sandbox, so Python and TS tests were reviewed statically; the new Pydantic model and its tests were verified with Pydantic 2.13 on Python 3.13."
+    "2026-11-29: the skills repo (doikenichi/spec-driven-tdd-agent-skills) wasn't attached to this session, so the skills re-sync check was skipped. PyPI and npm weren't reachable from the mentor sandbox, so Python and TS tests were reviewed statically; the new Pydantic model and its tests were verified with Pydantic 2.13 on Python 3.13.",
+    "2026-12-01: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). FastAPI isn't installable in the mentor sandbox (no network for pip), so the Day 003 API answer wasn't run; the drill answer and the Pydantic model were run with Pydantic 2.13 on Python 3.13."
   ],
   "learner": {
     "experience": {
@@ -120,22 +162,38 @@
     "levels": {
       "A": 1,
       "B": 1,
-      "C": 2
+      "C": 3
     },
-    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged."
+    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix."
   },
   "planned_next": [
     {
-      "day": 3,
+      "day": 4,
       "track": "A",
-      "title": "POST /events, with refused fields logged safely (names, never values)",
+      "title": "Refused fields are logged without their values (caplog)",
       "openspec_change": "log-rejected-fields-safely",
       "feature": "F1 (wave 1), J2; prepares F6",
       "new_concepts": [
-        "a POST endpoint with a Pydantic body and 422 problem details",
-        "safe logging tested with pytest caplog"
-      ],
-      "origin": "the learner's Day 002 interview answer and its feedback (2026-11-30)"
+        "structured logging with the standard library",
+        "pytest caplog"
+      ]
+    },
+    {
+      "day": 4,
+      "track": "exploratory",
+      "title": "First exploratory session: POST /events and the probes (EST ch. 3, testing in the small: input and state)",
+      "feature": "F1",
+      "note": "weekly session; POST /events exists after day 003"
+    },
+    {
+      "day": "5+",
+      "track": "B",
+      "title": "The dashboard shows ingest-api's real readiness (F2)"
+    },
+    {
+      "day": "5+",
+      "track": "C",
+      "title": "First CircleCI pipeline: lint -> unit tests, JUnit and CTRF artifacts"
     }
   ]
 }
