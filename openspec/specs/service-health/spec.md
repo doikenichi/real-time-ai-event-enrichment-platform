@@ -1,4 +1,10 @@
-## ADDED Requirements
+# service-health Specification
+
+## Purpose
+
+TBD - created by archiving change add-service-health-probes. Update Purpose after archive.
+
+## Requirements
 
 ### Requirement: Liveness probe
 
@@ -10,6 +16,7 @@ The service SHALL expose `GET /livez`, which reports whether the process can ser
 - **AND** a downstream dependency is unavailable
 - **WHEN** an orchestrator calls `GET /livez`
 - **THEN** the service responds `200`
+- **AND** no readiness check is run
 
 ### Requirement: Readiness probe
 
@@ -35,5 +42,5 @@ The service SHALL expose `GET /readyz`, which runs every configured readiness ch
 
 - **GIVEN** at least one readiness check report hangs for longer than 1 minute
 - **WHEN** an orchestrator calls `GET /readyz`
-- **THEN** the service does not responds `504` within 30 seconds
+- **THEN** the service does not responds `504` within 1 second
 - **AND** the body is RFC 9457 problem details (`application/problem+json`)
