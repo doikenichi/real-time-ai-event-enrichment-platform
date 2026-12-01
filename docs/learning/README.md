@@ -19,26 +19,29 @@ Each new concept is introduced once with a worked example, then practised until 
 
 | Concept | Track | Introduced | Practised | Status |
 |---|---|---|---|---|
-| Red → green → refactor | A, B, C | day 001 | 1 (day 002) | practising |
-| Reading a failing test and its error | A, B | day 001 | 1 (day 002) | practising |
-| Python functions and type hints | A | day 001 | 1 (day 002) | practising |
-| FastAPI routes and the app factory | A | day 001 | 0 | new |
-| async / await | A | day 001 | 0 | new |
+| Red → green → refactor | A, B, C | day 001 | 2 (day 003) | practising (day 002: one "red" test was never red) |
+| Reading a failing test and its error | A, B | day 001 | 2 (day 003) | practising |
+| Python functions and type hints | A | day 001 | 2 (day 003) | practising |
+| FastAPI routes and the app factory | A | day 001 | 2 (day 002 liveness, day 003 POST) | practising |
+| async / await | A | day 001 | 2 (day 002, day 003) | practising |
 | Dependency injection (passing collaborators in) | A | day 001 | 1 (day 002, drill A) | practising |
-| Concurrency with `asyncio.gather` | A | day 001 | 0 | applied without help; `TaskGroup` shown in review |
+| Concurrency with `asyncio.gather` / `TaskGroup` | A | day 001 | 1 (day 002) | practising (adopted `TaskGroup` from the review) |
 | Timeouts with `asyncio.timeout` | A | day 001 | 0 | applied without help |
-| HTTP status codes and problem details | A | day 001 | 0 | needs practice (problem+json on a 200; 503 titled as 504) |
-| ruff and mypy | A | day 001 | 1 (day 002) | practising |
-| TypeScript types, union types, `Record` | B | day 001 | 1 (day 002) | practising |
+| HTTP status codes and problem details | A | day 001 | 2 (day 002, day 003) | practising (problem+json fixed; the 200 body still has problem fields) |
+| ruff and mypy | A | day 001 | 2 (day 003) | practising |
+| TypeScript types, union types, `Record` | B | day 001 | 1 (day 002) | practising (next B turn) |
 | React components and props | B | day 001 | 1 (day 002) | practising |
 | Testing Library queries by role | B | day 001 | 1 (day 002) | practising (used native `<output>`, beyond the guide) |
-| GitHub rulesets and repo security settings | C | day 001 | 1 (day 002) | practising |
-| A test proves the rule, not the symptom (regression tests, spies) | A | day 002 | 0 | new |
-| Pydantic models, constraints and `extra="forbid"` | A | day 002 | 0 | new |
-| Typed arrays of objects | B | day 002 | 0 | new |
-| Rendering lists with `key`; testing a page | B | day 002 | 0 | new |
-| Reading API JSON with `jq` | C | day 002 | 0 | new |
-| Declarative, idempotent apply (`PUT`) | C | day 002 | 0 | new |
+| GitHub rulesets and repo security settings | C | day 001 | 1 (day 002) | routine (two done, few hints) |
+| A test proves the rule, not the symptom (regression tests, spies, asserting the reason) | A | day 002 | 1 (day 003, drill A) | practising (spy: without help; the time-zone test proved the wrong rule) |
+| Pydantic models, constraints, `Literal`, `AwareDatetime`, `extra="forbid"` | A | day 002 | 1 (day 003, drill A) | practising |
+| Typed arrays of objects | B | day 002 | 0 | applied (day 002); due in the next B |
+| Rendering lists with `key`; testing a page | B | day 002 | 0 | applied (day 002, a `Set` for uniqueness); due in the next B |
+| Reading API JSON with `jq` | C | day 002 | 0 | applied beyond the drill (day 002); due in the C-fix stretch |
+| Declarative, idempotent apply (`PUT`) | C | day 002 | 0 | applied (day 002) |
+| `pytest.mark.parametrize` | A | day 002 | 1 (day 003, drill A, worked example) | practising (asked for more guidance) |
+| A POST route with a Pydantic body; `202 Accepted` | A | day 003 | 0 | new |
+| Exception handlers; problem details that never echo input | A | day 003 | 0 | new |
 
 Statuses: **new** (seen once) → **practising** → **routine** (used without hints twice). Day 001 introduced more concepts than the limit, because it bootstraps everything; the next days repeat these before adding new ones.
 

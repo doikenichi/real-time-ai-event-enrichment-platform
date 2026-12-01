@@ -73,6 +73,8 @@ One question tied to today's work. Answer it in `docs/interview/README.md`, citi
 - Challenges are researched before they're written: current industry standards, primary sources, and current stable, non-deprecated APIs and versions.
 - Security is part of the definition of done (the `security-hardening` checklist).
 - Every challenge has an automated "done when" check.
+- Every file path in a challenge, guide or drill is written from the repo root (`services/ingest-api/src/ingest_api/app.py`, the root `README.md`), never a bare file name. *(Added after Day 002, when "`README.md`" was ambiguous.)*
+- Every "red" check names the failure the learner should see (for example `assert 404 == 202` or `DID NOT RAISE`), so a test that is green for the wrong reason shows up at once.
 - TDD: commit at each green step (`day-NNN: <behaviour>`), so the review can see red → green → refactor.
 - Reference solutions never appear in the day's challenge. They arrive the next day in `REVIEW.md`.
 - After merge, archive the change: `openspec archive <id>`.
