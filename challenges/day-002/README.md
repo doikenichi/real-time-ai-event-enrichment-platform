@@ -140,6 +140,7 @@ openspec validate show-service-status-on-home --strict
 **2. Red:** drill C, two failing checks.
 **3. Green:** add `allowed_merge_methods` to the ruleset file, then `PUT` it; turn off squash with `PATCH`.
 **4. Docs (≈2 min):** `README.md`, Security: how changes land, and why.
+Changes land on `main` only through PRs merged with **Rebase and merge**. This keeps every red → green commit in the history, so code review and `git bisect` can see each step. The rules live in `.github/rulesets/protect-main.json` and are applied with `gh api --method PUT`.
 
 **Done when:**
 ```bash
