@@ -57,3 +57,12 @@ def test_a_timestamp_without_a_time_zone_is_rejected() -> None:
             {**VALID_DETECTION, "observed_at": "2026-11-30T02:14:05"}
         )
     assert error.value.errors()[0]["type"] == "timezone_aware"
+
+
+@pytest.mark.parametrize("label", ["banana", "person", ""])
+def test_an_unknown_label_is_rejected(label: str) -> None:
+    with pytest.raises(ValidationError) as error:
+        CameraDetection.model_validate({**VALID_DETECTION, "label": label})
+
+    # The reason must be "this field isn't allowed", not some other validation error.
+    assert error.value.errors()[0]["type"] == "literal_error"
