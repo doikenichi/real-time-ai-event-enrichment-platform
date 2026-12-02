@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # lab: short commands for the daily loop, so your time goes to the challenge, not to typing.
 #
-#   lab start [NNN]       switch to work/day-NNN (create it from main if new) and start the timer
+#   lab start [NNN]       switch to lab/day-NNN (create it from main if new) and start the timer
 #   lab pull              bring in the mentor's latest changes to your day branch (git pull --rebase)
 #   lab test a|b [filter] run the tests once (filter = part of a test name)
 #   lab watch a|b         re-run the tests on every save (stop with Ctrl+C)
@@ -26,7 +26,7 @@ now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 day_from_branch() {
   local branch
   branch="$(git branch --show-current)"
-  [[ "$branch" =~ day-([0-9]{3}) ]] || die "not on a day branch (work/day-NNN); run: lab start NNN"
+  [[ "$branch" =~ day-([0-9]{3}) ]] || die "not on a day branch (lab/day-NNN); run: lab start NNN"
   printf '%s' "${BASH_REMATCH[1]}"
 }
 
@@ -68,7 +68,7 @@ cmd_start() {
   local day="${1:-}"
   if [ -z "$day" ]; then day="$(day_from_branch)"; fi
   day="$(printf '%03d' "$((10#$day))")"
-  local branch="work/day-$day"
+  local branch="lab/day-$day"
   if [ "$(git branch --show-current)" != "$branch" ]; then
     git fetch --quiet origin
     if git show-ref --quiet "refs/heads/$branch"; then

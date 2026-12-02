@@ -13,9 +13,15 @@ The platform SHALL represent one camera detection as a `CameraDetection` event w
 - **WHEN** the detection is validated
 - **THEN** it is rejected with a validation error
 
-<!-- TODO (learner): add the scenario "a timestamp without a time zone is rejected".
-     Say what the input looks like and what happens. Then run:
-     openspec validate add-camera-detection-event --strict -->
+#### Scenario: a timestamp without a time zone is rejected
+- **GIVEN** the back-door camera saw a person with confidence 0.91 at 2026-11-30T02:14:05
+- **WHEN** the detection is validated
+- **THEN** it is rejected, with error reason "timezone_aware"
+
+#### Scenario: an unknown label is rejected
+- **GIVEN** the back-door camera saw a banana with confidence 0.91 at 2026-11-30T02:14:05
+- **WHEN** the detection is validated
+- **THEN** it is rejected, with error reason "literal_error"
 
 ### Requirement: No identity attributes
 A `CameraDetection` MUST NOT carry any attribute that identifies a person or a vehicle (ADR-0007). It SHALL refuse every field that its schema doesn't define.
