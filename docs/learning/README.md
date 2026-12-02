@@ -59,6 +59,23 @@ lab answer a 001          # a specific day
 ```
 It asks "have you tried?" first, and notes in your session log that you opened it, which counts as a hint in the review, not a failure.
 
+## Warm-up in the chat (outside the 60 minutes)
+The scheduled daily run ends with your warm-up, and you can run it any time in Claude Code with `/lab-warmup` (your personal skill `lab-warmup`), about 10–15 minutes:
+1. **Review:** a quiz on 5–7 past concepts that are due (spaced repetition: about 1, 3, 7 and 21 days after you last used them), plus anything in `skills_to_reinforce` or missed in a recent warm-up.
+2. **Preview:** flashcards for today's new concepts, and one "predict the outcome" question.
+
+**Half lab, half books.** The quiz and the flashcards are split 50/50:
+- **Lab half:** concepts from the challenges (the concept ladder and the day's new concept cards).
+- **Book half:** the sections assigned in `docs/READING.md` ("Reading this week" and the book references of recent challenges), with spaced review of earlier assignments. Questions are paraphrased in Claude's own words; no passages are reproduced.
+
+**Where the book half comes from**, best source first:
+1. **Your own copies**, read only on your computer: in the repo, inside Claude Code (the CLI), run **`/lab-warmup`** for the whole warm-up, or **`/lab-warmup books`** for just the book half after the scheduled run. Claude Code reads only the assigned sections from your git-ignored copies in `docs/books/` (or the folder in `$LAB_BOOKS_DIR`), asks one question at a time and waits for your answer. Nothing from the books is committed or shared, and Claude writes only paraphrases (at most one short quote per book).
+2. **Your reading notes** in `docs/reading-notes/` (your own words, so they're always fine to use).
+3. **The free online editions:** Inference Engineering (baseten.co) and Architecture Patterns with Python (cosmicpython.com).
+4. **General knowledge** of the assigned chapter's concepts, labelled "check against your copy", when none of the above is available, for example in the scheduled run before you've connected the folder.
+
+Then start the timer with `lab start NNN`. The warm-up isn't counted in the lab's 60 minutes or in the pace factor. If you want, add one line to the day's `FEEDBACK.md`, "Warm-up: missed X, Y" (concepts or book sections, for example "DDIA ch. 2: data models"), and the mentor brings them back sooner. For the warm-up to work well, every concept card's "Status" line must be up to date, and the concept ladder must record when each concept was last practised.
+
 ## Feedback and pace
 Two sources tell the mentor how a day really went. The mentor uses them to size the next day.
 
