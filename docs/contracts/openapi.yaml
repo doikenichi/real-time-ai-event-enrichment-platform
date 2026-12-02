@@ -41,6 +41,25 @@ paths:
   #   - requestBody: application/json, schema $ref: "./schemas/camera-detection.v1.json"
   #   - "202": the detection was accepted for processing
   #   - "422": application/problem+json, schema $ref: "#/components/schemas/ValidationProblem"
+  /events:
+    post:
+      summary: "Creates an Event"
+      operationId: event_create
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "./schemas/camera-detection.v1.json"
+      responses:
+        "202":
+          description: the detection was accepted for processing
+        "422":
+          description: validation failed; one or more fields are missing or invalid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ValidationProblem"
 components:
   schemas:
     ProblemDetails:
