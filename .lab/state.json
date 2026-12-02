@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "current_day": 3,
-  "next_day": 4,
+  "current_day": 4,
+  "next_day": 5,
   "phase": 0,
-  "milestone": "Phase 0 — Foundations: POST /events with problem details without values (day 003); next: safe logging of refused fields, first exploratory session, CameraHeartbeat, CircleCI, dashboard with real readiness",
+  "milestone": "Phase 0 — Foundations: privacy-safe logging of refused fields and the first exploratory session (day 004); next: dashboard with real readiness (B), first CircleCI pipeline (C), CameraHeartbeat, e2e project",
   "timezone": "America/Edmonton",
-  "last_reviewed_commit": "1c778a85d1961d677a27f741e1bf0f2578fe2629",
+  "last_reviewed_commit": "d6ebaa33a19712e49a989e5cfed0fcfc6267778d",
   "days": [
     {
       "day": 1,
@@ -106,7 +106,8 @@
             "a POST route with a Pydantic body (202)",
             "an exception handler for RequestValidationError -> problem details"
           ],
-          "status": "assigned"
+          "status": "done",
+          "drill_status": "partial"
         },
         {
           "id": "C-fix",
@@ -115,29 +116,74 @@
           "feature": "wave 1 delivery enabler",
           "minutes_at_pace": 5,
           "level": 3,
-          "status": "assigned"
+          "status": "partial"
         }
       ],
       "interview_drill": {
         "angle": "QA/SDET",
         "question": "A teammate's new test, 'timestamps without a time zone are rejected', is green on the first run. How do you check it's green for the right reason, and what practices stop tests like that from reaching main?"
+      },
+      "review": "challenges/day-003/REVIEW.md",
+      "notes": "Drill A partial (time zone fixed for the right reason; label Literal lists the dashboard's service states, partly my instruction showing them next to the step) -> day 004 drill A. A done without hints (202 body hard-coded with 'event_id ' -> left for the day 004 exploratory session). C-fix reported done but never saved -> day 004. Warm-up took 80 min (inside the timer). Pace factor 6.7; plan_with 5.6."
+    },
+    {
+      "day": 4,
+      "date": "2026-12-03",
+      "theme": "Refused fields leave no trace, and the first exploratory session",
+      "feature_wave": 1,
+      "challenges": [
+        {
+          "id": "A",
+          "track": "backend",
+          "title": "Refused fields are logged by name, never by value (caplog) (+ drill: every label in the spec is accepted)",
+          "feature": "F1 (wave 1), J2; prepares F6",
+          "openspec_change": "log-rejected-fields-safely",
+          "drill_openspec_change": "accept-every-detection-label",
+          "minutes_at_pace": 39,
+          "level": 1,
+          "new_concepts": [
+            "pytest caplog",
+            "structured logging with a module logger and extra"
+          ],
+          "status": "assigned"
+        },
+        {
+          "id": "C-explore",
+          "track": "exploratory",
+          "title": "First exploratory session: POST /events, Antisocial tour, persona Dev (EST ch. 3-4)",
+          "feature": "F1 (wave 1), J2; checks F6",
+          "minutes_at_pace": 18,
+          "status": "assigned"
+        },
+        {
+          "id": "C-fix",
+          "track": "cloud-devops-ai",
+          "title": "'How changes land' in the root README (carried over, never saved on day 003)",
+          "minutes_at_pace": 3,
+          "level": 3,
+          "status": "assigned"
+        }
+      ],
+      "interview_drill": {
+        "angle": "full stack",
+        "question": "A teammate wants to debug refused events by logging the whole request body at DEBUG level, 'only in development'. What do you say, and how do you make the safe path the easy one?"
       }
     }
   ],
   "carry_over": [
-    "day 002 A (time zone, label) folded into day 003 drill A",
-    "day 002 C docs (root README) folded into day 003 C-fix",
-    "B: dashboard shows real readiness from ingest-api (F2) — next B turn",
-    "C: first CircleCI pipeline (lint -> unit tests, JUnit + CTRF) — next C turn; needs a CircleCI account",
-    "log-rejected-fields-safely (caplog) moved to day 004 A"
+    "day 003 drill A (label Literal) -> day 004 drill A",
+    "day 003 C-fix (root README) -> day 004 C-fix",
+    "202 body ('event_id ' key, hard-coded '123') -> found in the day 004 exploratory session, fixed test-first after",
+    "B: dashboard shows real readiness from ingest-api (F2) -> day 005",
+    "C: first CircleCI pipeline (lint -> unit tests, JUnit + CTRF) -> after B; needs a CircleCI account"
   ],
   "skills_to_reinforce": [
-    "see red before green (was it ever red?)",
-    "assert the reason, not just that an error happened",
-    "problem details only for errors",
+    "test both sides of a rule (allowed and refused values)",
     "spec, test and code say the same thing",
-    "day-NNN commit prefix: run lab save in the terminal",
-    "start the timer before the drill"
+    "problem details only for errors (/readyz 200 body)",
+    "lab save right after each check passes",
+    "start the timer after the warm-up, before the drill",
+    "assert the reason, not just that an error happened"
   ],
   "accounts_needed": {
     "circleci": "needed soon in Phase 0 (sign in with GitHub, enable this repo)",
@@ -150,7 +196,8 @@
     "Learner can record real footage from own premises for real video analysis and extract frames (ffmpeg). Plan it with F19 (Phase 8): footage stays in git-ignored data/footage/, recorded detector/vision outputs in tests, privacy rules from ADR-0007.",
     "2026-11-27: added ADR-0009 (CTRF, Allure 3, ReportPortal, testing indicators in F17), ADR-0010 (Argo CD GitOps on the local cluster), ADR-0011 (dev container, mentor-provided). New tools go into .devcontainer in the phase that needs them.",
     "2026-11-29: the skills repo (doikenichi/spec-driven-tdd-agent-skills) wasn't attached to this session, so the skills re-sync check was skipped. PyPI and npm weren't reachable from the mentor sandbox, so Python and TS tests were reviewed statically; the new Pydantic model and its tests were verified with Pydantic 2.13 on Python 3.13.",
-    "2026-12-01: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). FastAPI isn't installable in the mentor sandbox (no network for pip), so the Day 003 API answer wasn't run; the drill answer and the Pydantic model were run with Pydantic 2.13 on Python 3.13."
+    "2026-12-01: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). FastAPI isn't installable in the mentor sandbox (no network for pip), so the Day 003 API answer wasn't run; the drill answer and the Pydantic model were run with Pydantic 2.13 on Python 3.13.",
+    "2026-12-02: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). No package network in the mentor sandbox: Day 003 and Day 004 Python tests were reviewed by reading, not run; the logging record shape and the explore.py formatter were checked with the standard library on Python 3.13."
   ],
   "learner": {
     "experience": {
@@ -164,34 +211,22 @@
       "B": 1,
       "C": 3
     },
-    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix."
+    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix. Day 003 review (2026-12-02): drill A partial (label words, partly my instruction), A done without hints, C-fix not saved; pace factor 6.7, plan_with 5.6; warm-up took 80 min, so it's cut to 6+6+1 items with one-line explanations. Levels unchanged (A 1, B 1, C 3)."
   },
   "planned_next": [
     {
-      "day": 4,
-      "track": "A",
-      "title": "Refused fields are logged without their values (caplog)",
-      "openspec_change": "log-rejected-fields-safely",
-      "feature": "F1 (wave 1), J2; prepares F6",
-      "new_concepts": [
-        "structured logging with the standard library",
-        "pytest caplog"
-      ]
-    },
-    {
-      "day": 4,
-      "track": "exploratory",
-      "title": "First exploratory session: POST /events and the probes (EST ch. 3, testing in the small: input and state)",
-      "feature": "F1",
-      "note": "weekly session; POST /events exists after day 003"
-    },
-    {
-      "day": "5+",
+      "day": 5,
       "track": "B",
-      "title": "The dashboard shows ingest-api's real readiness (F2)"
+      "title": "The dashboard shows ingest-api's real readiness (F2)",
+      "feature": "F2 (wave 1), J1"
     },
     {
-      "day": "5+",
+      "day": "5-6",
+      "track": "A",
+      "title": "The 202 answer returns the real event_id (from the exploratory session), then CameraHeartbeat v1 (F1)"
+    },
+    {
+      "day": "6+",
       "track": "C",
       "title": "First CircleCI pipeline: lint -> unit tests, JUnit and CTRF artifacts"
     }
