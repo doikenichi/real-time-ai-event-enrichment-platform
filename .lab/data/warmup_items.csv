@@ -1,1 +1,14 @@
 item_id,day,given_at,given_by,part,source,topic_id,topic,book,section,prompt
+d004-q1,4,2026-12-02T23:48:51Z,scheduled-run,review,lab,test-both-sides-equivalence-partitioning,Testing both sides of an allow-list,,,"The label tests refused banana, Person and empty, yet a wrong Literal passed them. Which added test catches it?"
+d004-q2,4,2026-12-02T23:48:51Z,scheduled-run,review,lab,problem-details-no-echo,"Problem details reason: error type, not msg or input",,,"Why does each 422 error entry carry the Pydantic error type as its reason, and not msg or input?"
+d004-q3,4,2026-12-02T23:48:51Z,scheduled-run,review,lab,red-before-green,Was it ever red?,,,A new test passes on its first run. What do you do before trusting it?
+d004-q4,4,2026-12-02T23:48:51Z,scheduled-run,review,book,ddia-ch9-unreliable-clocks,Naive timestamps and unreliable clocks,DDIA,ch. 9,Why can a timestamp without an offset not be placed on one timeline across cameras?
+d004-q5,4,2026-12-02T23:48:51Z,scheduled-run,review,book,app-ch4-thin-web-layer,A thin web layer,APP,ch. 4,"Which job belongs in the FastAPI route of POST /events, and which does not?"
+d004-q6,4,2026-12-02T23:48:51Z,scheduled-run,review,book,est-ch3-testing-in-the-small,Testing in the small: user input,EST,ch. 3,Which input idea best matches varying user input in the small for a JSON API?
+d004-f1,4,2026-12-02T23:48:51Z,scheduled-run,preview,lab,pytest-caplog,pytest caplog fixture,,,"A pytest helper you name as a parameter, which collects every log record written during the test."
+d004-f2,4,2026-12-02T23:48:51Z,scheduled-run,preview,lab,structured-logging-extra,Structured logging with extra,,,"A short fixed message plus named fields passed with extra, so logs can be searched like data."
+d004-f3,4,2026-12-02T23:48:51Z,scheduled-run,preview,lab,logging-no-pii,Never log exc.errors() or the body,,,Logging the validation errors as they are would copy what into the logs?
+d004-f4,4,2026-12-02T23:48:51Z,scheduled-run,preview,book,est-ch4-antisocial-tour,Antisocial tour,EST,ch. 4,"A tour where you do the opposite of what a polite user would: wrong types, illegal input, wrong order."
+d004-f5,4,2026-12-02T23:48:51Z,scheduled-run,preview,book,fp-ch18-context-managers,Context managers and with,FP,ch. 18,"An object whose setup runs on entering a with block and whose cleanup runs on leaving it, even on error."
+d004-f6,4,2026-12-02T23:48:51Z,scheduled-run,preview,book,ddia-ch5-schema-evolution,A published schema is a promise,DDIA,ch. 5,Removing a value from a published enum breaks which side: old writers or new readers?
+d004-p1,4,2026-12-02T23:48:51Z,scheduled-run,predict,lab,logging-extra-reserved-keys,extra keys that clash with LogRecord,,,"Predict: logger.warning('overheating', extra={'name': 'kitchen'})."
