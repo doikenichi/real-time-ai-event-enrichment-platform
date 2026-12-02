@@ -59,7 +59,7 @@ def test_a_timestamp_without_a_time_zone_is_rejected() -> None:
     assert error.value.errors()[0]["type"] == "timezone_aware"
 
 
-@pytest.mark.parametrize("label", ["banana", "person", ""])
+@pytest.mark.parametrize("label", ["banana", "Person", ""])
 def test_an_unknown_label_is_rejected(label: str) -> None:
     with pytest.raises(ValidationError) as error:
         CameraDetection.model_validate({**VALID_DETECTION, "label": label})
