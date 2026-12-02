@@ -52,7 +52,8 @@ def test_identity_attributes_are_rejected(attribute: str) -> None:
 # Why: cameras have skewed clocks and different zones (DDIA ch. 9). A time like
 # "2026-11-30T02:14:05" with no offset can't be placed on one timeline.
 def test_a_timestamp_without_a_time_zone_is_rejected() -> None:
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError) as error:
         CameraDetection.model_validate(
-            {**VALID_DETECTION, "observed_at ": "2026-11-30T02:14:05"}
+            {**VALID_DETECTION, "observed_at": "2026-11-30T02:14:05"}
         )
+    assert error.value.errors()[0]["type"] == "timezone_aware"
