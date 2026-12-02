@@ -1,0 +1,51 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "item_id",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "pattern": "d[0-9]{3}-[qfp][0-9]+(-[a-z0-9]+)?"
+      }
+    },
+    {
+      "name": "recorded_at",
+      "type": "datetime",
+      "description": "When the result was written (ISO 8601 with a time zone, for example 2026-12-02T03:15:00Z)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "result",
+      "type": "string",
+      "description": "correct, missed, or unsure (guessed or half knew)",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "correct",
+          "missed",
+          "unsure"
+        ]
+      }
+    }
+  ],
+  "primaryKey": [
+    "item_id",
+    "recorded_at"
+  ],
+  "foreignKeys": [
+    {
+      "fields": [
+        "item_id"
+      ],
+      "reference": {
+        "resource": "warmup_items",
+        "fields": [
+          "item_id"
+        ]
+      }
+    }
+  ]
+}

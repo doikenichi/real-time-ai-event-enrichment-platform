@@ -62,3 +62,6 @@ practice/
 
 # Next.js local config (telemetry preference), per machine
 /web/dashboard/cache/
+
+# The running lab timer (scripts/lab), per machine
+.lab/timer

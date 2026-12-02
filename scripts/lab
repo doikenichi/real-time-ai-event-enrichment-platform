@@ -7,14 +7,20 @@
 #   lab watch a|b         re-run the tests on every save (stop with Ctrl+C)
 #   lab check a|b         auto-fix formatting and lint, then type-check
 #   lab save "message"    commit everything as "day-NNN: message"
-#   lab stop              stop the timer; the session time goes into the day's sessions.log
+#   lab stop              stop the timer; the session goes into .lab/data/sessions.csv
 #   lab finish            stop the timer, push, and open (or show) the PR into main
 #   lab time              show today's total time so far
 #   lab answer ID [NNN]   show an answer sheet (drill-a, a, drill-b, b, …), after asking if you've tried
+#   lab feedback [NNN]    answer a few questions about the day (2 minutes); saved in feedback.csv
+#   lab warmup [WORDS]    record how the warm-up went: `lab warmup missed q3 q5 correct rest`,
+#                         or just `lab warmup` to go through the items one by one
+#   lab data              check the lab data against its schemas (and that rows were only appended)
 #
-# The timer writes start/stop lines to challenges/day-NNN/sessions.log (committed), so the
-# mentor sees your real time without you tracking anything. Forgot `lab stop`? The next
-# `lab start` closes the old session at its last commit.
+# Your time, feedback and warm-up results are rows in the CSV files in .lab/data/ (ADR-0015),
+# checked against a schema each time something is added, and committed, so the mentor sees
+# how the day really went without you tracking anything. The running timer lives in
+# .lab/timer (not committed). Forgot `lab stop`? The next `lab start` closes the old session
+# at its last commit.
 set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
@@ -30,38 +36,35 @@ day_from_branch() {
   printf '%s' "${BASH_REMATCH[1]}"
 }
 
-log_file() { printf 'challenges/day-%s/sessions.log' "$1"; }
+TIMER=.lab/timer          # the running session: "NNN START", not committed
+DATA=.lab/data            # the committed CSV tables (ADR-0015)
+labdata() { python3 scripts/labdata.py "$@"; }
 
-session_open() { # prints the open start time, if the last line is a start
-  local file="$1"
-  [ -f "$file" ] || return 1
-  local last
-  last="$(tail -n 1 "$file")"
-  [[ "$last" == start* ]] && printf '%s' "${last#start }"
+commit_data() { # $1 = day, $2 = message
+  git add "$DATA"
+  git commit --quiet -m "day-$(printf '%03d' "$((10#$1))"): $2" -- "$DATA" 2>/dev/null || true
 }
 
-close_session() { # $1 = day, $2 = end time
-  local file start
-  file="$(log_file "$1")"
-  if start="$(session_open "$file")"; then
-    printf 'stop %s\n' "$2" >>"$file"
-    local mins=$(( ( $(date -u -d "$2" +%s) - $(date -u -d "$start" +%s) ) / 60 ))
-    printf 'Session: %d min.\n' "$mins"
+close_session() { # $1 = end time, $2 = closed_by (stop, finish or next-start)
+  [ -f "$TIMER" ] || return 0
+  local day start end="$1"
+  read -r day start <"$TIMER"
+  if [ "$(date -u -d "$end" +%s)" -lt "$(date -u -d "$start" +%s)" ]; then end="$start"; fi
+  local secs=$(( $(date -u -d "$end" +%s) - $(date -u -d "$start" +%s) ))
+  local mins; mins="$(awk -v s="$secs" 'BEGIN { printf "%.1f", s / 60 }')"
+  labdata append sessions "day=$((10#$day))" "started_at=$start" "stopped_at=$end" "minutes=$mins" "closed_by=$2" ||
+    die "the session wasn't saved; the timer is still in $TIMER (fix the problem above, then run lab stop again)"
+  rm -f "$TIMER"
+  printf 'Session: %s min.\n' "$mins"
+}
+
+total_minutes() { # $1 = day: saved sessions plus the running one
+  local total; total="$(labdata minutes --day "$((10#$1))")"
+  if [ -f "$TIMER" ]; then
+    local day start; read -r day start <"$TIMER"
+    if [ "$day" = "$1" ]; then total="$(awk -v t="$total" -v s="$(( $(date -u +%s) - $(date -u -d "$start" +%s) ))" 'BEGIN { print t + s / 60 }')"; fi
   fi
-}
-
-total_minutes() {
-  local file start total=0
-  file="$(log_file "$1")"
-  [ -f "$file" ] || { echo 0; return; }
-  while read -r kind when; do
-    if [ "$kind" = start ]; then start="$when"; fi
-    if [ "$kind" = stop ] && [ -n "${start:-}" ]; then
-      total=$(( total + ( $(date -u -d "$when" +%s) - $(date -u -d "$start" +%s) ) / 60 )); start=""
-    fi
-  done <"$file"
-  if [ -n "${start:-}" ]; then total=$(( total + ( $(date -u +%s) - $(date -u -d "$start" +%s) ) / 60 )); fi
-  echo "$total"
+  printf '%.0f' "$total"
 }
 
 cmd_start() {
@@ -80,11 +83,12 @@ cmd_start() {
     fi
   fi
   mkdir -p "challenges/day-$day"
-  local file; file="$(log_file "$day")"
-  if session_open "$file" >/dev/null; then # an unclosed session: end it at the last commit
-    close_session "$day" "$(git log -1 --format=%cI | xargs -I{} date -u -d {} +%Y-%m-%dT%H:%M:%SZ)" >/dev/null
+  if [ -f "$TIMER" ]; then # a forgotten session: end it at the last commit
+    local old_day; read -r old_day _ <"$TIMER"
+    close_session "$(git log -1 --format=%cI | xargs -I{} date -u -d {} +%Y-%m-%dT%H:%M:%SZ)" next-start >/dev/null
+    commit_data "$old_day" "session log"
   fi
-  printf 'start %s\n' "$(now)" >>"$file"
+  printf '%s %s\n' "$day" "$(now)" >"$TIMER"
   printf 'On %s. Timer started. Today so far: %s min.\n' "$branch" "$(total_minutes "$day")"
 }
 
@@ -129,15 +133,15 @@ cmd_save() {
   git log -1 --format='Saved %h: %s'
 }
 
-cmd_stop() {
+cmd_stop() { # $1 = closed_by (stop or finish)
   local day; day="$(day_from_branch)"
-  close_session "$day" "$(now)" || true
-  git add "$(log_file "$day")" 2>/dev/null && git commit --quiet -m "day-$day: session log" -- "$(log_file "$day")" 2>/dev/null || true
+  close_session "$(now)" "${1:-stop}"
+  commit_data "$day" "session log"
   printf 'Today so far: %s min.\n' "$(total_minutes "$day")"
 }
 
 cmd_finish() {
-  cmd_stop
+  cmd_stop finish
   git push --quiet -u origin "$(git branch --show-current)"
   gh pr view --json url --jq .url 2>/dev/null || gh pr create --fill --base main
 }
@@ -155,11 +159,29 @@ cmd_answer() {
     read -r -p "Have you tried $id yourself first? [y/N] " reply
     [[ "$reply" =~ ^[Yy] ]] || { echo "Good call. Try it, open a hint, or ask the AI tutor first."; return 0; }
   fi
-  printf '%s %s %s\n' "answer" "$(now)" "$id" >>"$(log_file "$day")" 2>/dev/null || true
+  labdata append answer_sheets "day=$((10#$day))" "opened_at=$(now)" "sheet=$id" >/dev/null || true
+  commit_data "$day" "answer sheet $id opened"
   git show "FETCH_HEAD:$path" | ${PAGER:-less -R}
 }
 
 cmd_time() { printf 'Today so far: %s min.\n' "$(total_minutes "$(day_from_branch)")"; }
+
+cmd_feedback() {
+  local day="${1:-}"
+  if [ -z "$day" ]; then day="$(day_from_branch)"; fi
+  day="$(printf '%03d' "$((10#$day))")"
+  labdata feedback --day "$((10#$day))" && commit_data "$day" "feedback"
+}
+
+cmd_warmup() {
+  local day; day="$(day_from_branch)"
+  labdata warmup --day "$((10#$day))" "$@" && commit_data "$day" "warm-up results"
+}
+
+cmd_data() {
+  git fetch --quiet origin main 2>/dev/null || true
+  labdata validate --base origin/main
+}
 
 case "${1:-help}" in
   start) shift; cmd_start "$@" ;;
@@ -168,9 +190,12 @@ case "${1:-help}" in
   watch) shift; cmd_watch "$@" ;;
   check) shift; cmd_check "$@" ;;
   save) shift; cmd_save "$@" ;;
-  stop) cmd_stop ;;
+  stop) cmd_stop stop ;;
   finish) cmd_finish ;;
   time) cmd_time ;;
   answer) shift; cmd_answer "$@" ;;
+  feedback) shift; cmd_feedback "$@" ;;
+  warmup) shift; cmd_warmup "$@" ;;
+  data) cmd_data ;;
   *) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0" ;;
 esac

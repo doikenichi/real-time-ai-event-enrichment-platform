@@ -5,19 +5,19 @@ Used by the mentor in each review to calibrate the size of the next day's challe
 (docs/learning/README.md, "Feedback and pace"). Standard library only; needs the gh CLI.
 
     python3 scripts/pace_report.py --pr 13              # Markdown report
-    python3 scripts/pace_report.py --pr 13 --json       # JSON for .lab/pace.json
+    python3 scripts/pace_report.py --pr 13 --json       # JSON, for the rows of .lab/data/pace.csv
     python3 scripts/pace_report.py --pr 4 --pr 13       # a day split over two PRs
 
 What it measures (commit timestamps are evidence, not the whole truth: reading,
 thinking and setup before the first commit are invisible, so the learner's own
-FEEDBACK.md always wins when the two disagree):
+feedback in .lab/data/feedback.csv always wins when the two disagree):
 - active minutes: commits are grouped into sessions (a gap over SESSION_GAP_MIN starts
   a new one); each session counts last - first + LEAD_IN_MIN for the work before its
   first commit
 - minutes and commits per challenge, from the paths each commit touches
 - TDD signals: test-only commits (red steps), code commits without tests
-- the timer: if `scripts/lab` wrote challenges/day-NNN/sessions.log, its total minutes
-  (the most accurate number, after the learner's own FEEDBACK.md)
+- the timer: the day's minutes in .lab/data/sessions.csv, written by `lab start`/`lab stop`
+  (the most accurate number, after the learner's own feedback), and the answer sheets opened
 - cycle time: the median minutes between commits in a session; it falls as TDD gets routine
 - friction signals: learner edits to challenge files (often a fix to unclear or wrong
   instructions), commits fixing lint or types, commit messages without the day prefix
@@ -27,13 +27,14 @@ from __future__ import annotations
 
 import argparse
 import statistics
-from pathlib import Path
 import json
 import re
 import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import datetime
+
+import labdata  # same folder: the lab's CSV tables (ADR-0015)
 
 REPO = "doikenichi/real-time-ai-event-enrichment-platform"
 SESSION_GAP_MIN = 45
@@ -160,22 +161,6 @@ def report(commits: list[Commit], day_prefix: str | None = None) -> dict[str, ob
     }
 
 
-def logged_minutes(log_text: str) -> float:
-    """Total minutes from a sessions.log written by `scripts/lab` (start/stop lines)."""
-    total, start = 0.0, None
-    for line in log_text.splitlines():
-        kind, _, when = line.partition(" ")
-        if not when:
-            continue
-        moment = datetime.fromisoformat(when.replace("Z", "+00:00"))
-        if kind == "start":
-            start = moment
-        elif kind == "stop" and start is not None:
-            total += (moment - start).total_seconds() / 60
-            start = None
-    return round(total, 1)
-
-
 def cycle_minutes(commits: list[Commit]) -> float | None:
     """Median minutes between consecutive learner commits in the same session (red, green, refactor...)."""
     gaps = [
@@ -232,10 +217,10 @@ def main(argv: list[str]) -> int:
         commits = [c for c in commits if c.when >= since]
     data = report(commits, f"{args.day}:" if args.day else None)
     if args.day:
-        log = Path(f"challenges/{args.day}/sessions.log")
-        if log.exists():
-            data["timer_minutes"] = logged_minutes(log.read_text())
-            data["answer_sheets_opened"] = [line.split(" ", 2)[2] for line in log.read_text().splitlines() if line.startswith("answer ")]
+        tables = labdata.load_package()
+        number = int(args.day.removeprefix("day-"))
+        data["timer_minutes"] = labdata.timer_minutes(tables, number)
+        data["answer_sheets_opened"] = labdata.answer_sheets(tables, number)
     print(json.dumps(data, indent=2, ensure_ascii=False) if args.json else to_markdown(data))
     return 0
 

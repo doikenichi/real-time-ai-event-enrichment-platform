@@ -20,7 +20,7 @@ Each challenge also has:
 - **a practice drill**, `drill-<a|b|c>.md`: a 5–15 minute warm-up with the same concepts that builds a small, real piece of the product (a helper, a type, a config file), which the challenge then reuses. Only when that isn't possible, a standalone drill in a git-ignored `practice/` folder
 - **answer sheets** for the drill and the challenge, kept on the separate `answers` branch (`answers/day-NNN/`), so they can't be seen by accident. Read one on purpose with `lab answer <id>`.
 
-Each day folder also has an empty `FEEDBACK.md` (from `challenges/FEEDBACK-template.md`) for the learner's own report: minutes, difficulty, clarity, hints, and what was wrong in the instructions. The mentor reads it first in the next review, together with `scripts/pace_report.py` (see "Feedback and pace" in `docs/learning/README.md`). A day has up to 3 challenges: fewer when the learner's pace says 3 won't fit in 60 minutes.
+The learner's own report (minutes, difficulty, clarity, hints, and what was wrong in the instructions) is collected by `lab feedback` into `.lab/data/feedback.csv` (ADR-0015). The mentor reads it first in the next review, together with `scripts/pace_report.py` (see "Feedback and pace" in `docs/learning/README.md`). A day has up to 3 challenges: fewer when the learner's pace says 3 won't fit in 60 minutes.
 
 ## Format of `README.md`
 

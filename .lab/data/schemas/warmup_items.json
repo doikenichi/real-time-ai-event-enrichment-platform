@@ -1,0 +1,127 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "item_id",
+      "type": "string",
+      "description": "d<day>-<q|f|p><n>, for example d004-q3; shown to the learner as [q3]",
+      "constraints": {
+        "required": true,
+        "unique": true,
+        "pattern": "d[0-9]{3}-[qfp][0-9]+(-[a-z0-9]+)?"
+      }
+    },
+    {
+      "name": "day",
+      "type": "integer",
+      "description": "Lab day number (1 for day-001)",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 999
+      }
+    },
+    {
+      "name": "given_at",
+      "type": "datetime",
+      "description": "When the warm-up was given (ISO 8601 with a time zone, for example 2026-12-02T03:15:00Z)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "given_by",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "scheduled-run",
+          "lab-warmup-skill"
+        ]
+      }
+    },
+    {
+      "name": "part",
+      "type": "string",
+      "description": "review quiz, preview flashcard, or predict the outcome",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "review",
+          "preview",
+          "predict"
+        ]
+      }
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "lab",
+          "book"
+        ]
+      }
+    },
+    {
+      "name": "topic_id",
+      "type": "string",
+      "description": "Stable key for spaced repetition, for example pytest-parametrize or ddia-ch2-data-models",
+      "constraints": {
+        "required": true,
+        "pattern": "[a-z0-9]+(-[a-z0-9]+)*",
+        "maxLength": 80
+      }
+    },
+    {
+      "name": "topic",
+      "type": "string",
+      "description": "The concept or book section in plain words",
+      "constraints": {
+        "required": true,
+        "maxLength": 200
+      }
+    },
+    {
+      "name": "book",
+      "type": "string",
+      "description": "Book rows only",
+      "constraints": {
+        "enum": [
+          "DDIA",
+          "AIE",
+          "DMLS",
+          "MLSDI",
+          "IE",
+          "LI",
+          "DOET",
+          "EST",
+          "NodeDP",
+          "FP",
+          "APP"
+        ]
+      }
+    },
+    {
+      "name": "section",
+      "type": "string",
+      "description": "Book rows only, for example 'ch. 2'",
+      "constraints": {
+        "maxLength": 100
+      }
+    },
+    {
+      "name": "prompt",
+      "type": "string",
+      "description": "A short paraphrase of the question",
+      "constraints": {
+        "required": true,
+        "maxLength": 300
+      }
+    }
+  ],
+  "primaryKey": [
+    "item_id"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "day",
+      "type": "integer",
+      "description": "Lab day number (1 for day-001)",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 999
+      }
+    },
+    {
+      "name": "challenge",
+      "type": "string",
+      "description": "A, B, C or a variant such as drill-A or C-fix",
+      "constraints": {
+        "required": true,
+        "pattern": "(drill-)?[A-C](-[a-z0-9]+)*"
+      }
+    },
+    {
+      "name": "recorded_at",
+      "type": "datetime",
+      "description": "When the mentor wrote the row (ISO 8601 with a time zone, for example 2026-12-02T03:15:00Z)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "prs",
+      "type": "string",
+      "description": "PR numbers, space-separated",
+      "constraints": {
+        "pattern": "[0-9]+( [0-9]+)*"
+      }
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "The review's verdict; empty while only planned",
+      "constraints": {
+        "enum": [
+          "done",
+          "partial",
+          "not-started",
+          "carried-over"
+        ]
+      }
+    },
+    {
+      "name": "expert_minutes",
+      "type": "number",
+      "description": "Estimate for an expert: the same baseline every day",
+      "constraints": {
+        "required": true,
+        "minimum": 0,
+        "maximum": 600
+      }
+    },
+    {
+      "name": "planned_pace_factor",
+      "type": "number",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 50
+      }
+    },
+    {
+      "name": "planned_minutes",
+      "type": "number",
+      "description": "expert_minutes x planned_pace_factor",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      }
+    },
+    {
+      "name": "reported_minutes",
+      "type": "number",
+      "description": "From feedback.csv",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      }
+    },
+    {
+      "name": "commit_minutes",
+      "type": "number",
+      "description": "From scripts/pace_report.py",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      }
+    },
+    {
+      "name": "actual_minutes",
+      "type": "number",
+      "description": "The minutes the factor uses: reported first, then timer, then commits",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      }
+    },
+    {
+      "name": "actual_source",
+      "type": "string",
+      "constraints": {
+        "enum": [
+          "reported",
+          "timer",
+          "commits"
+        ]
+      }
+    },
+    {
+      "name": "pace_factor",
+      "type": "number",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 50
+      }
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "constraints": {
+        "maxLength": 1000
+      }
+    }
+  ],
+  "primaryKey": [
+    "day",
+    "challenge",
+    "recorded_at"
+  ]
+}
