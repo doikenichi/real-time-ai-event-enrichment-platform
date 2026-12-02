@@ -1,3 +1,4 @@
+from typing import Literal
 from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
@@ -8,6 +9,6 @@ class CameraDetection(BaseModel):
 
     event_id: UUID
     camera_id: str
-    label: str
+    label: Literal["ready", "unavailable", "unknown", "person"]
     confidence: float = Field(ge=0, le=1)
     observed_at: AwareDatetime
