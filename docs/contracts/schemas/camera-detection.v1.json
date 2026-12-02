@@ -11,6 +11,12 @@
       "type": "string"
     },
     "label": {
+      "enum": [
+        "ready",
+        "unavailable",
+        "unknown",
+        "person"
+      ],
       "title": "Label",
       "type": "string"
     },
