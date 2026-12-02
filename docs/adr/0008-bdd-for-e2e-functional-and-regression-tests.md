@@ -1,6 +1,6 @@
 # ADR-0008: BDD for end-to-end functional and regression tests
 
-- **Status:** accepted
+- **Status:** accepted; the runner choice for API and event flows (pytest-bdd) is superseded by [ADR-0014](0014-e2e-in-typescript-with-playwright.md): all e2e tests now run in TypeScript with Playwright and playwright-bdd
 - **Date:** 2026-11-27
 
 ## Context and problem
