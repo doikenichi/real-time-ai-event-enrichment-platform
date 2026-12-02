@@ -3,7 +3,10 @@ from collections.abc import Callable, Coroutine, Sequence
 from typing import Any
 
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+
+from ingest_api.events import CameraDetection
 
 ReadinessCheck = Callable[[], Coroutine[Any, Any, bool]]
 
@@ -56,5 +59,15 @@ def create_app(readiness_checks: Sequence[ReadinessCheck]) -> FastAPI:
             return ERROR_RESPONSE
         except (TimeoutError, ExceptionGroup):  # 3. too slow, or a check crashed
             return ERROR_RESPONSE
+
+    @app.post("/events", status_code=202)
+    @app.exception_handler(RequestValidationError)
+    async def event_create(event: CameraDetection) -> JSONResponse:
+        """Create an event."""
+        return JSONResponse(
+            status_code=202,
+            media_type="application/json",
+            content={"event_id ": "123"},
+        )
 
     return app
