@@ -97,6 +97,8 @@ You get a `>>>` prompt with `send(...)`, `send_raw(...)`, `get(...)` and `VALID`
 
 **Debrief (≈4 min):** fill in **Bugs** and **Debrief (PROOF)** in the session sheet. For each bug: open a GitHub issue (label `bug`), and write the title of the regression scenario that would catch it in the table (it becomes a `@regression` feature once `tests/e2e` exists, the Phase 0 C milestone).
 
+**After your debrief** (not before): compare with `lab answer c-explore`.
+
 **Done when:** `docs/testing/exploratory/sessions/day-004.md` has at least 5 notes, the bug table (or "no bugs found", with why you're confident), and all five PROOF lines; `lab save "exploratory session: POST /events, Antisocial tour"`.
 
 ---
