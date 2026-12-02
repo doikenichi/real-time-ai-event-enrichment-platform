@@ -71,7 +71,8 @@
         "redhat.vscode-yaml",
         "ms-azuretools.vscode-containers",
         "anthropic.claude-code",
-        "openai.chatgpt"
+        "openai.chatgpt",
+        "ms-vscode.live-server"
       ]
     }
   }

@@ -1,14 +1,13 @@
-from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 
 class CameraDetection(BaseModel):
-    model_config = {"extra": "forbid", "frozen": True}
+    model_config = ConfigDict(extra="forbid", frozen=True)
 
     event_id: UUID
     camera_id: str
     label: str
     confidence: float = Field(ge=0, le=1)
-    observed_at: datetime
+    observed_at: AwareDatetime
