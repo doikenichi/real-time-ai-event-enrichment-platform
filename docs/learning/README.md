@@ -57,7 +57,7 @@ lab answer drill-b        # the drill's answer, for the current day
 lab answer b              # the challenge's answer
 lab answer a 001          # a specific day
 ```
-It asks "have you tried?" first, and notes in your session log that you opened it, which counts as a hint in the review, not a failure.
+It asks "have you tried?" first, and adds a row to `.lab/data/answer_sheets.csv` saying you opened it, which counts as a hint in the review, not a failure.
 
 ## Warm-up in the chat (outside the 60 minutes)
 The scheduled daily run ends with your warm-up, and you can run it any time in Claude Code with `/lab-warmup` (your personal skill `lab-warmup`), about 10–15 minutes:
@@ -74,14 +74,24 @@ The scheduled daily run ends with your warm-up, and you can run it any time in C
 3. **The free online editions:** Inference Engineering (baseten.co) and Architecture Patterns with Python (cosmicpython.com).
 4. **General knowledge** of the assigned chapter's concepts, labelled "check against your copy", when none of the above is available, for example in the scheduled run before you've connected the folder.
 
-Then start the timer with `lab start NNN`. The warm-up isn't counted in the lab's 60 minutes or in the pace factor. If you want, add one line to the day's `FEEDBACK.md`, "Warm-up: missed X, Y" (concepts or book sections, for example "DDIA ch. 2: data models"), and the mentor brings them back sooner. For the warm-up to work well, every concept card's "Status" line must be up to date, and the concept ladder must record when each concept was last practised.
+Then start the timer with `lab start NNN`. The warm-up isn't counted in the lab's 60 minutes or in the pace factor.
+
+**The warm-up is recorded** (ADR-0015), so each one builds on the last. Every question and card carries an id such as `[q3]` or `[f2]`, and each item is saved as a row in `.lab/data/warmup_items.csv` in the day's PR. After the warm-up, on your day branch (run `lab pull` first, so the mentor's warm-up items are there), tell it how it went in one line:
+
+```bash
+lab warmup missed q3 q5 unsure f2 correct rest   # or just `lab warmup` to go through the items one by one
+```
+
+or reply in the chat with the ids you missed. The next warm-up asks `python3 scripts/labdata.py due` which topics are due: a topic you got right waits longer each time (1, 3, 7, 21, then 60 days), and a topic you missed comes back the next day. For the warm-up to work well, every concept card's "Status" line must be up to date, and the concept ladder must record when each concept was last practised.
 
 ## Feedback and pace
 Two sources tell the mentor how a day really went. The mentor uses them to size the next day.
 
-**0. The timer (no effort).** `lab start` and `lab stop` (or `lab finish`) record your sessions in `challenges/day-NNN/sessions.log`. That's your real time, without tracking anything.
+All of it is kept as rows in CSV files in `.lab/data/` (ADR-0015): one row is added at a time and none is ever changed, and every new row is checked against the table's schema. A correction is a new row; the newest one wins. Run `lab data` to check the files yourself.
 
-**1. Your manual input (wins when the two disagree).** At the end of each session, copy `challenges/FEEDBACK-template.md` to `challenges/day-NNN/FEEDBACK.md` and fill it in: a rough time (a range or "at least" is fine), difficulty, clarity, hints, where you got stuck, and what was wrong in the instructions. Two minutes is enough. If you're short on time, write one PR comment starting with `feedback:` instead.
+**0. The timer (no effort).** `lab start` and `lab stop` (or `lab finish`) add one row per session to `.lab/data/sessions.csv`. That's your real time, without tracking anything.
+
+**1. Your manual input (wins when the two disagree).** When you stop for the day, run `lab feedback`. It asks, for each challenge: the status, a rough time (a range or "at least" is fine, in your own words too), difficulty (1–5), clarity (1–5), hints opened, where you got stuck, and what was wrong in the instructions; then, for the day, your energy, minutes on the warm-up and what you'd like more or less of. Press Enter to skip any question; an answer that doesn't fit (a difficulty of 7) is asked again. Two minutes is enough. The answers go into `.lab/data/feedback.csv` and are committed. If you're short on time, write one PR comment starting with `feedback:` instead.
 
 **2. Metrics from your PRs.** In each review the mentor runs `python3 scripts/pace_report.py --pr <N> --day day-NNN` on the day's PRs. It measures:
 - active minutes, from commit timestamps grouped into sessions (gaps over 45 minutes start a new session, and each session adds 15 minutes for the work before its first commit)
@@ -91,7 +101,7 @@ Two sources tell the mentor how a day really went. The mentor uses them to size 
 
 Commits can't see reading, thinking or setup time, so they undercount. Day 001 is the example: the commits show about 100 minutes for A, and you reported at least 2.5 hours.
 
-**3. Calibration.** The mentor keeps `.lab/pace.json`, one entry per day with the estimate, your reported minutes, the measured minutes and the ratio between them (**pace factor** = actual ÷ estimated, using your time when you gave it; for "at least N" use N, for a range use its middle). For the next day:
+**3. Calibration.** The mentor appends to `.lab/data/pace.csv`, one row per challenge per review, with the estimate, your reported minutes, the measured minutes and the ratio between them (**pace factor** = actual ÷ estimated, using your time when you gave it; for "at least N" use N, for a range use its middle). For the next day:
 - the plan uses the **average pace factor of the last 3 days**: a step estimated at 10 minutes for an expert is planned as 10 × factor
 - the day's total, at your pace, stays at or under **60 minutes**. When that doesn't fit 3 challenges, the day has fewer: one guided challenge, plus a small one if it fits. B and C wait their turn. They're carried over, not dropped.
 - a difficulty of 4–5 or a clarity of 1–2 on a challenge keeps that track's next challenge at the same size and level, with more examples

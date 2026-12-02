@@ -1,0 +1,138 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "day",
+      "type": "integer",
+      "description": "Lab day number (1 for day-001)",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 999
+      }
+    },
+    {
+      "name": "recorded_at",
+      "type": "datetime",
+      "description": "When the row was written (ISO 8601 with a time zone, for example 2026-12-02T03:15:00Z)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "challenge",
+      "type": "string",
+      "description": "A, B, C, a variant such as C-fix, or `day` for the whole day",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-C](-[a-z0-9]+)*|day"
+      }
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Required on challenge rows, empty on the day row",
+      "constraints": {
+        "enum": [
+          "done",
+          "partial",
+          "not-started",
+          "carried-over"
+        ]
+      }
+    },
+    {
+      "name": "minutes",
+      "type": "integer",
+      "description": "Rough time including reading and setup; for 'at least N' write N, for a range its middle",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      }
+    },
+    {
+      "name": "minutes_note",
+      "type": "string",
+      "description": "The time in your own words, for example 'at least 2.5 h'",
+      "constraints": {
+        "maxLength": 200
+      }
+    },
+    {
+      "name": "difficulty",
+      "type": "integer",
+      "description": "1 easy to 5 lost",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 5
+      }
+    },
+    {
+      "name": "clarity",
+      "type": "integer",
+      "description": "Instructions: 1 confusing to 5 clear",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 5
+      }
+    },
+    {
+      "name": "hints_opened",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 50
+      }
+    },
+    {
+      "name": "stuck",
+      "type": "string",
+      "description": "Where you got stuck (step, what happened)",
+      "constraints": {
+        "maxLength": 1000
+      }
+    },
+    {
+      "name": "unclear",
+      "type": "string",
+      "description": "What was wrong or unclear in the instructions",
+      "constraints": {
+        "maxLength": 1000
+      }
+    },
+    {
+      "name": "energy",
+      "type": "string",
+      "description": "Day row only",
+      "constraints": {
+        "enum": [
+          "low",
+          "ok",
+          "high"
+        ]
+      }
+    },
+    {
+      "name": "warmup_minutes",
+      "type": "integer",
+      "description": "Day row only: time spent on the warm-up",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 600
+      }
+    },
+    {
+      "name": "wishes",
+      "type": "string",
+      "description": "Day row only: what you'd like more or less of",
+      "constraints": {
+        "maxLength": 1000
+      }
+    }
+  ],
+  "primaryKey": [
+    "day",
+    "challenge",
+    "recorded_at"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "day",
+      "type": "integer",
+      "description": "Lab day number (1 for day-001)",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 999
+      }
+    },
+    {
+      "name": "opened_at",
+      "type": "datetime",
+      "description": "When the sheet was opened (ISO 8601 with a time zone, for example 2026-12-02T03:15:00Z)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "sheet",
+      "type": "string",
+      "description": "drill-a, a, drill-b, b, drill-c or c",
+      "constraints": {
+        "required": true,
+        "pattern": "(drill-)?[a-c](-[a-z0-9]+)*"
+      }
+    }
+  ],
+  "primaryKey": [
+    "day",
+    "opened_at",
+    "sheet"
+  ]
+}

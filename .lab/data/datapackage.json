@@ -1,0 +1,68 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "lab-data",
+  "title": "Progressive lab: time, feedback, pace and warm-ups",
+  "description": "Append-only history of how each lab day went. Validated by scripts/labdata.py (python3 scripts/labdata.py validate). Format: Frictionless Data Package and Table Schema; see ADR-0015.",
+  "resources": [
+    {
+      "name": "sessions",
+      "type": "table",
+      "path": "sessions.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Working time from the timer: one row per closed `lab start` … `lab stop` session. Written by scripts/lab.",
+      "schema": "schemas/sessions.json"
+    },
+    {
+      "name": "answer_sheets",
+      "type": "table",
+      "path": "answer_sheets.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Answer sheets opened with `lab answer`; the review counts them as hints, not failures. Written by scripts/lab.",
+      "schema": "schemas/answer_sheets.json"
+    },
+    {
+      "name": "feedback",
+      "type": "table",
+      "path": "feedback.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The learner's own report, which wins over the metrics. One row per challenge, plus one `day` row for the day as a whole. A later row for the same day and challenge replaces an earlier one. Written with `lab feedback`.",
+      "schema": "schemas/feedback.json"
+    },
+    {
+      "name": "pace",
+      "type": "table",
+      "path": "pace.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The mentor's calibration, one row per challenge per review. pace_factor = actual_minutes / expert_minutes; the plan uses sum(actual) / sum(expert) over the last 3 reviewed days. A later row for the same day and challenge replaces an earlier one.",
+      "schema": "schemas/pace.json"
+    },
+    {
+      "name": "warmup_items",
+      "type": "table",
+      "path": "warmup_items.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Every quiz question, flashcard and prediction asked in a warm-up, so the next warm-up knows what is due. Written by the mentor (scheduled run) or the lab-warmup skill; questions are paraphrases, never book text.",
+      "schema": "schemas/warmup_items.json"
+    },
+    {
+      "name": "warmup_results",
+      "type": "table",
+      "path": "warmup_results.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "How each warm-up item went. Written with `lab warmup`, or by the mentor from the learner's chat reply. A later row for the same item replaces an earlier one.",
+      "schema": "schemas/warmup_results.json"
+    }
+  ]
+}

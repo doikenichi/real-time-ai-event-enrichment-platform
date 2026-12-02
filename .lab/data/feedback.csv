@@ -1,0 +1,10 @@
+day,recorded_at,challenge,status,minutes,minutes_note,difficulty,clarity,hints_opened,stuck,unclear,energy,warmup_minutes,wishes
+1,2026-11-29T22:59:30Z,A,done,150,at least 2.5 h,,,,,,,,
+2,2026-12-01T04:48:00Z,A,done,60,almost an hour or more,3,5,2,Starting the Pydantic class: I was unsure how to begin its definition.,"The instructions were clear. I wanted more guidance on how pytest.mark.parametrize works, beyond the link.",,,
+2,2026-12-01T04:48:00Z,B,done,76,76 min,3,4,2,"Guide B, step 1: I missed the instruction to archive the earlier OpenSpec change and spent time on it later.",,,,
+2,2026-12-01T04:48:00Z,day,,,,,,,,,,,More guided explanation and a small example of pytest.mark.parametrize.
+3,2026-12-02T05:14:32Z,A,done,75,~75 min (commits 03:54–05:08),3,3,,Exception handler in app.py: the explanation wasn't clear enough to follow independently. openapi.yaml: the structure and how to describe the 422 response were hard to understand.,"The exception handler explanation needs simpler wording and a smaller example. The OpenAPI YAML section needed a worked example, not just a reference.",,,
+3,2026-12-02T05:14:32Z,C-fix,done,5,,1,5,,,,,,
+3,2026-12-02T05:14:32Z,B,carried-over,,,,,,,,,,
+3,2026-12-02T05:14:32Z,C,carried-over,,,,,,,,,,
+3,2026-12-02T05:14:32Z,day,,,,,,,,,ok,80,"Quiz and flashcards were excellent: keep them, but make answers a bit shorter and more focused. Challenges were well-pitched: stretched me without losing me."
