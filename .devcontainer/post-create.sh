@@ -7,7 +7,7 @@ bash .devcontainer/trust-workspace.sh
 # Named volumes are created as root; give them to the dev user. Docker also creates the missing
 # parents of a mount point as root, so fix those too (scripts/tests/test_devcontainer.py checks it).
 sudo chown "$(id -u):$(id -g)" ~/.cache ~/.config ~/.local ~/.local/share
-sudo chown -R "$(id -u):$(id -g)" ~/.claude ~/.codex ~/.cache/uv ~/.config/gh ~/.config/rclone ~/.local/share/uv ~/.local/share/pnpm
+sudo chown -R "$(id -u):$(id -g)" ~/.claude ~/.codex ~/.cache/uv ~/.cache/ms-playwright ~/.config/gh ~/.config/rclone ~/.local/share/uv ~/.local/share/pnpm
 
 # The `lab` helper on the PATH (scripts/lab: start, test, watch, check, save, stop, finish)
 mkdir -p ~/.local/bin && ln -sf "$(pwd -P)/scripts/lab" ~/.local/bin/lab
@@ -39,6 +39,7 @@ openspec completion install zsh
 # Project dependencies, once the workspaces exist (Day 001 creates them)
 if [ -f pyproject.toml ]; then uv sync --all-packages; fi
 if [ -f pnpm-workspace.yaml ]; then pnpm install --frozen-lockfile; fi
+bash .devcontainer/playwright-browsers.sh   # e2e browser, once tests/e2e exists (ADR-0014)
 if [ -f .pre-commit-config.yaml ]; then uvx pre-commit install; fi
 
 bash .devcontainer/git-identity.sh

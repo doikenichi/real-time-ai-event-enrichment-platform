@@ -61,6 +61,8 @@ The same `.devcontainer/` opens in a browser through GitHub Codespaces. Personal
 ## How it's built
 - **Base image:** `mcr.microsoft.com/devcontainers/base:resolute` (Ubuntu 26.04 LTS), plus uv copied from Astral's official image (`.devcontainer/Dockerfile`).
 - **Features** (official ones only): Node.js 26 LTS (through nvm) with pnpm, Docker-in-Docker, GitHub CLI.
+- **Playwright (ADR-0014):** once `tests/e2e` exists, `post-create.sh` runs `.devcontainer/playwright-browsers.sh`, which installs Chromium and its Linux packages at the Playwright version in the lockfile. The browser is kept in a volume. The container gets 1 GB of shared memory, because Chromium crashes with Docker's 64 MB default. `playwright show-report` opens on the forwarded port 9323.
+- **Editor extensions** for both languages: Ruff and mypy for Python; TypeScript 7's native language service (VS Code's built-in TypeScript is still 6.x), Oxc, Vitest and Playwright for TypeScript; Cucumber for Gherkin (go to step definition in `tests/e2e/steps/`); REST Client for exploring APIs from `.http` files. Node.js debugging is built into VS Code.
 - **Runtime versions live in the standard pin files,** so every tool agrees on them:
   - `.python-version` → uv inside the container; pyenv or mise if you ever work on a host without the container
   - `.nvmrc` → nvm inside the container; nvm, fnm or mise on a host
@@ -78,4 +80,6 @@ The same `.devcontainer/` opens in a browser through GitHub Codespaces. Personal
 | `git commit` says `Author identity unknown` | Run `gh auth login`, then `bash .devcontainer/git-identity.sh` |
 | Docker commands fail inside the container | Rebuild the container; check Docker Desktop is running with enough memory |
 | `codex login` callback doesn't return | Use `codex login --device-auth` |
+| Playwright says the browser is missing (`Executable doesn't exist`) | Run `bash .devcontainer/playwright-browsers.sh`; it installs the browser for the Playwright version in the lockfile |
+| Chromium crashes in the middle of a test | Rebuild the container so it gets the 1 GB shared memory setting (`runArgs`) |
 | Disk filling up | `docker volume ls`, then remove old `dind-*`, cache or store volumes |
