@@ -1,0 +1,36 @@
+
+
+# --- Day 004 · Challenge A: refused fields are logged without their values ---
+# Scenarios: openspec/changes/log-rejected-fields-safely/specs/event-ingest/spec.md
+# `caplog` is a pytest fixture: ask for it as a parameter, and pytest hands you a
+# notebook of every log record written during the test (caplog.records).
+
+
+def rejection_logs(caplog: pytest.LogCaptureFixture) -> list[Any]:
+    """The log records whose message is 'detection_rejected'."""
+    return [r for r in caplog.records if r.getMessage() == "detection_rejected"]
+
+
+@pytest.mark.asyncio
+async def test_an_identity_attribute_is_logged_without_its_value(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level("WARNING")  # capture WARNING and above
+    async with client() as http:
+        await http.post(
+            "/events", json={**VALID_DETECTION, "face_embedding": FACE_EMBEDDING}
+        )
+
+    logs = rejection_logs(caplog)
+    assert len(logs) == 1  # exactly one record, not one per error
+    assert logs[0].levelname == "WARNING"
+    assert vars(logs[0])["refused_fields"] == ["face_embedding"]
+    # The privacy rule (ADR-0007): the value is in NO record, in any attribute.
+    # caplog.text only holds the formatted messages, so check every attribute.
+    for record in caplog.records:
+        assert FACE_EMBEDDING not in repr(vars(record))
+
+
+# TODO (your spec refinement first, then this test):
+#   test_two_unknown_fields_are_named_in_one_log_record
+# Send face_embedding AND plate_number. One record, both names, no values.
