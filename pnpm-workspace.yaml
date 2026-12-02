@@ -1,5 +1,9 @@
 packages:
   - "web/*"
+  # Node.js services (ADR-0013); pnpm skips folders without a package.json, such as Python services
+  - "services/*"
+  # The e2e suite: Playwright and playwright-bdd (ADR-0014)
+  - "tests/e2e"
 allowBuilds:
   sharp: false
   unrs-resolver: false
