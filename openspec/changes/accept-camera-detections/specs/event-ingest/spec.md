@@ -27,3 +27,8 @@ When a detection is invalid, the service SHALL answer `422` with RFC 9457 proble
 <!-- TODO (learner, Day 003): add the scenario "two unknown fields are both named".
      A detection with `face_embedding` AND `plate_number`: are both named in ONE response?
      Then run: openspec validate accept-camera-detections --strict -->
+#### Scenario: two unknown fields are both named
+- **GIVEN** a detection with face_embedding and plate_number
+- **WHEN** it is sent to `POST /events`
+- **THEN** the service answers `422` with `application/problem+json`
+- **AND** one error points to `#/face_embedding` and another error points to `#/plate_number`
