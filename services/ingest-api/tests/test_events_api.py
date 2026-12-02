@@ -105,7 +105,6 @@ async def test_two_unknown_fields_are_both_named() -> None:
     body = response.json()
     assert body["status"] == 422
     assert response.headers["content-type"] == "application/problem+json"
-    assert pointers(body) == ["#/face_embedding"]
-    assert pointers(body) == ["#/plate_number"]
+    assert pointers(body) == ["#/face_embedding", "#/plate_number"]
     assert FACE_EMBEDDING not in response.text
     assert PLATE_NUMBER not in response.text
