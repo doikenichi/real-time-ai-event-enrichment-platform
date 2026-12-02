@@ -8,18 +8,19 @@ An **AI brain for event streams**, built step by step through short daily coding
 See [docs/PRODUCT.md](docs/PRODUCT.md) for the product and [ADR-0007](docs/adr/0007-product-domains-and-privacy-by-design.md) for why.
 
 ```
- cameras ─MQTT─► bridge ─┐       GitHub / CircleCI ─webhooks─┐
-                        ▼                                   ▼
- clients ──► ingest-api (Python, FastAPI, async)
-                 │  produce
-                 ▼
-             Apache Kafka ──► enricher (Python AI agent: tools, MCP, LLM providers)
-                 ▲                │  enriched events
-                 │                ▼
-             schema registry   Kafka ──► gateway (TypeScript, SSE/WebSocket)
-                                              │
-                                              ▼
-                                   web/dashboard (Next.js, live view)
+ cameras ─MQTT─► mqtt-bridge (Node.js) ─┐     GitHub / CircleCI ─webhooks─► webhook-receiver (Node.js)─┐
+                                        ▼                                                              │
+ clients ──► ingest-api (Python, FastAPI, async)                                                       │
+                 │  produce                                                                            │
+                 ▼                                                                                     │
+             Apache Kafka ◄────────────────────────────────────────────────────────────────────────────┘
+       (schema registry) ├──► enricher (Python AI agent: tools, MCP, LLM providers) ──► incidents
+                         ├──► camera-health (Node.js: camera-offline alerts)
+                         ├──► notifier (Node.js: push or email alerts)
+                         └──► gateway (Node.js, SSE) ◄─HTTP─► assistant (Python: summaries, "ask Watchful")
+                                   │
+                                   ▼
+                       web/dashboard (Next.js, live view)
 
  Data: PostgreSQL (events, outbox → Debezium → Kafka, pgvector) · DynamoDB / MongoDB (enriched) · Valkey (cache)
  AWS (local): AWS Emulator + Floci ── S3 archive · DynamoDB store · SQS DLQ
@@ -62,7 +63,7 @@ To report a vulnerability, follow [SECURITY.md](SECURITY.md). Report it privatel
 | Events | Apache Kafka (KRaft), Confluent Schema Registry |
 | AWS (local) | AWS Emulator (SDK work), Floci (Terraform/CI), Moto (unit tests) |
 | AI | Claude Agent SDK and Codex (local dev, subscription login), Ollama (deployment), recorded responses (tests), MCP |
-| Testing | pytest, vitest, Testcontainers, contract tests, Playwright with BDD (playwright-bdd, pytest-bdd), exploratory sessions, promptfoo / DeepEval |
+| Testing | pytest, vitest, Testcontainers, contract tests, e2e in TypeScript with Playwright and playwright-bdd (web, API and Kafka flows), exploratory sessions, promptfoo / DeepEval |
 | Performance and NFRs | k6 (with its MCP server), Locust, Kafka perf tools, Pyroscope, Toxiproxy, Chaos Mesh, Lighthouse CI, axe-core |
 | Data | PostgreSQL 18 (with pgvector), Alembic, Debezium (CDC and outbox), DynamoDB (local) and MongoDB, Valkey |
 | Test reporting | CTRF (common results format), Allure Report 3, ReportPortal (self-hosted), testing indicators in Grafana |
@@ -76,11 +77,17 @@ To report a vulnerability, follow [SECURITY.md](SECURITY.md). Report it privatel
 ```
 services/ingest-api/   Python FastAPI service that accepts events
 services/enricher/     Python AI agent that enriches events
-services/gateway/      TypeScript service that streams results
+services/camera-health/  Node.js service that raises camera-offline alerts
+services/mqtt-bridge/  Node.js service that moves camera messages into Kafka
+services/gateway/      Node.js service that streams results to the dashboard
+services/notifier/     Node.js service that sends alert notifications
+services/assistant/    Python AI agent for summaries and questions
+services/webhook-receiver/  Node.js service for GitHub and CircleCI webhooks
+services/build-analytics/   Python jobs for flaky tests and DORA metrics
 services/ops-agent/    Python AI SRE agent
 web/dashboard/         Next.js live dashboard
 tests/contract/        cross-service contract tests
-tests/e2e/             BDD end-to-end tests (Gherkin features, playwright-bdd, pytest-bdd)
+tests/e2e/             BDD end-to-end tests in TypeScript (Gherkin features, Playwright, playwright-bdd)
 infra/                 compose, terraform, k8s, helm, observability
 .devcontainer/         the development environment for every machine
 .circleci/             CI/CD pipeline

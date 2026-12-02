@@ -5,7 +5,7 @@
 Every weekday has **3 challenges** (A, B, C), each taking 10–20 minutes, at most 60 minutes in total. The tracks rotate so that every area moves forward every day:
 
 - **A — Backend:** Python and async services, Kafka, AWS SDK, agents
-- **B — Full stack:** TypeScript gateway and the Next.js dashboard, end to end
+- **B — Node.js and full stack:** Node.js services in TypeScript (`camera-health`, `mqtt-bridge`, `gateway`, `notifier`, `webhook-receiver`; ADR-0013) and the Next.js dashboard, alternating, end to end
 - **C — Cloud, DevOps and AI agents:** infrastructure, CI/CD, observability, coding agents, agent testing
 
 Every challenge follows **spec → test → code → docs**: an OpenSpec change with Given/When/Then scenarios, TDD (red → green → refactor), then updated UML/C4 diagrams, contracts and ADRs. The shared skills from [spec-driven-tdd-agent-skills](https://github.com/doikenichi/spec-driven-tdd-agent-skills) guide each step. Each challenge links to a book chapter from [docs/READING.md](docs/READING.md) (skill `reading-companion`). Security is secure-by-default from day 1 (skill `security-hardening`). Distributed-systems testing is a core thread (skill `distributed-event-testing`): every event-flow milestone includes its failure-mode tests. Non-functional quality (performance, resilience, accessibility) is tested from Phase 1 onward (skill `performance-and-nfr-testing`). Phases are guides, not deadlines. The mentor moves to the next milestone only once the current one is done.
@@ -30,6 +30,8 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] Test results as data (ADR-0009): every runner writes JUnit for CircleCI plus CTRF JSON (pytest, Vitest, Playwright), stored as artifacts
 - [ ] Allure 3 report for every CircleCI run (all levels, BDD steps and attachments, categories for known failure types), stored as an artifact; history carried between runs
 - [x] ADR-0005: monorepo layout and tooling *(day 001)*
+- [ ] E2E project (ADR-0014): `tests/e2e` as a pnpm package with Playwright and playwright-bdd; a first `@smoke` feature for `ingest-api` (probes, and `POST /events` accepting and refusing events) through the `request` fixture; JUnit and HTML reports
+- [ ] First Node.js service skeleton (ADR-0013): `services/camera-health` with Fastify, `/livez` and `/readyz` from the same spec scenarios as `ingest-api`, run by type stripping, Vitest tests, pino logs; the root `pyproject.toml` lists Python members explicitly
 - [ ] First exploratory session (EST ch. 3): charter and session sheet for `ingest-api` health and `POST /events`, varying input, state and environment; bugs become regression scenarios
 - [ ] Threat model v0: STRIDE for the ingest flow, plus a data-flow diagram in arc42 §11
 
@@ -38,7 +40,8 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] Kafka fundamentals lab: topics, partitions, keys and ordering, replication and `min.insync.replicas`; inspect them with the CLI tools and an admin client in tests
 - [ ] Async Kafka producer in `ingest-api`: idempotent producer (`enable.idempotence`, `acks=all`), keys, headers, graceful shutdown; a test that a broker restart loses and duplicates nothing
 - [ ] Camera simulator: synthetic cameras and door sensors that publish detections and heartbeats, with switches to inject duplicates (overlapping cameras), clock skew, out-of-order delivery, dropped heartbeats and bursts
-- [ ] MQTT → Kafka bridge: Mosquitto plus your own async bridge service (keys by `camera_id`, idempotent publishing, backpressure), compared with the open-source Stream Reactor MQTT source connector in an ADR
+- [ ] MQTT → Kafka bridge: Mosquitto plus your own async **Node.js** bridge service `mqtt-bridge` (MQTT.js, ADR-0013) (keys by `camera_id`, idempotent publishing, backpressure), compared with the open-source Stream Reactor MQTT source connector in an ADR
+- [ ] `camera-health` (Node.js, F3): consumes heartbeats keyed by `camera_id`, raises `CameraOffline` after a missed-heartbeat window and `CameraRecovered` when it returns; tests with Vitest fake timers, duplicate and late heartbeats, and a restart that rebuilds state from the topic; a BDD scenario "a camera that goes quiet is reported offline"
 - [ ] Event time vs processing time: incidents use camera time with bounded lateness (watermarks); tests with skewed clocks
 - [ ] Incident state machine (opened → updated → escalated → resolved) with invariants and illegal-transition tests
 - [ ] Consumer skeleton in `enricher`: consumer groups, manual commits, retries, dead-letter topic
@@ -57,7 +60,7 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] Consumer crash and rebalance test: kill a consumer mid-batch; no loss and no duplicate effects; compare rebalances under the Kafka 4.x consumer group protocol (KIP-848)
 - [ ] Offsets and replay: reset a consumer group to a timestamp and rebuild state with idempotent projections; test that a replay converges
 - [ ] Schema evolution: Schema Registry compatibility modes, and a CI check that rejects breaking changes
-- [ ] `gateway` (TypeScript): Kafka consumer → Server-Sent Events, backpressure, AbortController
+- [ ] `gateway` (Node.js, Fastify): Kafka consumer → Server-Sent Events, backpressure, AbortController
 - [ ] Dashboard: live event list over SSE, with reconnects
 - [ ] CircleCI: integration job on the `machine` executor
 - [ ] Dependency security: Dependabot alerts and security updates; `dependabot.yml` for uv, npm/pnpm, docker and github-actions; license allow-list check
@@ -102,7 +105,8 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] Eval suite (promptfoo or DeepEval) with a baseline gate in CircleCI
 - [ ] Langfuse (self-hosted) traces, datasets and scores
 - [ ] The incident brain: correlate detections into incidents, dedupe across cameras, suppress false alarms (cheap classifier first, LLM when unsure), score severity with a stated reason
-- [ ] Nightly summary and "ask the system" Q&A agent over the incident store (tools and retrieval), with evals
+- [ ] `assistant` (Python, F9 and F12): nightly summary and "ask Watchful" Q&A agent over the incident store (tools and retrieval), with evals; answers stream to the dashboard through the `gateway`
+- [ ] `notifier` (Node.js, F11): `IncidentEscalated` → Web Push or email (free tier), with retries, backoff, per-user rate limits and idempotent delivery (no double alerts after a retry or redelivery)
 - [ ] Prompt-injection guardrails for event payloads
 - [ ] OWASP Top 10 for LLM applications: tool allow-lists, output handling, spend limits, no secrets in prompts or logs; red-team suite in CI
 
@@ -123,7 +127,7 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] Soak test: detect memory, connection and consumer-lag drift; a runbook for what to watch
 
 ## Phase 5 — Test environments at scale (about 2 weeks)
-- [ ] BDD e2e against the full compose stack: Gherkin features from the spec scenarios, playwright-bdd (web) and pytest-bdd (API and event flows), `@smoke` and `@regression` suites in CircleCI, with the HTML report as living documentation
+- [ ] BDD e2e against the full compose stack (ADR-0014): Gherkin features from the spec scenarios, all in TypeScript with Playwright and playwright-bdd (web, API and Kafka flows), `@smoke` and `@regression` suites in CircleCI, with the HTML report as living documentation
 - [ ] Disposable environment for each CircleCI pipeline: bring the stack up → test → tear it down
 - [ ] kind cluster, Kubernetes manifests, then Helm charts (reference lab: brunobml/helm-lab, see `docs/REFERENCES.md`)
 - [ ] GitOps with Argo CD (ADR-0010; reference lab: brunobml/gitops-control-plane): self-managed Argo CD on the local cluster syncing `infra/gitops/`; CircleCI updates image tags by PR; an ApplicationSet pull-request generator creates one preview namespace per open PR; sync waves and health checks; rollback by revert
@@ -139,9 +143,9 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 
 ### Robust build system, and the second domain: build insights
 - [ ] Build reliability: test splitting by timing, cache strategy (with a measured hit rate), reproducible builds (lockfiles, pinned toolchains, image digests), and a build-time SLO with an alert
-- [ ] Flaky-test detection and quarantine: rerun-on-failure data, a flakiness score per test from the JUnit history, automatic quarantine with an issue opened
+- [ ] Flaky-test detection and quarantine (Python `build-analytics` jobs, ADR-0013): rerun-on-failure data, a flakiness score per test from the JUnit history, automatic quarantine with an issue opened
 - [ ] Build observability: CircleCI pipelines traced with OpenTelemetry (jobs and steps as spans); queue time, duration and failure rates in Grafana
-- [ ] Build-insights domain as a second tenant: a webhook receiver for GitHub (`X-Hub-Signature-256` HMAC, `X-GitHub-Delivery` dedupe) and CircleCI (`circleci-signature` HMAC-SHA256, payload `id` dedupe) into Kafka. Acceptance test: no changes to the core services
+- [ ] Build-insights domain as a second tenant: a **Node.js** `webhook-receiver` (ADR-0013) for GitHub (`X-Hub-Signature-256` HMAC, `X-GitHub-Delivery` dedupe) and CircleCI (`circleci-signature` HMAC-SHA256, payload `id` dedupe) into Kafka. Acceptance test: no changes to the core services
 - [ ] CI failure explainer agent: classifies failures as code, test, flaky or infrastructure, with evidence, and comments on the PR
 - [ ] DORA metrics dashboard (lead time, deployment frequency, time to restore, change failure rate, rework rate), computed from this repo's own events
 - [ ] Testing indicators (ADR-0009, F17), from the CTRF history: pass rate, flaky rate and score, duration trends per level, coverage and mutation score trends, spec scenarios with a BDD test, escaped defects with the level that should have caught them, exploratory session findings, time to fix a red build; Prometheus series, a Grafana dashboard and alerts on regressions; a test-insights agent that explains the week's trends
