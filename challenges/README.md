@@ -74,6 +74,8 @@ One question tied to today's work. Answer it in `docs/interview/README.md`, citi
 - Security is part of the definition of done (the `security-hardening` checklist).
 - Every challenge has an automated "done when" check.
 - Every file path in a challenge, guide or drill is written from the repo root (`services/ingest-api/src/ingest_api/app.py`, the root `README.md`), never a bare file name. *(Added after Day 002, when "`README.md`" was ambiguous.)*
+- Never show example values next to the place where different values go (for example, the dashboard's states beside "the four labels from the spec"); point to the source of truth instead. *(Added after Day 003, when the wrong list was copied.)*
+- An allow-list gets tests on both sides: every allowed value accepted (all of them when the list is short), and a few refused ones.
 - Every "red" check names the failure the learner should see (for example `assert 404 == 202` or `DID NOT RAISE`), so a test that is green for the wrong reason shows up at once.
 - TDD: commit at each green step (`day-NNN: <behaviour>`), so the review can see red → green → refactor.
 - Reference solutions never appear in the day's challenge. They arrive the next day in `REVIEW.md`.

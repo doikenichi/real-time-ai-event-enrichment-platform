@@ -1,0 +1,29 @@
+## MODIFIED Requirements
+
+### Requirement: Camera detection event
+The platform SHALL represent one camera detection as a `CameraDetection` event with an `event_id` (UUID), a `camera_id`, a `label` (`person`, `vehicle`, `animal` or `package`), a `confidence` between 0 and 1 inclusive, and an `observed_at` timestamp.
+
+#### Scenario: a valid detection is accepted
+- **GIVEN** the back-door camera saw a person with confidence 0.91 at 02:14:05 Alberta time
+- **WHEN** the detection is validated
+- **THEN** it is accepted, with camera `back-door`, label `person` and confidence 0.91
+
+#### Scenario: every label in the spec is accepted
+- **GIVEN** the back-door camera saw a `person`, a `vehicle`, an `animal` or a `package`
+- **WHEN** the detection is validated
+- **THEN** it is accepted, with that label
+
+#### Scenario: a confidence outside zero to one is rejected
+- **GIVEN** a detection with a confidence of -0.1 or 1.5
+- **WHEN** the detection is validated
+- **THEN** it is rejected with a validation error
+
+#### Scenario: a timestamp without a time zone is rejected
+- **GIVEN** the back-door camera saw a person with confidence 0.91 at 2026-11-30T02:14:05
+- **WHEN** the detection is validated
+- **THEN** it is rejected, with error reason "timezone_aware"
+
+#### Scenario: an unknown label is rejected
+- **GIVEN** the back-door camera saw a banana with confidence 0.91 at 2026-11-30T02:14:05
+- **WHEN** the detection is validated
+- **THEN** it is rejected, with error reason "literal_error"
