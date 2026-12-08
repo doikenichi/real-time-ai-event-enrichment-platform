@@ -161,10 +161,9 @@ async def test_two_unknown_fields_are_named_in_one_log_record(
         )
 
     logs = rejection_logs(caplog)
-    assert len(logs) == 2  # exactly one record, not one per error
+    assert len(logs) == 1  # exactly one record, not one per error
     assert logs[0].levelname == "WARNING"
-    assert vars(logs[0])["refused_fields"] == ["face_embedding"]
-    assert vars(logs[0])["refused_fields"] == ["vehicle_speed"]
+    assert vars(logs[0])["refused_fields"] == ["face_embedding", "vehicle_speed"]
     # The privacy rule (ADR-0007): the value is in NO record, in any attribute.
     # caplog.text only holds the formatted messages, so check every attribute.
     for record in caplog.records:
