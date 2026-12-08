@@ -9,6 +9,6 @@ class CameraDetection(BaseModel):
 
     event_id: UUID
     camera_id: str
-    label: Literal["ready", "unavailable", "unknown", "person"]
+    label: Literal["person", "vehicle", "animal", "package"]
     confidence: float = Field(ge=0, le=1)
     observed_at: AwareDatetime

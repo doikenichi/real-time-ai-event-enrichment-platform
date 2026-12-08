@@ -66,3 +66,12 @@ def test_an_unknown_label_is_rejected(label: str) -> None:
 
     # The reason must be "this field isn't allowed", not some other validation error.
     assert error.value.errors()[0]["type"] == "literal_error"
+
+
+@pytest.mark.parametrize("label", ["person", "vehicle", "animal", "package"])
+def test_every_label_in_the_spec_is_accepted(label: str) -> None:
+    detection = CameraDetection.model_validate({**VALID_DETECTION, "label": label})
+
+    assert detection.camera_id == "back-door"
+    assert detection.label == label
+    assert detection.confidence == 0.91
