@@ -19,9 +19,10 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] Monorepo tooling: uv workspace (Python), pnpm workspace (TypeScript), `.editorconfig`, Makefile or justfile tasks
 - [ ] `ingest-api`: async FastAPI app, `/livez` and `/readyz` (Kubernetes deprecated the combined `/healthz`), `POST /events` with Pydantic v2 models, unit tests *(day 001: probes; day 002: the `CameraDetection` model; day 003: `POST /events`)*
 - [x] `POST /events` refuses unknown fields with 422 problem details (RFC 9457 `errors` with JSON Pointers) that never echo the refused values; FastAPI's default 422 copies them into `input` *(day 003, `accept-camera-detections`)*
-- [ ] Refused fields are logged by name, never by value (privacy-safe logging, tested with `caplog`) *(day 004, `log-rejected-fields-safely`)*
+- [x] Refused fields are logged by name, never by value (privacy-safe logging, tested with `caplog`) *(day 004, `log-rejected-fields-safely`; follow-up on day 006: name only `extra_forbidden` fields)*
 - [ ] Event schema v1 for the surveillance domain (`CameraDetection`, `CameraHeartbeat`, `Incident`) shared through JSON Schema; privacy rule: no identity fields in any schema
 - [x] `web/dashboard`: Next.js app with strict TypeScript and a first component test (vitest + Testing Library) *(day 001)*
+- [ ] The dashboard shows each service's real readiness (F2): `GET /readyz` with a time limit, honest states for slow, unreachable and unexpected answers, then the home page with `INGEST_API_URL` and a Playwright `@smoke` scenario *(day 005: `fetchServiceState` with an injected fetch)*
 - [x] Dev container (mentor-provided, ADR-0011): one `.devcontainer/` for every machine and Codespaces; host needs only git, Docker and an editor (`docs/how-to/develop-on-any-machine.md`)
 - [ ] Dev container as code: Dependabot for the `devcontainers` and `docker` ecosystems, a `devcontainer-lock.json`, and a CircleCI job that builds the container and runs a smoke test (`uv --version`, `pnpm --version`, `docker info`)
 - [ ] Shift left: pre-commit with ruff, mypy, oxlint, oxfmt, tsc, gitleaks, hadolint

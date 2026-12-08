@@ -66,12 +66,16 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 | 422 problem details that point to fields and never echo refused values | `services/ingest-api/tests/test_events_api.py`, `docs/contracts/openapi.yaml` (day 003) |
 | An allow-list tested on both sides (equivalence partitioning), after a bug the one-sided tests missed | `services/ingest-api/tests/test_events.py` (day 003 review → day 004 drill A) |
 | Logs tested as an output: refused fields named, values in no record (`caplog`) | `services/ingest-api/tests/test_events_api.py`, arc42 §8 (day 004) |
-| First exploratory session (charter, Antisocial tour, PROOF debrief) | `docs/testing/exploratory/sessions/day-004.md` (day 004) |
+| First exploratory session (charter, Antisocial tour, PROOF debrief) | `docs/testing/exploratory/sessions/day-004.md` (day 004, run on day 005) |
+| A slow or unreachable dependency simulated with an injected fake (`vi.fn`), no real timeouts in unit tests | `web/dashboard/lib/fetch-service-state.test.ts` (day 005) |
 
 ---
 
 ## Practice answers
 Write your drill answers here, newest first. The mentor reviews them in the next day's `REVIEW.md`.
+
+### Day 005 (QA/SDET): test "service down" and "service slow" at every layer, without real timeouts?
+> *Your answer here.*
 
 ### Day 004 (full stack): log the whole request body at DEBUG, "only in development"?
 > *Your answer here.*
@@ -107,6 +111,7 @@ Write your drill answers here, newest first. The mentor reviews them in the next
 
 ### QA / SDET focus
 - You join a team that has a brand-new microservice with no tests. How do you build its test strategy, and what do you automate first? *(Day 001)*
+- Your UI shows a service's health by calling its `/readyz`. How do you test the "service is down" and "service is slow" cases at each layer (unit, integration, e2e), without waiting for real timeouts in every test? *(Day 005)*
 - How do you build a test strategy for a new microservice? What goes in each layer of the pyramid, and why?
 - How would you design a test automation framework for REST APIs plus Kafka events?
 - How do you deal with flaky tests? Which root causes have you found?
