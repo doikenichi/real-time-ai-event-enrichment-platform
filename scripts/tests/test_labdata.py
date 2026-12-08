@@ -96,6 +96,17 @@ class LabDataTests(unittest.TestCase):
         self.assertEqual(self.add("answer_sheets", row), [])
         self.assertIn("same day, opened_at, sheet as line 2", self.messages(self.add("answer_sheets", row)))
 
+    def test_a_table_merged_twice_reads_each_row_once(self) -> None:
+        # Day 004: a CRLF copy of pace.csv was union-merged with the LF one, so the file
+        # holds a second header and the same rows again. Nothing is removed from the file;
+        # the reader skips the repeated header and the rows it repeats.
+        row = {"day": "4", "opened_at": "2026-12-03T01:00:00Z", "sheet": "a"}
+        self.assertEqual(self.add("answer_sheets", row), [])
+        path = self.tables["answer_sheets"].path
+        path.write_text(path.read_text() * 2)
+        self.assertEqual(labdata.validate(self.tables), [])
+        self.assertEqual(len(labdata.typed_rows(self.tables["answer_sheets"])), 1)
+
     def test_a_result_must_belong_to_a_known_item(self) -> None:
         problems = self.add("warmup_results", {"item_id": "d004-q9", "result": "missed"})
         self.assertIn("isn't in warmup_items.csv", self.messages(problems))
