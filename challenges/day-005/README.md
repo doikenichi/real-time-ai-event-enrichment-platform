@@ -31,7 +31,7 @@ Since Day 004, `ingest-api` also logs refused fields (your challenge A). So for 
 
 **Feature:** F1 (wave 1), J2; checks F6's privacy promise. **Serves:** goals 4 (exploratory testing) and 2 (QA/SDET). **Book reference:** EST, ch. 3 "Exploratory Testing in the Small" and ch. 4 "Exploratory Testing in the Large" (the Antisocial tour).
 
-**Done when:** the session sheet has at least 5 notes, the bug table (or "no bugs found", with why you're confident), and all five PROOF lines; `lab save "exploratory session: POST /events, Antisocial tour"`. After your debrief (not before): `lab answer c-explore`.
+**Done when:** the session sheet has at least 5 notes, the bug table (or "no bugs found", with why you're confident), and all five PROOF lines; `lab save "exploratory session: POST /events, Antisocial tour"`. After your debrief (not before): `lab answer c-explore 004`.
 
 ---
 
