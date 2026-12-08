@@ -24,12 +24,12 @@ Each new concept is introduced once with a worked example, then practised until 
 | Python functions and type hints | A | day 001 | 2 (day 003) | practising |
 | FastAPI routes and the app factory | A | day 001 | 2 (day 002 liveness, day 003 POST) | practising |
 | async / await | A | day 001 | 2 (day 002, day 003) | practising |
-| Dependency injection (passing collaborators in) | A | day 001 | 1 (day 002, drill A) | practising |
+| Dependency injection (passing collaborators in) | A, B | day 001 | 2 (day 002, drill A; day 005 B in TypeScript) | practising |
 | Concurrency with `asyncio.gather` / `TaskGroup` | A | day 001 | 1 (day 002) | practising (adopted `TaskGroup` from the review) |
 | Timeouts with `asyncio.timeout` | A | day 001 | 0 | applied without help |
 | HTTP status codes and problem details | A | day 001 | 3 (day 003) | practising (one `problem()` builder; the `/readyz` 200 body still has problem fields) |
 | ruff and mypy | A | day 001 | 2 (day 003) | practising |
-| TypeScript types, union types, `Record` | B | day 001 | 1 (day 002) | practising (next B turn) |
+| TypeScript types, union types, `Record` | B | day 001 | 2 (day 002; day 005 drill B) | practising |
 | React components and props | B | day 001 | 1 (day 002) | practising |
 | Testing Library queries by role | B | day 001 | 1 (day 002) | practising (used native `<output>`, beyond the guide) |
 | GitHub rulesets and repo security settings | C | day 001 | 1 (day 002) | routine (two done, few hints) |
@@ -39,14 +39,17 @@ Each new concept is introduced once with a worked example, then practised until 
 | Rendering lists with `key`; testing a page | B | day 002 | 0 | applied (day 002, a `Set` for uniqueness); due in the next B |
 | Reading API JSON with `jq` | C | day 002 | 0 | applied beyond the drill (day 002); due in the C-fix stretch |
 | Declarative, idempotent apply (`PUT`) | C | day 002 | 0 | applied (day 002) |
-| `pytest.mark.parametrize` | A | day 002 | 2 (day 003 drill A; day 004 drill A) | practising (applied with good edge cases on day 003) |
+| `pytest.mark.parametrize` | A | day 002 | 3 (day 003 drill A; day 004 drill A; day 005 drill B as `test.each`) | practising, nearly routine (day 004 drill A without help) |
 | A POST route with a Pydantic body; `202 Accepted` | A | day 003 | 1 (day 004 exploratory session) | practising (applied without hints; the 202 body is hard-coded) |
 | Exception handlers; problem details that never echo input | A | day 003 | 1 (day 004 A) | practising (applied without hints; clarity 3: wanted a smaller example) |
-| Test both sides of a rule (equivalence partitioning: allowed *and* refused values) | A | day 004 (drill A) | 0 | new (from the day 003 label bug) |
-| pytest `caplog`: asserting what was (and wasn't) logged | A | day 004 | 0 | new |
-| Structured logging: module logger, fixed message, `extra` fields, no PII | A | day 004 | 0 | new |
-| Exploratory sessions: charter, time box, tour, PROOF debrief | A, B, C | day 004 | 0 | new in this lab (QA background) |
-| arc42 §8 cross-cutting concepts | A | day 004 | 0 | new |
+| Test both sides of a rule (equivalence partitioning: allowed *and* refused values) | A, B | day 004 (drill A) | 1 (day 005 drill B, with boundary values) | practising (drill A done without help; missed inside the day 004 handler: which errors get logged) |
+| pytest `caplog`: asserting what was (and wasn't) logged | A | day 004 | 0 | applied without help (day 004: every attribute of every record); due on day 006 |
+| Structured logging: module logger, fixed message, `extra` fields, no PII | A | day 004 | 0 | applied (day 004); filter to `extra_forbidden` on day 006 |
+| Exploratory sessions: charter, time box, tour, PROOF debrief | A, B, C | day 004 | 0 | not started on day 004; carried to day 005 |
+| arc42 §8 cross-cutting concepts | A | day 004 | 0 | applied (day 004); test names in it must match the real tests |
+| Test doubles passed in (dependency injection, `vi.fn` spies) in TypeScript | B | day 005 | 0 | new (the Python parallel: day 001 `readiness_checks`) |
+| `async`/`await`, `fetch` and `AbortSignal.timeout` | B | day 005 | 0 | new (the Python parallel: `asyncio.timeout`) |
+| Boundary value analysis (the edges of a range) | B | day 005 (drill B) | 0 | new name for a QA idea you know |
 
 Statuses: **new** (seen once) → **practising** → **routine** (used without hints twice). Day 001 introduced more concepts than the limit, because it bootstraps everything; the next days repeat these before adding new ones.
 
