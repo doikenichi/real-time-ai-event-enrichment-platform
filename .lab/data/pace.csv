@@ -25,3 +25,7 @@ day,challenge,recorded_at,prs,status,expert_minutes,planned_pace_factor,planned_
 3,drill-A,2026-12-01T23:39:00Z,,,4,5.0,20,,,,,,planned only; review pending (migrated from pace.json)
 3,A,2026-12-01T23:39:00Z,,,7,5.0,35,,,,,,planned only; review pending (migrated from pace.json)
 3,C-fix,2026-12-01T23:39:00Z,,,1,5.0,5,,,,,,planned only; review pending (migrated from pace.json)
+4,drill-A,2026-12-08T23:55:00Z,22,done,2,5.6,11,,7,7,commits,3.5,"not reported, no timer; commits 04:45-04:52 UTC (a lower bound); both sides of the labels tested, Literal and schema fixed"
+4,A,2026-12-08T23:55:00Z,22,done,5,5.6,28,,40,40,commits,8.0,"not reported, no timer; red test first asserted two records then was corrected in the green commit; logs every error's field, not only extra_forbidden; arc42 names tests that don't exist"
+4,C-explore,2026-12-08T23:55:00Z,22,carried-over,18,1.0,18,,,,,,not started; carried over to day 005 unchanged
+4,C-fix,2026-12-08T23:55:00Z,22,carried-over,0.5,5.6,3,,,,,,not started (third time); carried over to day 005
