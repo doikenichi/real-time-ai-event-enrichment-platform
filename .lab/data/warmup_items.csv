@@ -55,3 +55,4 @@ d004-f22,4,2026-12-07T23:40:33Z,scheduled-run,preview,book,est-ch4-antisocial-to
 d004-f23,4,2026-12-07T23:40:33Z,scheduled-run,preview,book,fp-ch18-context-managers,Context managers and with,FP,ch. 18,"With @contextmanager, a generator becomes a context manager. What does its single yield mark, and why wrap it in try/finally?"
 d004-f24,4,2026-12-07T23:40:33Z,scheduled-run,preview,book,est-ch3-testing-in-the-small,Testing in the small: state,EST,ch. 3,The same detection posted twice gives a different result the second time. Which kind of exploratory variation is this?
 d004-p4,4,2026-12-07T23:40:33Z,scheduled-run,predict,book,fp-ch18-else-blocks,"else on for, while and try",FP,ch. 18,Predict the output of try: int('21.5') / except ValueError: print bad / else: print ok / finally: print done.
+item_id,day,given_at,given_by,part,source,topic_id,topic,book,section,prompt

@@ -83,6 +83,19 @@ def mount_targets() -> list[PurePosixPath]:
     ]
 
 
+@pytest.mark.parametrize(
+    "script",
+    [
+        *sorted((ROOT / ".devcontainer").glob("*.sh")),
+        ROOT / "scripts/lab",
+        ROOT / "scripts/books-sync",
+    ],
+    ids=lambda p: p.name,
+)
+def test_devcontainer_script_uses_lf_line_endings(script: Path) -> None:
+    assert b"\r" not in script.read_bytes()
+
+
 @pytest.mark.parametrize("target", mount_targets(), ids=str)
 def test_mounted_volumes_are_writable_by_the_developer(target: PurePosixPath) -> None:
     script = (ROOT / ".devcontainer" / "post-create.sh").read_text()

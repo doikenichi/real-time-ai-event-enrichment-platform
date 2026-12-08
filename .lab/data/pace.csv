@@ -15,3 +15,13 @@ day,challenge,recorded_at,prs,status,expert_minutes,planned_pace_factor,planned_
 4,A,2026-12-02T23:55:00Z,,,5,5.6,28,,,,,,"planned only: caplog test, module logger with extra, arc42 8.1"
 4,C-explore,2026-12-02T23:55:00Z,,,18,1.0,18,,,,,,"planned only: first exploratory session, time-boxed (does not scale with pace)"
 4,C-fix,2026-12-02T23:55:00Z,,,0.5,5.6,3,,,,,,planned only: carried over from day 003
+day,challenge,recorded_at,prs,status,expert_minutes,planned_pace_factor,planned_minutes,reported_minutes,commit_minutes,actual_minutes,actual_source,pace_factor,note
+1,A,2026-11-29T23:39:00Z,4 13,done,20,,50,150,58.9,150,reported,7.5,"at least 2.5 h; guide-a used pytest -k livez, which matches no test (the learner fixed it) (migrated from pace.json)"
+1,B,2026-11-29T23:39:00Z,4 13,partial,20,,45,,35.9,45,timer,2.25,not reported; page and README not done (migrated from pace.json)
+1,C,2026-11-29T23:39:00Z,4 13,done,15,,35,,73.8,74,commits,4.9,not reported; all baseline checks pass (migrated from pace.json)
+2,A,2026-12-01T23:39:00Z,15,partial,15,2.0,30,60,56.3,60,reported,4.0,naive timestamps and any label still accepted; the guide never asked to make label a Literal (migrated from pace.json)
+2,B,2026-12-01T23:39:00Z,15,done,8.5,2.0,17,76,73.6,76,reported,8.9,includes the Day 001 carry-over and a missed archive step (migrated from pace.json)
+2,C,2026-12-01T23:39:00Z,15,done,6,2.0,12,,18,18,commits,3.0,not reported; all 14 baseline checks pass; README C docs step didn't say which README (migrated from pace.json)
+3,drill-A,2026-12-01T23:39:00Z,,,4,5.0,20,,,,,,planned only; review pending (migrated from pace.json)
+3,A,2026-12-01T23:39:00Z,,,7,5.0,35,,,,,,planned only; review pending (migrated from pace.json)
+3,C-fix,2026-12-01T23:39:00Z,,,1,5.0,5,,,,,,planned only; review pending (migrated from pace.json)
