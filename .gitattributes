@@ -1,3 +1,8 @@
 # Lab data (ADR-0015): rows are only ever appended, so when two branches both add rows,
 # keep both sides instead of reporting a conflict. `lab data` then checks the result.
 .lab/data/*.csv merge=union
+
+# Shell entry points must be runnable from Windows checkouts inside Linux containers.
+*.sh text eol=lf
+scripts/lab text eol=lf
+scripts/books-sync text eol=lf
