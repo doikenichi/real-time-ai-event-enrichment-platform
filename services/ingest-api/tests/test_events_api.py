@@ -23,6 +23,7 @@ VALID_DETECTION: dict[str, Any] = {
 
 # A made-up face embedding. If this text ever shows up in a response, identity data leaked.
 FACE_EMBEDDING = "0.12,0.98,0.33"
+VEHICLE_SPEED = "60 km/h"
 
 
 def client() -> httpx.AsyncClient:
@@ -108,3 +109,64 @@ async def test_two_unknown_fields_are_both_named() -> None:
     assert pointers(body) == ["#/face_embedding", "#/plate_number"]
     assert FACE_EMBEDDING not in response.text
     assert PLATE_NUMBER not in response.text
+
+
+# --- Day 004 · Challenge A: refused fields are logged without their values ---
+# Scenarios: openspec/changes/log-rejected-fields-safely/specs/event-ingest/spec.md
+# `caplog` is a pytest fixture: ask for it as a parameter, and pytest hands you a
+# notebook of every log record written during the test (caplog.records).
+
+
+def rejection_logs(caplog: pytest.LogCaptureFixture) -> list[Any]:
+    """The log records whose message is 'detection_rejected'."""
+    return [r for r in caplog.records if r.getMessage() == "detection_rejected"]
+
+
+@pytest.mark.asyncio
+async def test_an_identity_attribute_is_logged_without_its_value(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level("WARNING")  # capture WARNING and above
+    async with client() as http:
+        await http.post(
+            "/events", json={**VALID_DETECTION, "face_embedding": FACE_EMBEDDING}
+        )
+
+    logs = rejection_logs(caplog)
+    assert len(logs) == 1  # exactly one record, not one per error
+    assert logs[0].levelname == "WARNING"
+    assert vars(logs[0])["refused_fields"] == ["face_embedding"]
+    # The privacy rule (ADR-0007): the value is in NO record, in any attribute.
+    # caplog.text only holds the formatted messages, so check every attribute.
+    for record in caplog.records:
+        assert FACE_EMBEDDING not in repr(vars(record))
+
+
+# TODO (your spec refinement first, then this test):
+#   test_two_unknown_fields_are_named_in_one_log_record
+# Send face_embedding AND plate_number. One record, both names, no values.
+@pytest.mark.asyncio
+async def test_two_unknown_fields_are_named_in_one_log_record(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level("WARNING")  # capture WARNING and above
+    async with client() as http:
+        await http.post(
+            "/events",
+            json={
+                **VALID_DETECTION,
+                "face_embedding": FACE_EMBEDDING,
+                "vehicle_speed": VEHICLE_SPEED,
+            },
+        )
+
+    logs = rejection_logs(caplog)
+    assert len(logs) == 2  # exactly one record, not one per error
+    assert logs[0].levelname == "WARNING"
+    assert vars(logs[0])["refused_fields"] == ["face_embedding"]
+    assert vars(logs[0])["refused_fields"] == ["vehicle_speed"]
+    # The privacy rule (ADR-0007): the value is in NO record, in any attribute.
+    # caplog.text only holds the formatted messages, so check every attribute.
+    for record in caplog.records:
+        assert FACE_EMBEDDING not in repr(vars(record))
+        assert VEHICLE_SPEED not in repr(vars(record))
