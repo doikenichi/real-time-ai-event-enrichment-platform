@@ -18,8 +18,8 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] Contracts skeleton: `docs/contracts/openapi.yaml`, `asyncapi.yaml`, and the first JSON Schema *(day 002: first JSON Schema; day 003: `openapi.yaml` with the probes and `POST /events`)*
 - [ ] Monorepo tooling: uv workspace (Python), pnpm workspace (TypeScript), `.editorconfig`, Makefile or justfile tasks
 - [ ] `ingest-api`: async FastAPI app, `/livez` and `/readyz` (Kubernetes deprecated the combined `/healthz`), `POST /events` with Pydantic v2 models, unit tests *(day 001: probes; day 002: the `CameraDetection` model; day 003: `POST /events`)*
-- [ ] `POST /events` refuses unknown fields with 422 problem details (RFC 9457 `errors` with JSON Pointers) that never echo the refused values; FastAPI's default 422 copies them into `input` *(day 003, `accept-camera-detections`)*
-- [ ] Refused fields are logged by name, never by value (privacy-safe logging, tested with `caplog`) *(planned: day 004, `log-rejected-fields-safely`)*
+- [x] `POST /events` refuses unknown fields with 422 problem details (RFC 9457 `errors` with JSON Pointers) that never echo the refused values; FastAPI's default 422 copies them into `input` *(day 003, `accept-camera-detections`)*
+- [ ] Refused fields are logged by name, never by value (privacy-safe logging, tested with `caplog`) *(day 004, `log-rejected-fields-safely`)*
 - [ ] Event schema v1 for the surveillance domain (`CameraDetection`, `CameraHeartbeat`, `Incident`) shared through JSON Schema; privacy rule: no identity fields in any schema
 - [x] `web/dashboard`: Next.js app with strict TypeScript and a first component test (vitest + Testing Library) *(day 001)*
 - [x] Dev container (mentor-provided, ADR-0011): one `.devcontainer/` for every machine and Codespaces; host needs only git, Docker and an editor (`docs/how-to/develop-on-any-machine.md`)
@@ -32,7 +32,7 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [x] ADR-0005: monorepo layout and tooling *(day 001)*
 - [ ] E2E project (ADR-0014): `tests/e2e` as a pnpm package with Playwright and playwright-bdd; a first `@smoke` feature for `ingest-api` (probes, and `POST /events` accepting and refusing events) through the `request` fixture; JUnit and HTML reports
 - [ ] First Node.js service skeleton (ADR-0013): `services/camera-health` with Fastify, `/livez` and `/readyz` from the same spec scenarios as `ingest-api`, run by type stripping, Vitest tests, pino logs; the root `pyproject.toml` lists Python members explicitly
-- [ ] First exploratory session (EST ch. 3): charter and session sheet for `ingest-api` health and `POST /events`, varying input, state and environment; bugs become regression scenarios
+- [ ] First exploratory session (EST ch. 3): charter and session sheet for `ingest-api` health and `POST /events`, varying input, state and environment; bugs become regression scenarios *(day 004: Antisocial tour on `POST /events`)*
 - [ ] Threat model v0: STRIDE for the ingest flow, plus a data-flow diagram in arc42 §11
 
 ## Phase 1 — Event backbone (about 2 weeks)

@@ -70,6 +70,12 @@ C4Container
 *TBD:* local Docker Compose → kind → free-tier hosts (Vercel, Aiven, Render/Koyeb, Oracle Cloud).
 
 ## 8. Cross-cutting concepts
+### 8.1 Logging without personal data
+**Rule:** log the *names* of refused fields, never their values.
+**Why:** ADR-0007 (privacy by design); logs are copied to places nobody reviews — dashboards, CI output, alert channels — so a value that looked harmless in the ingest service leaks into every downstream consumer.
+**Where it is enforced:** the validation handler in [services/ingest-api/src/ingest_api/app.py](../../services/ingest-api/src/ingest_api/app.py) collects the field names from the rejected payload and passes only those names to the logger.
+**Tests:** `test_refused_fields_are_logged_by_name` and `test_refused_field_values_are_not_logged` in `services/ingest-api/tests/`.
+
 *TBD:* observability, error handling and retries, security, testing strategy.
 
 ## 9. Architecture decisions

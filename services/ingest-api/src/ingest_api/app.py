@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from collections.abc import Callable, Coroutine, Sequence
 from typing import Any
 
@@ -7,6 +8,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from ingest_api.events import CameraDetection
+
+logger = logging.getLogger(__name__)
 
 ReadinessCheck = Callable[[], Coroutine[Any, Any, bool]]
 
@@ -78,6 +81,9 @@ def create_app(readiness_checks: Sequence[ReadinessCheck]) -> FastAPI:
     async def validation_error_handler(
         request: Request, exc: RequestValidationError
     ) -> JSONResponse:
+        field_errors: list[str] = [str(error["loc"][-1]) for error in exc.errors()]
+        if field_errors:
+            logger.warning("detection_rejected", extra={"refused_fields": field_errors})
         return problem(
             422,
             "Unprocessable Content",

@@ -19,6 +19,7 @@ sudo chown -R "$(id -u):$(id -g)" ~/.claude ~/.codex ~/.cache/uv ~/.local/share/
 #   .python-version → uv (and pyenv or mise on a host)
 #   .nvmrc          → nvm (installed by the node feature; also fnm or mise on a host)
 uv python install            # reads .python-version
+uv python install 3.14       # only for the mypy editor extension's server (see devcontainer.json)
 if [ -f pyproject.toml ]; then
   # Select the managed runtime explicitly to replace environments from earlier setups.
   workspace_python="$(uv python find --system)"
@@ -35,6 +36,14 @@ npm install -g \
   @fission-ai/openspec@2.2.0 \
   @anthropic-ai/claude-code@2.1.332 \
   @openai/codex@0.172.0
+
+# The devcontainer node:2 feature bakes an older node patch into PATH at image-build time.
+# nvm install above switches to the latest 26.x, but PATH still points to the old bin dir.
+# Symlink the global CLIs into ~/.local/bin (always on PATH) so they work in every shell.
+npm_bin="$(npm root -g)/../../bin"
+for cmd in openspec pnpm claude codex; do
+  [ -f "$npm_bin/$cmd" ] && ln -sf "$npm_bin/$cmd" ~/.local/bin/"$cmd"
+done
 
 # OpenSpec tab completion. The home folder is recreated on rebuild, so install it every time.
 openspec completion install bash

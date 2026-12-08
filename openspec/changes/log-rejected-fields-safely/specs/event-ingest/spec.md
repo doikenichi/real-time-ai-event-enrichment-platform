@@ -11,3 +11,8 @@ When a detection has fields the schema doesn't define, the service SHALL write o
 
 <!-- TODO (learner, Day 004): add the scenario for a detection with two unknown fields.
      Are both named in one log line? -->
+#### Scenario: two unknown fields are named in one log record
+- **GIVEN** a detection that also has `face_embedding` set to `"0.12,0.98,0.33"` and `vehicle_speed` set to `60 km/h`
+- **WHEN** it is sent to `POST /events`
+- **THEN** one warning log names `face_embedding` and `vehicle_speed` as refused
+- **AND** the text `0.12,0.98,0.33` and `60 km/h` appears in no log record
