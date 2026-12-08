@@ -19,6 +19,7 @@ sudo chown -R "$(id -u):$(id -g)" ~/.claude ~/.codex ~/.cache/uv ~/.local/share/
 #   .python-version → uv (and pyenv or mise on a host)
 #   .nvmrc          → nvm (installed by the node feature; also fnm or mise on a host)
 uv python install            # reads .python-version
+uv python install 3.14       # only for the mypy editor extension's server (see devcontainer.json)
 if [ -f pyproject.toml ]; then
   # Select the managed runtime explicitly to replace environments from earlier setups.
   workspace_python="$(uv python find --system)"

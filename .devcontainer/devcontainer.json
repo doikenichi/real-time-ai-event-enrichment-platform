@@ -60,6 +60,11 @@
         "[typescriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
         "editor.codeActionsOnSave": { "source.fixAll.oxc": "explicit" },
         "mypy-type-checker.args": ["--strict"],
+        // The extension's language server crashes on Python 3.15 (its bundled typing_extensions reads
+        // typing.no_type_check_decorator, removed in 3.15). Run the server on 3.14 (post-create.sh installs it)
+        // and point it at the project's mypy, which still checks the code as 3.15. Drop both once a fixed extension ships.
+        "mypy-type-checker.interpreter": ["/home/vscode/.local/share/uv/python/cpython-3.14-linux-x86_64-gnu/bin/python3.14"],
+        "mypy-type-checker.path": ["${containerWorkspaceFolder}/.venv/bin/mypy"],
         "python.testing.pytestEnabled": true,
         "python.testing.pytestArgs": ["services"],
         "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
