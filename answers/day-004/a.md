@@ -95,3 +95,28 @@ The docs, in `docs/architecture/README.md`:
 1. Why is the privacy assertion on `repr(vars(record))` and not on `caplog.text`?
 2. A detection has `face_embedding` **and** `confidence: 1.5`. How many log records, and what's in `refused_fields`?
 3. In Phase 4 these records become JSON lines shipped to Loki. Which part of today's code changes, and which test still protects the rule?
+
+## Compared with your solution (added with the Day 004 review, 2026-12-08)
+Your handler (`app.py`, lines 84–86) and the reference differ in one line:
+```python
+# yours: every error's field
+field_errors: list[str] = [str(error["loc"][-1]) for error in exc.errors()]
+# reference: only the fields the schema doesn't define
+refused = [str(error["loc"][-1]) for error in exc.errors() if error["type"] == "extra_forbidden"]
+```
+- Both pass the two tests, because both tests send **only** unknown fields. So the tests cover one side of the rule: "unknown fields are named". The other side, "a field that is *in* the schema but invalid is **not** named as refused", has no test. That's why yours is green.
+- What yours does differently: `confidence: 1.5` → `refused_fields: ["confidence"]`; a missing `camera_id` → `["camera_id"]`; a body that isn't JSON → a character position such as `["12"]`. No value leaks (privacy holds), but the field's meaning ("refused because the schema doesn't define it") is wrong, and a dashboard counting refused fields would count range errors too.
+- The test that pins the other side (Day 006 does it test-first):
+```python
+@pytest.mark.asyncio
+async def test_an_invalid_known_field_is_not_logged_as_refused(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level("WARNING")
+    async with client() as http:
+        await http.post("/events", json={**VALID_DETECTION, "confidence": 1.5})
+
+    assert rejection_logs(caplog) == []
+```
+- Your names (`field_errors`) vs `refused`: the variable holds the fields you will call "refused" in the log, so naming it after that word keeps code and log in step.
+- `if field_errors:` is right: no record when there's nothing to say. Same in the reference.
