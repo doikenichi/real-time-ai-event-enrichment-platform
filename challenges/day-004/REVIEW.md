@@ -28,7 +28,7 @@ The Python tests could not be run here (the mentor sandbox has no Python 3.15 an
 ### 1. Correctness: the log names every invalid field, not only the refused ones (should fix, Day 006)
 `app.py`, line 84 takes `loc[-1]` from **every** error. The spec says the log names fields "the schema doesn't define" (`extra_forbidden`). Today a confidence of `1.5` writes `detection_rejected` with `refused_fields: ["confidence"]`: a field that *is* in the schema, reported as refused. A missing `camera_id` would be listed as "refused" too, and a body that isn't JSON gives a number (a character position) as a field name.
 The guide said "the names of `extra_forbidden` errors", and both tests only send unknown fields, so they stay green. It's the Day 003 lesson in a new place: **test both sides of the rule**. A test that sends a bad confidence and asserts *no* `detection_rejected` record would have caught it.
-**Fix (Day 006, A, test-first):** filter on `error["type"] == "extra_forbidden"`. The reference solution is on the answers branch: `lab answer a` (section "Compared with your solution").
+**Fix (Day 006, A, test-first):** filter on `error["type"] == "extra_forbidden"`. The reference solution is on the answers branch: `lab answer a 004` (section "Compared with your solution").
 
 ### 2. Docs: §8.1 names tests that don't exist (quick fix)
 `docs/architecture/README.md` §8.1 lists `test_refused_fields_are_logged_by_name` and `test_refused_field_values_are_not_logged`. The real names are `test_an_identity_attribute_is_logged_without_its_value` and `test_two_unknown_fields_are_named_in_one_log_record`. Docs that point at the code must use the real names, or the next reader searches for nothing. Folded into Day 006's A.
@@ -49,8 +49,8 @@ Both are first on Day 005. The C-fix has now slipped three times. It's 3 minutes
 
 ## Reference solutions
 - **Drill A** (done): matches the answer sheet; one idiomatic alternative is to read the labels from the type itself, `typing.get_args(CameraDetection.model_fields["label"].annotation)`, so the test can't drift from the code. But that would test the code against itself. Your version tests the code against the **spec**, which is the point of this drill. Keep yours.
-- **A** (done): `lab answer a`. The reference filters `extra_forbidden`, builds the list once, and logs only when it's not empty. A line-by-line comparison with your handler is in its "Compared with your solution" section.
-- **C-explore** (not started): `lab answer c-explore`, only **after** your debrief.
+- **A** (done): `lab answer a 004`. The reference filters `extra_forbidden`, builds the list once, and logs only when it's not empty. A line-by-line comparison with your handler is in its "Compared with your solution" section.
+- **C-explore** (not started): `lab answer c-explore 004`, only **after** your debrief.
 
 ## Industry insight
 In production, "log the names, never the values" usually lives **in the logging pipeline**, not in each handler: structlog processors or an OpenTelemetry Collector `redaction` / `transform` processor drop or hash attributes not on an allow-list, so a new handler can't leak by mistake. Your test is still needed: it's the contract the pipeline must keep. In a client conversation (Foci builds for public-sector clients), the question is usually "can you show us personal data never reaches the logs?". A test that fails the build when a known identity value appears in any captured log record is a concrete, auditable answer, much stronger than a policy document.
