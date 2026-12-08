@@ -12,10 +12,10 @@
     },
     "label": {
       "enum": [
-        "ready",
-        "unavailable",
-        "unknown",
-        "person"
+        "person",
+        "vehicle",
+        "animal",
+        "package"
       ],
       "title": "Label",
       "type": "string"

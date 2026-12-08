@@ -14,6 +14,11 @@ The platform SHALL represent one camera detection as a `CameraDetection` event w
 - **WHEN** the detection is validated
 - **THEN** it is accepted, with camera `back-door`, label `person` and confidence 0.91
 
+#### Scenario: every label in the spec is accepted
+- **GIVEN** the back-door camera saw a `person`, a `vehicle`, an `animal` or a `package`
+- **WHEN** the detection is validated
+- **THEN** it is accepted, with that label
+
 #### Scenario: a confidence outside zero to one is rejected
 - **GIVEN** a detection with a confidence of -0.1 or 1.5
 - **WHEN** the detection is validated

@@ -37,6 +37,14 @@ npm install -g \
   @anthropic-ai/claude-code@2.1.332 \
   @openai/codex@0.172.0
 
+# The devcontainer node:2 feature bakes an older node patch into PATH at image-build time.
+# nvm install above switches to the latest 26.x, but PATH still points to the old bin dir.
+# Symlink the global CLIs into ~/.local/bin (always on PATH) so they work in every shell.
+npm_bin="$(npm root -g)/../../bin"
+for cmd in openspec pnpm claude codex; do
+  [ -f "$npm_bin/$cmd" ] && ln -sf "$npm_bin/$cmd" ~/.local/bin/"$cmd"
+done
+
 # OpenSpec tab completion. The home folder is recreated on rebuild, so install it every time.
 openspec completion install bash
 openspec completion install zsh
