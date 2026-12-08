@@ -85,7 +85,8 @@
         "ms-azuretools.vscode-containers",
         "anthropic.claude-code",
         "openai.chatgpt",
-        "ms-vscode.live-server"
+        "ms-vscode.live-server",
+        "SonarSource.sonarlint-vscode"
       ]
     }
   }
