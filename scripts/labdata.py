@@ -132,7 +132,20 @@ def read_rows(table: Table, text: str | None = None) -> tuple[list[str], list[di
     rows = list(reader)
     if not rows:
         return [], []
-    header, body = rows[0], rows[1:]
+    header, merged_twice = rows[0], False
+    body: list[list[str]] = []
+    seen: set[tuple[str, ...]] = set()
+    for row in rows[1:]:
+        # A union merge of the same file with different line endings (Day 004) repeats
+        # the header and then the rows above it. They are one row each, so read them once.
+        # Nothing is removed from the file: it stays append-only.
+        if row == header:
+            merged_twice = True
+            continue
+        if merged_twice and tuple(row) in seen:
+            continue
+        seen.add(tuple(row))
+        body.append(row)
     return header, [dict(zip(header, row + [""] * (len(header) - len(row)), strict=False)) for row in body]
 
 
