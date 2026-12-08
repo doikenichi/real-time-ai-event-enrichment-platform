@@ -1,3 +1,8 @@
+# Every text file is stored with LF line endings, whatever the machine (Windows included).
+# Without this, a Windows checkout can commit CRLF, and the union merge below then keeps
+# both copies of every CSV line (Day 004: pace.csv and warmup_items.csv were merged twice).
+* text=auto eol=lf
+
 # Lab data (ADR-0015): rows are only ever appended, so when two branches both add rows,
 # keep both sides instead of reporting a conflict. `lab data` then checks the result.
 .lab/data/*.csv merge=union
