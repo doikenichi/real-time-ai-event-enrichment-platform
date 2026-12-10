@@ -58,6 +58,7 @@
         },
         "[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
         "[typescriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+        "[markdown]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
         "editor.codeActionsOnSave": { "source.fixAll.oxc": "explicit" },
         "mypy-type-checker.args": ["--strict"],
         // The extension's language server crashes on Python 3.15 (its bundled typing_extensions reads
@@ -84,6 +85,7 @@
         "TypeScriptTeam.native-preview",
         "ms-playwright.playwright",
         "cucumberopen.cucumber-official",
+        "esbenp.prettier-vscode",
         "bierner.markdown-mermaid",
         "redhat.vscode-yaml",
         "humao.rest-client",
