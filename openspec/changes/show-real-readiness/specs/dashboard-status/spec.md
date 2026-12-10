@@ -40,3 +40,7 @@ The dashboard SHALL ask `<service address>/readyz`, giving up after `READINESS_T
 <!-- TODO (learner, Day 005): add the scenario "an ingest-api that can't be reached is shown as
      unavailable" (nothing listens on its port). Then run:
      openspec validate show-real-readiness --strict -->
+#### Scenario: an ingest-api that can't be reached is shown as unavailable
+- **GIVEN** `ingest-api` answers `GET /readyz` is unresponsive
+- **WHEN** the dashboard checks its state
+- **THEN** the state is unavailable
