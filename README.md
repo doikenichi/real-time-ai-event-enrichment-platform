@@ -72,6 +72,20 @@ To report a vulnerability, follow [SECURITY.md](SECURITY.md). Report it privatel
 | Delivery | Docker, Terraform, kind, Kubernetes, Helm, Argo CD (GitOps), CircleCI, Trivy, gitleaks, pre-commit |
 | Deployment | Vercel Hobby, Aiven Kafka free tier, Render / Koyeb, Oracle Cloud Always Free |
 
+### How changes land
+**Level:** 2 (supported) · **New concepts:** reading API JSON with `jq` (drill), and applying configuration with `PUT` (idempotent)
+
+**Goal:** `main` accepts only **Rebase and merge**, enforced by both the repository setting and the ruleset, with the ruleset file in git as the source of truth.
+**Feature:** a delivery enabler for wave 1 (persona Dev). Every F1–F3 change lands through this gate with its TDD history intact.
+**Serves:** goals 5 (secure by default), 10 (a robust, measurable build system: DORA's metrics and `git bisect` need small, intact commits), and 3 (TDD evidence). Job: DevOps practices, and quality gates for QA/SDET.
+**Context:** Day 001's baseline passes, but squash was still allowed, and PR #13 was squashed into one commit (see the review).
+**Industry standard:** GitHub rulesets can restrict the merge methods for a branch (`allowed_merge_methods` on the `pull_request` rule), and `PUT /repos/{owner}/{repo}/rulesets/{id}` replaces a ruleset from a file, the same declarative, idempotent apply that Terraform and GitOps use. Branch protection is an OpenSSF Scorecard check.
+- [GitHub REST: repository rulesets (create, update)](https://docs.github.com/en/rest/repos/rules)
+- [GitHub: about merge methods](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github)
+- [OpenSSF Scorecard: Branch-Protection](https://github.com/ossf/scorecard/blob/main/docs/checks.md#branch-protection)
+
+**Book reference:** DDIA (2nd ed.), ch. 2, on maintainability: *operability* and *evolvability* mean making the system easy to run and to change. A history of small, intact commits is what makes a past change understandable, and reversible, months later.
+
 ## Repository layout
 
 ```
