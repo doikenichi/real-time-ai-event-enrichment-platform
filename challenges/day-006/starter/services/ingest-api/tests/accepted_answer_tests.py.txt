@@ -1,0 +1,22 @@
+
+
+# --- Day 006 · Challenge A: the 202 answer names the detection's event ---
+# Scenarios: openspec/changes/return-the-accepted-event-id/specs/event-ingest/spec.md
+# Day 003's test above checks only the status code, so the body could be anything.
+# These check the WHOLE body with ==: a missing, extra or misspelled key fails.
+
+
+@pytest.mark.asyncio
+async def test_the_accepted_answer_names_the_detections_event_id() -> None:
+    async with client() as http:
+        response = await http.post("/events", json=VALID_DETECTION)
+
+    assert response.status_code == 202
+    assert response.headers["content-type"] == "application/json"
+    assert response.json() == {"event_id": VALID_DETECTION["event_id"]}
+
+
+# TODO (your spec refinement first, then this test):
+#   test_each_detection_gets_its_own_event_id_back
+# Send a detection with a DIFFERENT event_id (any other UUID). It gets that id back.
+# Why a second test? An answer hard-coded to the first id would pass the test above.

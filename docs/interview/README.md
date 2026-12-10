@@ -62,6 +62,8 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 | Fault injection (Toxiproxy) | *TBD (Phase 5)* |
 | Regression test from a review finding (a spy proves liveness never calls dependencies) | `services/ingest-api/tests/test_health.py` (day 002) |
 | Schema validation that refuses unknown and identity fields | `services/ingest-api/src/ingest_api/events.py`, `docs/contracts/schemas/camera-detection.v1.json` (day 002) |
+| An exploratory session's bug turned into an issue and a boundary-value regression test (planned) | `services/ingest-api/tests/test_events.py`, `test_a_camera_id_outside_1_to_64_characters_is_refused` (day 006) |
+| Asserting the whole response body against a response model, not only the status (planned) | `services/ingest-api/tests/test_events_api.py`, `test_each_detection_gets_its_own_event_id_back` (day 006) |
 | A test that was green for the wrong reason, made red first and pinned to its reason (`timezone_aware`) | `services/ingest-api/tests/test_events.py` (day 002 review → day 003 drill A) |
 | 422 problem details that point to fields and never echo refused values | `services/ingest-api/tests/test_events_api.py`, `docs/contracts/openapi.yaml` (day 003) |
 | An allow-list tested on both sides (equivalence partitioning), after a bug the one-sided tests missed | `services/ingest-api/tests/test_events.py` (day 003 review → day 004 drill A) |
@@ -146,4 +148,5 @@ Asked in AI engineer and senior full stack interviews. Practise it weekly, using
 - How would you detect and handle data distribution shift in the enrichment pipeline? (DMLS ch. 8)
 - How do you evaluate an LLM feature before and after launch? (AIE ch. 3–4; DMLS ch. 9)
 - How would you cut inference cost by 5× without losing quality? (AIE ch. 9; IE)
+- Design how Watchful decides which detections deserve to wake Maya at night: suppress false alarms, keep real intruders. Which metric matters more at 02:14, precision or recall, and what is the rule-based baseline? (MLSDI framework; DMLS ch. 6 and 8) *(day 006)*
 - Re-tell an MLSDI case study (for example harmful content detection, or a recommendation system) using this platform's components.
