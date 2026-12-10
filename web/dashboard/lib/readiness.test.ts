@@ -6,9 +6,9 @@
  *
  * Scenarios: openspec/changes/show-real-readiness/specs/dashboard-status/spec.md
  */
-import { describe, expect, test } from "vitest";
+import {describe, expect, test} from "vitest";
 
-import { stateFromReadyzStatus } from "./readiness";
+import {stateFromReadyzStatus} from "./readiness";
 
 describe("the state from a /readyz answer", () => {
   test("a ready answer shows the service as healthy", () => {
@@ -16,7 +16,7 @@ describe("the state from a /readyz answer", () => {
   });
 
   // test.each is Vitest's pytest.mark.parametrize: one test per row, the row's value in the name.
-  test.each([503, 500])("a server error (%i) shows the service as unavailable", (status) => {
+  test.each([503, 500, 599])("a server error (%i) shows the service as unavailable", (status) => {
     expect(stateFromReadyzStatus(status)).toBe("unavailable");
   });
 
@@ -26,4 +26,7 @@ describe("the state from a /readyz answer", () => {
 
   // TODO (drill B, step 3): add the boundary values to the two tables above.
   // Where does "a server error" start and stop? Add the last code on each side of each edge.
+  test.each([499, 600])("an answer that isn't a readiness answer (%i) shows unknown", (status) => {
+    expect(stateFromReadyzStatus(status)).toBe("unknown");
+  });
 });

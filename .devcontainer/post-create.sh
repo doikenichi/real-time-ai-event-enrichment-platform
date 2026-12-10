@@ -30,12 +30,12 @@ source "${NVM_DIR:-/usr/local/share/nvm}/nvm.sh" && nvm install && nvm alias def
 # The node feature installs pnpm only into the node version active when the image was built.
 # `nvm install` just above switches the shell to the .nvmrc version, which starts with no
 # globals of its own (nvm does not carry them over), so pnpm must be reinstalled here too.
-# CLI tools pinned to the versions checked on 2026-11-27 (bump them through a PR)
+# CLI tools pinned to the versions checked on 2026-12-08 (bump them through a PR)
 npm install -g \
-  pnpm@12.24.0 \
-  @fission-ai/openspec@2.2.0 \
-  @anthropic-ai/claude-code@2.1.332 \
-  @openai/codex@0.172.0
+  pnpm@12.28.0 \
+  @fission-ai/openspec@2.3.0 \
+  @anthropic-ai/claude-code@2.1.337 \
+  @openai/codex@0.175.0
 
 # The devcontainer node:2 feature bakes an older node patch into PATH at image-build time.
 # nvm install above switches to the latest 26.x, but PATH still points to the old bin dir.
