@@ -93,7 +93,8 @@
         "anthropic.claude-code",
         "openai.chatgpt",
         "ms-vscode.live-server",
-        "SonarSource.sonarlint-vscode"
+        "SonarSource.sonarlint-vscode",
+        "mechatroner.rainbow-csv"
       ]
     }
   }
