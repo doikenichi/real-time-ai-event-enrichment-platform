@@ -29,3 +29,7 @@ day,challenge,recorded_at,prs,status,expert_minutes,planned_pace_factor,planned_
 4,A,2026-12-08T23:55:00Z,22,done,5,5.6,28,,40,40,commits,8.0,"not reported, no timer; red test first asserted two records then was corrected in the green commit; logs every error's field, not only extra_forbidden; arc42 names tests that don't exist"
 4,C-explore,2026-12-08T23:55:00Z,22,carried-over,18,1.0,18,,,,,,not started; carried over to day 005 unchanged
 4,C-fix,2026-12-08T23:55:00Z,22,carried-over,0.5,5.6,3,,,,,,not started (third time); carried over to day 005
+5,C-fix,2026-12-10T13:40:00Z,24,partial,0.5,6.2,3,,4,4,commits,8.0,challenge text moved instead of the paragraph; finished by the mentor (instruction unclear)
+5,drill-B,2026-12-10T13:40:00Z,24,done,1.5,6.2,9,,24,24,commits,16.0,03:30-03:58 UTC with the C-fix and a devcontainer bump; boundary values right
+5,B,2026-12-10T13:40:00Z,24,done,4.5,6.2,28,60,58.4,60,reported,13.3,"clarity 2, stuck at step 2 (fake passed in), low energy; no red commit; README table contradicts the spec"
+5,C-explore,2026-12-10T13:40:00Z,24,done,18,1.0,18,,22,22,commits,1.2,"time-boxed; found the camera_id length bug, missed the 202 body; thin notes and debrief"
