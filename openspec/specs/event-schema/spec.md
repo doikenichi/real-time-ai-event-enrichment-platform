@@ -2,7 +2,11 @@
 
 ## Purpose
 
-TBD - created by archiving change add-camera-detection-event. Update Purpose after archive.
+Define the canonical structure of a camera detection event so that every
+service in the platform shares the same vocabulary. The schema enforces the
+privacy-by-design rule (ADR-0007): it names only what a camera can observe
+about an object in a scene — label, confidence and timestamp — and explicitly
+rejects any field that could identify a person or a vehicle.
 
 ## Requirements
 

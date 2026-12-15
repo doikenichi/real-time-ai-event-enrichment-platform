@@ -2,7 +2,11 @@
 
 ## Purpose
 
-TBD - created by archiving change add-service-health-probes. Update Purpose after archive.
+Give Kubernetes (and any other orchestrator) the signals it needs to manage
+the service lifecycle safely. A liveness probe reports whether the process can
+serve requests at all; a readiness probe reports whether it should receive
+traffic right now by running all configured checks concurrently within a strict
+time budget.
 
 ## Requirements
 

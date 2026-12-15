@@ -17,12 +17,12 @@ lab check b
 
 ## What it shows
 
-The home page lists each monitored service's state in words (e.g. "healthy",
-"degraded"). Real readiness data from the ingest-api arrives in Phase 1; for now
-the states are static placeholders.
+The home page lists each monitored service's state in words (e.g. "Healthy",
+"Unavailable"). Real readiness data from the ingest-api arrives in Phase 1; the
+states are fetched live from `/readyz`.
 
-| State       | Words shown | `/readyz` answer that gives it |
-| ----------- | ----------- | ------------------------------ |
-| ready       | Healthy     | 200                            |
-| unavailable | Unavailable | 503                            |
-| unknown     | Unknown     | no response                    |
+| State       | Words shown | `/readyz` answer that gives it              |
+| ----------- | ----------- | ------------------------------------------- |
+| ready       | Healthy     | 200                                         |
+| unavailable | Unavailable | no response (timeout or connection refused) |
+| unknown     | Unknown     | any other response (404, 503, 301, …)       |
