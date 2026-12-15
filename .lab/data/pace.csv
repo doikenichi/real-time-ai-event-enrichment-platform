@@ -33,3 +33,4 @@ day,challenge,recorded_at,prs,status,expert_minutes,planned_pace_factor,planned_
 5,drill-B,2026-12-10T13:40:00Z,24,done,1.5,6.2,9,,24,24,commits,16.0,03:30-03:58 UTC with the C-fix and a devcontainer bump; boundary values right
 5,B,2026-12-10T13:40:00Z,24,done,4.5,6.2,28,60,58.4,60,reported,13.3,"clarity 2, stuck at step 2 (fake passed in), low energy; no red commit; README table contradicts the spec"
 5,C-explore,2026-12-10T13:40:00Z,24,done,18,1.0,18,,22,22,commits,1.2,"time-boxed; found the camera_id length bug, missed the 202 body; thin notes and debrief"
+6,drill-A,2026-12-15T23:49:09Z,27,done,1,9.0,9,,16,16,commits,16.0,"no timer or feedback; 05:39-05:55 UTC between two commits, an upper bound that may include a break; day still open"

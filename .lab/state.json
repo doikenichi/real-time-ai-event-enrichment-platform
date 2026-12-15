@@ -5,7 +5,7 @@
   "phase": 0,
   "milestone": "Phase 0 — Foundations: the 202 answer returns the real event_id (day 006 A) and the session's camera_id bug becomes a regression test (C); next: the home page shows the real state with the first Playwright e2e scenario (B), the extra_forbidden log filter (A), the first CircleCI pipeline (C), CameraHeartbeat",
   "timezone": "America/Edmonton",
-  "last_reviewed_commit": "9ce94d1bcd1a37fa153642332efd7facad1bb17a",
+  "last_reviewed_commit": "8e536f9bdc988ccc18769ec40edc34cf6aceb5f2",
   "days": [
     {
       "day": 1,
@@ -230,7 +230,7 @@
           "feature": "F2 (wave 1), J1",
           "minutes_at_pace": 4,
           "level": 1,
-          "status": "assigned"
+          "status": "partial"
         },
         {
           "id": "A",
@@ -244,7 +244,8 @@
             "serializing a model for the wire (model_dump(mode='json'))",
             "a response model (the route's return type)"
           ],
-          "status": "assigned"
+          "status": "assigned",
+          "drill_status": "done"
         },
         {
           "id": "C",
@@ -263,14 +264,16 @@
       "interview_drill": {
         "angle": "ML/AI system design",
         "question": "Design how Watchful decides which detections deserve to wake Maya at night: suppress false alarms, keep real intruders."
-      }
+      },
+      "review": "challenges/day-006/REVIEW.md",
+      "notes": "In progress (reviewed 2026-12-15): drill A done; B-fix partial (README lists 503 as unknown and says the states are fetched live; my check also asked for 0 TODO comments while the steps named 2 of 5, fixed). Left: B-fix 2 min, A 27, C 14. No timer, feedback or red commit."
     }
   ],
   "carry_over": [
     "A: log only extra_forbidden fields + arc42 §8.1 real test names (day 004 review issues 1-2) -> day 007",
     "B: the home page awaits fetchServiceState with INGEST_API_URL, plus the first Playwright e2e scenario -> day 007 (level 1, more examples: day 005 clarity 2)",
     "C: first CircleCI pipeline (lint -> unit tests, JUnit + CTRF) -> after B; needs a CircleCI account",
-    "Next.js 16.4.6 -> 16.5.x before the 15 Dec 2026 security release (mentor upgrade PR when registry access allows; otherwise the learner, one command)"
+    "Security upgrades (mentor deps PR when registry access allows; otherwise the learner): next 16.4.6 -> 16.5.2 (8 advisories, 15 Dec 2026), undici 8.14.0 -> 8.14.1 (dev only, through jsdom), Node.js 26 -> at least 26.15.0 in the dev container"
   ],
   "skills_to_reinforce": [
     "red before green: lab save at the red step, every time",
@@ -294,7 +297,8 @@
     "2026-12-01: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). FastAPI isn't installable in the mentor sandbox (no network for pip), so the Day 003 API answer wasn't run; the drill answer and the Pydantic model were run with Pydantic 2.13 on Python 3.13.",
     "2026-12-02: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). No package network in the mentor sandbox: Day 003 and Day 004 Python tests were reviewed by reading, not run; the logging record shape and the explore.py formatter were checked with the standard library on Python 3.13.",
     "2026-12-08: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). No Python 3.15 or packages in the mentor sandbox: Day 004 Python reviewed by reading. Day 005 B answers were run on Node.js 22 with type stripping and a small Vitest stand-in (8 drill and 4 challenge tests passed; real fetch against a closed port, a silent server (gave up after 2 s) and a 200 server); tsc, Oxlint and openspec weren't available. Repaired CRLF line endings (eol=lf) and made the lab data reader tolerate a doubled union-merged block, without removing rows.",
-    "2026-12-10: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). No Python 3.15, FastAPI or package registry in the mentor sandbox: Day 006 drill A and C answers were run with Pydantic 2.13 and pytest 9.1 on Python 3.13 (red and green as the guides say); challenge A's route answer wasn't run. Upgrades: no registry access, so versions were checked on the web only; Next.js 16.5 security release on 15 Dec 2026 noted in the PR."
+    "2026-12-10: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). No Python 3.15, FastAPI or package registry in the mentor sandbox: Day 006 drill A and C answers were run with Pydantic 2.13 and pytest 9.1 on Python 3.13 (red and green as the guides say); challenge A's route answer wasn't run. Upgrades: no registry access, so versions were checked on the web only; Next.js 16.5 security release on 15 Dec 2026 noted in the PR.",
+    "2026-12-15: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this run's GitHub access covers only the platform repo). Drill A and guide C's red and green steps were run against the learner's code with Pydantic 2.13 and pytest 9.1 on Python 3.13; FastAPI tests, ruff, mypy and openspec weren't available. No registry access: security upgrades listed in PR #27, not applied; the GitHub advisories' affected ranges couldn't be read."
   ],
   "learner": {
     "experience": {

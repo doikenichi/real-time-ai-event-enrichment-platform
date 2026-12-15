@@ -19,7 +19,7 @@ Each new concept is introduced once with a worked example, then practised until 
 
 | Concept | Track | Introduced | Practised | Status |
 |---|---|---|---|---|
-| Red → green → refactor | A, B, C | day 001 | 3 (day 003) | practising (day 003: every step red then green, but the C-fix was never saved) |
+| Red → green → refactor | A, B, C | day 001 | 4 (day 006 drill A) | practising (no commit at red on days 005 and 006: `setup.sh` now prints the `lab save` line) |
 | Reading a failing test and its error | A, B | day 001 | 3 (day 003) | practising (no hints on day 003) |
 | Python functions and type hints | A | day 001 | 2 (day 003) | practising |
 | FastAPI routes and the app factory | A | day 001 | 2 (day 002 liveness, day 003 POST) | practising |
@@ -33,7 +33,7 @@ Each new concept is introduced once with a worked example, then practised until 
 | React components and props | B | day 001 | 1 (day 002) | practising |
 | Testing Library queries by role | B | day 001 | 1 (day 002) | practising (used native `<output>`, beyond the guide) |
 | GitHub rulesets and repo security settings | C | day 001 | 1 (day 002) | routine (two done, few hints) |
-| A test proves the rule, not the symptom (regression tests, spies, asserting the reason) | A | day 002 | 2 (day 003, drill A) | practising (asserting the reason: without help on day 003) |
+| A test proves the rule, not the symptom (regression tests, spies, asserting the reason) | A | day 002 | 3 (day 006 drill A) | practising (asserting the reason: without help on day 003, again on day 006) |
 | Pydantic models, constraints, `Literal`, `AwareDatetime`, `extra="forbid"` | A | day 002 | 2 (day 003, drill A; day 004 drill A) | practising (`AwareDatetime` without help; the `Literal` listed the wrong words) |
 | Typed arrays of objects | B | day 002 | 0 | applied (day 002); due in the next B |
 | Rendering lists with `key`; testing a page | B | day 002 | 0 | applied (day 002, a `Set` for uniqueness); due in the next B |
@@ -42,7 +42,7 @@ Each new concept is introduced once with a worked example, then practised until 
 | `pytest.mark.parametrize` | A | day 002 | 4 (day 005 drill B as `test.each`) | routine (day 004 and day 005 without help); reused on day 006 C |
 | A POST route with a Pydantic body; `202 Accepted` | A | day 003 | 2 (day 005 exploratory session) | practising (the 202 body is still hard-coded, missed in the session: fixed on day 006 A) |
 | Exception handlers; problem details that never echo input | A | day 003 | 1 (day 004 A) | practising (applied without hints; clarity 3: wanted a smaller example) |
-| Test both sides of a rule (equivalence partitioning: allowed *and* refused values) | A, B | day 004 (drill A) | 2 (day 005 drill B) | practising (drill B without help; missed in the day 005 warm-up, q3; day 006 C) |
+| Test both sides of a rule (equivalence partitioning: allowed *and* refused values) | A, B | day 004 (drill A) | 3 (day 006 drill A) | practising (applied on day 006 drill A; missed in the day 005 warm-up, q3; day 006 C) |
 | pytest `caplog`: asserting what was (and wasn't) logged | A | day 004 | 0 | applied without help (day 004: every attribute of every record); due on day 006 |
 | Structured logging: module logger, fixed message, `extra` fields, no PII | A | day 004 | 0 | applied (day 004); filter to `extra_forbidden` on day 006 |
 | Exploratory sessions: charter, time box, tour, PROOF debrief | A, B, C | day 004 | 1 (day 005) | practising (day 005: one real bug, thin notes and debrief; the bug becomes a regression test on day 006 C) |
@@ -50,7 +50,7 @@ Each new concept is introduced once with a worked example, then practised until 
 | Test doubles passed in (dependency injection, `vi.fn` spies) in TypeScript | B | day 005 | 0 | applied with hints (day 005, stuck at step 2); due in the next B (day 007) |
 | `async`/`await`, `fetch` and `AbortSignal.timeout` | B | day 005 | 0 | applied (day 005, with `cache: "no-store"`); due in the next B (day 007) |
 | Boundary value analysis (the edges of a range) | A, B | day 005 (drill B) | 1 (day 006 C, string lengths) | applied without help (day 005) |
-| Serializing a model for the wire (`model_dump(mode="json")`) | A | day 006 (drill A) | 0 | new |
+| Serializing a model for the wire (`model_dump(mode="json")`) | A | day 006 (drill A) | 0 | applied (day 006 drill A); used again through the response model in A |
 | A response model (the route's return type is a Pydantic model) | A | day 006 | 0 | new (the 202 answer as a type) |
 | String length constraints (`Field(min_length, max_length)`) | A | day 006 (C) | 0 | new (the session's bug, as a regression test) |
 
