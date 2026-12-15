@@ -31,11 +31,15 @@ case "${1:-}" in
   a)
     add_block "$tests/test_events_api.py" "$starter/accepted_answer_tests.py.txt" \
       "def test_the_accepted_answer_names_the_detections_event_id" \
-      "lab test a event_id   (expected: 1 failed, assert {'event_id ': '123'} == {'event_id': '6f1c…'})" ;;
+      "lab test a event_id   (expected: 1 failed, assert {'event_id ': '123'} == {'event_id': '6f1c…'})
+      Write your own test at the TODO, see 2 failed, then save the red step:
+      lab save \"failing tests: the accepted answer names the detection's event id\"" ;;
   c)
     add_block "$tests/test_events.py" "$starter/camera_id_tests.py.txt" \
       "def test_a_camera_id_of_1_to_64_characters_is_accepted" \
-      "lab test a camera_id   (expected: 2 passed: there is no limit yet, so the accepted side is already green)" ;;
+      "lab test a camera_id   (expected: 2 passed: there is no limit yet, so the accepted side is already green)
+      Write the refused side at the TODO, see 2 failed, then save the red step:
+      lab save \"failing regression test: a camera id outside 1 to 64 characters is refused\"" ;;
   *)
     echo "usage: bash challenges/day-006/setup.sh drill-a|a|c" >&2; exit 2 ;;
 esac

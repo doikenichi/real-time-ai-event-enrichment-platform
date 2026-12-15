@@ -2,6 +2,8 @@
 
 Phase 0 · Foundations (`ingest-api`: the 202 answer and the camera id's limits; the dashboard README in step with its spec) · total time ≈ 54 min **at your pace** (planned with your coding pace factor of 9.0; see the review's "Pace" section)
 
+> **Where you are (updated 15 December).** Drill A is **done**, and the B-fix is nearly there. Left: B-fix (2 min) → [A](guide-a.md), from step 1 (27 min) → [C](guide-c.md) (14 min): **about 43 minutes at your pace**, and two sittings are fine. The review so far is in [REVIEW.md](REVIEW.md). Run `lab pull`, then `lab start 006`.
+
 > **Start here.** Day 005's review is in [`../day-005/REVIEW.md`](../day-005/REVIEW.md) (5 min to read). B is done and the code is good; the session found a real bug, and today's C turns it into a regression test. The C-fix is **finished for you**: the instruction was unclear three times, which is my error, not yours.
 >
 > **Loop:** warm-up first, **15 minutes at most** (yesterday's took 60), **then** `lab start 006` → B-fix → drill A → challenge A → C → `lab save "…"` at every red **and** green → `lab finish`. When you stop, run **`lab feedback`** (2 min; rough times are fine, and say how long the warm-up took).
@@ -10,8 +12,8 @@ Phase 0 · Foundations (`ingest-api`: the 202 answer and the camera id's limits;
 
 | | Challenge | Drill | Level | At your pace |
 |---|---|---|---|---|
-| B-fix | The dashboard README and spec say what the code does | — | 1 (exact steps below) | 4 min |
-| A | The 202 answer names the detection's own `event_id` | [drill-a](drill-a.md): the 202 answer as a type | 2 · [guide-a](guide-a.md) | 9 + 27 min |
+| B-fix | The dashboard README and spec say what the code does: **README left** | — | 1 (exact steps below) | 2 min left |
+| A | The 202 answer names the detection's own `event_id` | [drill-a](drill-a.md): the 202 answer as a type, **done** | 2 · [guide-a](guide-a.md) | 27 min left |
 | C | Your session's bug #1 becomes an issue and a regression test | — | 2 · [guide-c](guide-c.md) | 14 min |
 | B, A | Next: the home page shows the real state, with the first Playwright e2e scenario (B); the rejection log names only `extra_forbidden` fields (A) | — | — | Day 007 |
 
@@ -20,16 +22,19 @@ Phase 0 · Foundations (`ingest-api`: the 202 answer and the camera id's limits;
 ## B-fix — The README and the spec say what the code does (≈4 min, first)
 **Level:** 1 (exact steps). **Feature:** F2 (wave 1), J1. **Serves:** goal 3 (spec, code and docs agree). **Book reference:** DOET (revised ed.), ch. 1, "The Psychopathology of Everyday Things": a wrong signifier is worse than none. A README that says "no response → Unknown" sends the next developer the wrong way.
 
-1. `web/dashboard/README.md`, "What it shows": delete the sentence about "degraded" and "static placeholders". In the table, change the third column so it matches **your spec** (`openspec/specs/dashboard-status/spec.md`), not this list: open the spec, read the two requirements, and write for each state *which answers give it*. Then one line under the table: the state comes from `fetchServiceState` in `web/dashboard/lib/readiness.ts`, and the page starts using it in the next B step.
-2. `openspec/specs/dashboard-status/spec.md`, your last scenario: rewrite the GIVEN so it says *nobody is listening at the address* (the timeout scenario above it is *too slow*). Delete the `<!-- TODO … -->` comment above it.
-3. `openspec/specs/event-ingest/spec.md`: delete the `<!-- TODO … -->` comment above "two unknown fields are named in one log record".
+Your first pass (`ddc8c53`) fixed the specs. Two things are left, both in `web/dashboard/README.md`, "What it shows" (≈2 min):
 
-**Done when:**
+1. **The table.** Open `openspec/specs/dashboard-status/spec.md` and read the requirement "The state comes from the service's readiness answer". Which state does it give for `503`? Move `503` to that row, and write the whole range the spec names, not only one number. Keep "no response" where you put it: that's right.
+2. **The sentence above the table.** It says the states "are fetched live". Not yet: the page shows a fixed value from `web/dashboard/lib/services.ts`. Say what's true today, and that the state will come from `fetchServiceState` in `web/dashboard/lib/readiness.ts` once the page calls it (Day 007).
+
+*(Corrected on 15 December: the old steps named two `TODO` comments but the check wanted none in any spec. The mentor removed all five; their scenarios were already written.)*
+
+**Done when:** each row of the table matches a requirement in the spec, and
 ```bash
-grep -c "degraded" web/dashboard/README.md               # 0
+grep "503" web/dashboard/README.md                        # not in the "unknown" row
 grep -c "TODO (learner" openspec/specs/*/spec.md          # 0 for each file
 openspec validate --specs --strict                        # every spec valid
-lab save "dashboard README and specs match the code"
+lab save "dashboard README: 5xx means unavailable"
 ```
 
 ---

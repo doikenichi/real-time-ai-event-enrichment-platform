@@ -5,7 +5,7 @@ Level 2 (supported): numbered steps, each with a goal, a check and hints. One ex
 Time: about 27 minutes at your pace, after drill A (9 min). All paths are written from the repo root.
 
 **Fast path** (read the full steps only when you need them):
-1. Drill A is done (`lab test a accepted_answer` → 2 passed). Add the scenario "each detection gets its own event id back" to `openspec/changes/return-the-accepted-event-id/specs/event-ingest/spec.md`.
+1. Drill A is done ✅ (your `EventAccepted` is in `events.py`). Add the scenario "each detection gets its own event id back" to `openspec/changes/return-the-accepted-event-id/specs/event-ingest/spec.md`.
 2. `bash challenges/day-006/setup.sh a`, write that scenario's test at the TODO → `lab test a event_id` → **2 failed** on the body. `lab save`.
 3. The route returns `EventAccepted(...)`, with `-> EventAccepted` as its return type → **2 passed**. `lab save`.
 4. `lab check a`; the `202` response's body in `docs/contracts/openapi.yaml`. `lab save`.

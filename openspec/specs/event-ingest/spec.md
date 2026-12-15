@@ -34,9 +34,6 @@ When a detection is invalid, the service SHALL answer `422` with RFC 9457 proble
 - **THEN** the service answers `422` with `application/problem+json`
 - **AND** one error points to `#/confidence`
 
-<!-- TODO (learner, Day 003): add the scenario "two unknown fields are both named".
-     A detection with `face_embedding` AND `plate_number`: are both named in ONE response?
-     Then run: openspec validate accept-camera-detections --strict -->
 #### Scenario: two unknown fields are both named
 - **GIVEN** a detection with face_embedding and plate_number
 - **WHEN** it is sent to `POST /events`
@@ -52,8 +49,6 @@ When a detection has fields the schema doesn't define, the service SHALL write o
 - **THEN** one warning log names `face_embedding` as refused
 - **AND** the text `0.12,0.98,0.33` appears in no log record
 
-<!-- TODO (learner, Day 004): add the scenario for a detection with two unknown fields.
-     Are both named in one log line? -->
 #### Scenario: two unknown fields are named in one log record
 - **GIVEN** a detection that also has `face_embedding` set to `"0.12,0.98,0.33"` and `vehicle_speed` set to `60 km/h`
 - **WHEN** it is sent to `POST /events`
