@@ -39,9 +39,6 @@ The service SHALL expose `GET /readyz`, which runs every configured readiness ch
 - **THEN** the service responds `503`
 - **AND** the body is RFC 9457 problem details (`application/problem+json`) without internal details
 
-<!-- TODO (learner): add the scenario for a readiness check that hangs.
-     It should say what happens, and within what time budget.
-     Then run: openspec validate add-service-health-probes --strict -->
 #### Scenario: readiness times out when any check is performed
 
 - **GIVEN** at least one readiness check report hangs for longer than 1 minute

@@ -28,10 +28,6 @@ in text and not conveyed by colour alone.
 - **WHEN** the status indicator renders
 - **THEN** a status labelled `ingest-api` shows the text "Unavailable"
 
-<!-- TODO (learner): add the scenario for an "unavailable" state
-     (for example, before the first readiness result arrives).
-     Then run: openspec validate add-dashboard-service-status --strict -->
-
 #### Scenario: shows the service as unavailable when it is unresponsive
 
 - **GIVEN** the service `ingest-api` is unresponsive
@@ -96,10 +92,6 @@ service's state SHALL be unavailable. It MUST NOT be shown as ready.
 - **WHEN** the dashboard checks its state
 - **THEN** the state is unavailable
 - **AND** the request was given a time limit
-
-<!-- TODO (learner, Day 005): add the scenario "an ingest-api that can't be reached is shown as
-     unavailable" (nothing listens on its port). Then run:
-     openspec validate show-real-readiness --strict -->
 
 #### Scenario: an ingest-api that can't be reached is shown as unavailable
 
