@@ -2,7 +2,11 @@
 
 ## Purpose
 
-TBD - created by archiving change accept-camera-detections. Update Purpose after archive.
+Provide a secure, privacy-preserving HTTP entry point for camera detections.
+The service accepts one `CameraDetection` per request, validates it against the
+schema, and rejects any detection that carries identity attributes (face
+embeddings, licence plates, person names) without ever echoing their values in
+responses or logs, in line with ADR-0007.
 
 ## Requirements
 
