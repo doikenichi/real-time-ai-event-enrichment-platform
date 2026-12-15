@@ -12,3 +12,9 @@ class CameraDetection(BaseModel):
     label: Literal["person", "vehicle", "animal", "package"]
     confidence: float = Field(ge=0, le=1)
     observed_at: AwareDatetime
+
+
+class EventAccepted(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    event_id: UUID
