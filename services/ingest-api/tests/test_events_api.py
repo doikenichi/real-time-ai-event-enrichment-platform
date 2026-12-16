@@ -169,3 +169,41 @@ async def test_two_unknown_fields_are_named_in_one_log_record(
     for record in caplog.records:
         assert FACE_EMBEDDING not in repr(vars(record))
         assert VEHICLE_SPEED not in repr(vars(record))
+
+
+# --- Day 006 · Challenge A: the 202 answer names the detection's event ---
+# Scenarios: openspec/changes/return-the-accepted-event-id/specs/event-ingest/spec.md
+# Day 003's test above checks only the status code, so the body could be anything.
+# These check the WHOLE body with ==: a missing, extra or misspelled key fails.
+
+
+@pytest.mark.asyncio
+async def test_the_accepted_answer_names_the_detections_event_id() -> None:
+    async with client() as http:
+        response = await http.post("/events", json=VALID_DETECTION)
+
+    assert response.status_code == 202
+    assert response.headers["content-type"] == "application/json"
+    assert response.json() == {"event_id": VALID_DETECTION["event_id"]}
+
+
+# TODO (your spec refinement first, then this test):
+#   test_each_detection_gets_its_own_event_id_back
+# Send a detection with a DIFFERENT event_id (any other UUID). It gets that id back.
+# Why a second test? An answer hard-coded to the first id would pass the test above.
+@pytest.mark.asyncio
+async def test_each_detection_gets_its_own_event_id_back() -> None:
+    SECOND_EVENT_ID = "be7bb6cb-ff47-49c6-a134-92590c5c8bbb"
+    async with client() as http:
+        response_first = await http.post("/events", json=VALID_DETECTION)
+        response_second = await http.post(
+            "/events", json={**VALID_DETECTION, "event_id": SECOND_EVENT_ID}
+        )
+
+    assert response_first.status_code == 202
+    assert response_first.headers["content-type"] == "application/json"
+    assert response_first.json() == {"event_id": VALID_DETECTION["event_id"]}
+
+    assert response_second.status_code == 202
+    assert response_second.headers["content-type"] == "application/json"
+    assert response_second.json() == {"event_id": SECOND_EVENT_ID}
