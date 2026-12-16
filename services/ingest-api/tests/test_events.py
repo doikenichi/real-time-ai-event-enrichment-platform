@@ -75,3 +75,38 @@ def test_every_label_in_the_spec_is_accepted(label: str) -> None:
     assert detection.camera_id == "back-door"
     assert detection.label == label
     assert detection.confidence == 0.91
+
+
+# --- Day 006 · Challenge C: bug #1 from the Day 005 session, as a regression test ---
+# Scenarios: openspec/changes/limit-camera-id-length/specs/event-schema/spec.md
+# Boundary values (drill B, Day 005): the last length inside each edge,
+# and the first one outside.
+
+
+@pytest.mark.parametrize("length", [1, 64])
+def test_a_camera_id_of_1_to_64_characters_is_accepted(length: int) -> None:
+    camera_id = "c" * length  # "c" * 3 == "ccc"
+
+    detection = CameraDetection.model_validate(
+        {**VALID_DETECTION, "camera_id": camera_id}
+    )
+
+    assert detection.camera_id == camera_id
+
+
+# TODO (your spec refinement first, then this test):
+#   test_a_camera_id_outside_1_to_64_characters_is_refused
+# Lengths 0 and 65, each with its own reason (error["type"]). Parametrize over PAIRS:
+# @pytest.mark.parametrize(("length", "reason"), [(..., "..."), (..., "...")])
+@pytest.mark.parametrize(
+    "length, error_code", [(0, "not_a_string"), (65, "string_too_long")]
+)
+def test_a_camera_id_outside_1_to_64_characters_is_refused(
+    length: int, error_code: str
+) -> None:
+    camera_id = "c" * length  # "c" * 3 == "ccc"
+
+    with pytest.raises(ValidationError) as error:
+        CameraDetection.model_validate({**VALID_DETECTION, "camera_id": camera_id})
+
+        assert error.value.errors()[0]["type"] == error_code
