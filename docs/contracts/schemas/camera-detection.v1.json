@@ -7,6 +7,8 @@
       "type": "string"
     },
     "camera_id": {
+      "maxLength": 64,
+      "minLength": 1,
       "title": "Camera Id",
       "type": "string"
     },

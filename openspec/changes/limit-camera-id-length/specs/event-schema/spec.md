@@ -22,4 +22,4 @@ with a reason that says which limit it broke.
 
 - **GIVEN** a detection whose camera id is 0 characters long
 - **WHEN** the detection is validated
-- **THEN** it is rejected, with error reason "not_a_string"
+- **THEN** it is rejected, with error reason "string_too_short"
