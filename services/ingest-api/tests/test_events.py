@@ -109,4 +109,4 @@ def test_a_camera_id_outside_1_to_64_characters_is_refused(
     with pytest.raises(ValidationError) as error:
         CameraDetection.model_validate({**VALID_DETECTION, "camera_id": camera_id})
 
-        assert error.value.errors()[0]["type"] == error_code
+    assert error.value.errors()[0]["type"] == error_code
