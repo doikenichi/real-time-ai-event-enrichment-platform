@@ -99,7 +99,7 @@ def test_a_camera_id_of_1_to_64_characters_is_accepted(length: int) -> None:
 # Lengths 0 and 65, each with its own reason (error["type"]). Parametrize over PAIRS:
 # @pytest.mark.parametrize(("length", "reason"), [(..., "..."), (..., "...")])
 @pytest.mark.parametrize(
-    "length, error_code", [(0, "not_a_string"), (65, "string_too_long")]
+    "length, error_code", [(0, "string_too_short"), (65, "string_too_long")]
 )
 def test_a_camera_id_outside_1_to_64_characters_is_refused(
     length: int, error_code: str
