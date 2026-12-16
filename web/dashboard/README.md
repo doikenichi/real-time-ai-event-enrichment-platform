@@ -18,11 +18,12 @@ lab check b
 ## What it shows
 
 The home page lists each monitored service's state in words (e.g. "Healthy",
-"Unavailable"). Real readiness data from the ingest-api arrives in Phase 1; the
-states are fetched live from `/readyz`.
+"Unavailable"). The page currently shows a hardcoded `"unknown"` from
+`lib/services.ts`; `fetchServiceState` is implemented but not yet wired to the
+UI — that happens in Day 007.
 
-| State       | Words shown | `/readyz` answer that gives it              |
-| ----------- | ----------- | ------------------------------------------- |
-| ready       | Healthy     | 200                                         |
-| unavailable | Unavailable | no response (timeout or connection refused) |
-| unknown     | Unknown     | any other response (404, 503, 301, …)       |
+| State       | Words shown | `/readyz` answer that gives it                      |
+| ----------- | ----------- | --------------------------------------------------- |
+| ready       | Healthy     | 200                                                 |
+| unavailable | Unavailable | 500–599 (e.g. 503), timeout, or connection refused  |
+| unknown     | Unknown     | any other response (404, 301, …)                    |
