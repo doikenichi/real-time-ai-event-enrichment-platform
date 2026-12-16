@@ -70,7 +70,7 @@ def create_app(readiness_checks: Sequence[ReadinessCheck]) -> FastAPI:
 
     @app.post("/events", status_code=202)
     async def event_create(event: CameraDetection) -> EventAccepted:
-        """Create an event."""
+        """Accepts an event."""
         return EventAccepted(event_id=event.event_id)
 
     @app.exception_handler(RequestValidationError)
