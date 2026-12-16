@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from ingest_api.events import CameraDetection
+from ingest_api.events import CameraDetection, EventAccepted
 
 logger = logging.getLogger(__name__)
 
@@ -69,13 +69,9 @@ def create_app(readiness_checks: Sequence[ReadinessCheck]) -> FastAPI:
             return problem(503, "Service Unavailable")
 
     @app.post("/events", status_code=202)
-    async def event_create(event: CameraDetection) -> JSONResponse:
+    async def event_create(event: CameraDetection) -> EventAccepted:
         """Create an event."""
-        return JSONResponse(
-            status_code=202,
-            media_type="application/json",
-            content={"event_id ": "123"},
-        )
+        return EventAccepted(event_id=event.event_id)
 
     @app.exception_handler(RequestValidationError)
     async def validation_error_handler(
