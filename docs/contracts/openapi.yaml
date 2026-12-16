@@ -59,9 +59,17 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: "#/components/schemas/ValidationProblem"
+                $ref: "#/components/schemas/EventAccepted"
 components:
   schemas:
+    EventAccepted:
+      type: object
+      additionalProperties: false
+      required: [event_id]
+      properties:
+        event_id:
+          type: string
+          format: uuid
     ProblemDetails:
       description: RFC 9457 problem details.
       type: object

@@ -187,10 +187,6 @@ async def test_the_accepted_answer_names_the_detections_event_id() -> None:
     assert response.json() == {"event_id": VALID_DETECTION["event_id"]}
 
 
-# TODO (your spec refinement first, then this test):
-#   test_each_detection_gets_its_own_event_id_back
-# Send a detection with a DIFFERENT event_id (any other UUID). It gets that id back.
-# Why a second test? An answer hard-coded to the first id would pass the test above.
 @pytest.mark.asyncio
 async def test_each_detection_gets_its_own_event_id_back() -> None:
     SECOND_EVENT_ID = "be7bb6cb-ff47-49c6-a134-92590c5c8bbb"
