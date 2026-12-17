@@ -42,8 +42,8 @@ Each new concept is introduced once with a worked example, then practised until 
 | `pytest.mark.parametrize` | A | day 002 | 5 (day 006 C, over pairs) | routine |
 | A POST route with a Pydantic body; `202 Accepted` | A | day 003 | 3 (day 006 A) | practising (the 202 body is now the real `event_id`) |
 | Exception handlers; problem details that never echo input | A | day 003 | 1 (day 004 A) | practising (applied without hints; clarity 3: wanted a smaller example) |
-| Test both sides of a rule (equivalence partitioning: allowed *and* refused values) | A, B | day 004 (drill A) | 4 (day 006 C) | practising (without help on day 006) |
-| pytest `caplog`: asserting what was (and wasn't) logged | A | day 004 | 0 | applied without help (day 004); log level missed once in the day 006 warm-up; due with the log filter (day 008) |
+| Test both sides of a rule (equivalence partitioning: allowed *and* refused values) | A, B | day 004 (drill A) | 6 (day 007 drill B, day 008 A) | practising (without help on days 006 and 007) |
+| pytest `caplog`: asserting what was (and wasn't) logged | A | day 004 | 1 (day 008 A, a negative log test) | practising |
 | Structured logging: module logger, fixed message, `extra` fields, no PII | A | day 004 | 0 | applied (day 004); filter to `extra_forbidden` planned for day 008 |
 | Exploratory sessions: charter, time box, tour, PROOF debrief | A, B, C | day 004 | 1 (day 005) | practising (day 005: one real bug, thin notes; the bug became issue #28 and a regression test on day 006) |
 | arc42 §8 cross-cutting concepts | A | day 004 | 0 | applied (day 004); test names in it must match the real tests |
@@ -53,10 +53,12 @@ Each new concept is introduced once with a worked example, then practised until 
 | Serializing a model for the wire (`model_dump(mode="json")`) | A | day 006 (drill A) | 1 (day 006 A, through the response model) | applied without help |
 | A response model (the route's return type is a Pydantic model) | A | day 006 | 0 | applied without help (day 006) |
 | String length constraints (`Field(min_length, max_length)`) | A | day 006 (C) | 0 | applied without help (day 006) |
-| Contract files: OpenAPI responses and schemas | A | day 003 | 1 (day 006 A) | needs practice (clarity 3 on day 003; schema under the wrong answer on day 006); contract test on day 008 A-fix |
-| Configuration from the environment (twelve-factor config, defaults) | B | day 007 (drill B) | 0 | new |
-| An async Server Component | B | day 007 | 0 | new |
-| A `<Suspense>` placeholder (fallback, streaming) | B | day 008 | 0 | new |
+| Contract files: OpenAPI responses and schemas | A | day 003 | 2 (day 007 A-fix, with a contract test) | practising (day 007: fixed in one commit, no hints) |
+| Configuration from the environment (twelve-factor config, defaults) | B | day 007 (drill B) | 1 (day 008 B-fix) | practising (day 007: blank handled without help; the default drifted from the spec, hidden by a tautological test) |
+| An async Server Component | B | day 007 | 0 | new (day 007: done, clarity 1, stuck at step 3); build time vs request time (`connection()`) found by himself |
+| A `<Suspense>` placeholder (fallback, streaming) | B | day 007 (part 2) | 0 | new (day 007: done, stuck at step 4) |
+| Tautological tests; the test oracle is the spec; break the code on purpose (mutation testing by hand) | A, B | day 008 | 0 | new |
+| A list comprehension with a filter | A | day 008 (drill A) | 0 | new |
 
 Statuses: **new** (seen once) → **practising** → **routine** (used without hints twice). Day 001 introduced more concepts than the limit, because it bootstraps everything; the next days repeat these before adding new ones.
 
