@@ -43,7 +43,7 @@ arrives, the page shows the service as "Unknown".
 - **THEN** the heading "Watchful" is already there
 - **AND** the status labelled `ingest-api` shows "Unknown"
 
-#### Scenario: he home page shows ingest-api as unavailable when it can't be reached
+#### Scenario: the home page shows ingest-api as unavailable when it can't be reached
 
 - **GIVEN** `ingest-api` can't be reached
 - **WHEN** Maya opens the home page

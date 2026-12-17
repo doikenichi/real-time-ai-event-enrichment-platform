@@ -34,6 +34,6 @@ describe("the live status of ingest-api", () => {
     expect(checkState.mock.calls).toEqual([["http://ingest-api:8000"]]); // asked once, there
   });
 
-  // TODO (your spec refinement first, then this test):
+  // TODO (challenge B, step 2): write the test for this scenario of the spec:
   //   test("the home page shows ingest-api as unavailable when it can't be reached", ...)
 });

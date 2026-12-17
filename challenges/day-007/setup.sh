@@ -30,7 +30,7 @@ case "${1:-}" in
       lab save \"failing tests: ingest-api's address\"" ;;
   b)
     add_file web/dashboard/components/live-service-status.test.tsx \
-      "write your scenario's test at the TODO, then: lab test b live-service-status
+      "write the test named at the TODO, then: lab test b live-service-status
       (expected: the file fails to load: ./live-service-status doesn't exist)
       Then save the red step:
       lab save \"failing tests: the home page shows ingest-api's real state\"" ;;

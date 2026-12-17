@@ -2,14 +2,14 @@
 
 Level 1 (guided). One idea per step, an example on a *different* problem, then your turn and a check. Commit at every red and green step with `lab save "…"`. Open hints one at a time. Stuck for 10 minutes? Ask Claude or Codex: *"explain step N of day-007 guide-b, don't give me the code"*.
 
-Time: about 36 minutes at your pace, after drill B (12 min). All paths are written from the repo root.
+Time today: about 18 minutes at your pace, after drill B (12 min). Steps 4 and 5 (14 min) are for Day 008. All paths are written from the repo root.
+
+**Today is steps 1 to 3.** Steps 4 and 5 are Day 008: they put the component on the page. Stopping after step 3 is clean: every test is green.
 
 **Fast path** (read the full steps only when you need them):
-1. Add the "can't be reached" scenario to `openspec/changes/show-real-state-on-home/specs/dashboard-status/spec.md`.
-2. `bash challenges/day-007/setup.sh b`, write that scenario's test at the TODO → `lab test b live-service-status` → the file fails to load. `lab save`.
-3. Create `web/dashboard/components/live-service-status.tsx`: an `async` component that awaits the check, then shows `ServiceStatus` → **2 passed**. `lab save`.
-4. In `web/dashboard/app/page.tsx`, show it inside `<Suspense>` → `bash challenges/day-007/check-home.sh` → **2 × ok**. `lab save`.
-5. `lab check b`, then `web/dashboard/README.md`. `lab save`.
+1. Read the second requirement in `openspec/changes/show-real-state-on-home/specs/dashboard-status/spec.md`.
+2. `bash challenges/day-007/setup.sh b`, write the "can't be reached" test at the TODO → `lab test b live-service-status` → the file fails to load. `lab save`.
+3. Create `web/dashboard/components/live-service-status.tsx`: an `async` component that awaits the check, then shows `ServiceStatus` → **2 passed**. `lab check b`, `lab save`. **Done for today.**
 
 **How the pieces fit:**
 ```text
@@ -21,16 +21,12 @@ app/page.tsx ──shows──> LiveServiceStatus (today) ──asks──> fetc
 
 ---
 
-## Step 1: Your spec refinement (3 min)
-Open `openspec/changes/show-real-state-on-home/specs/dashboard-status/spec.md`, second requirement. "Healthy" and "still waiting" are there. The case Maya cares about most is missing.
-
-**Your turn:** replace the TODO comment with the scenario **"the home page shows ingest-api as unavailable when it can't be reached"**. GIVEN / WHEN / THEN, in Maya's words, like the one for "healthy".
-
-**Check:** `openspec validate show-real-state-on-home --strict` → `Change 'show-real-state-on-home' is valid`.
+## Step 1: Read the spec (1 min)
+Open `openspec/changes/show-real-state-on-home/specs/dashboard-status/spec.md`, second requirement: "ready", "still waiting" and "can't be reached". I wrote the third scenario for you, to keep today at 30 minutes. Its name is the name of the test you write next.
 
 ---
 
-## Step 2: Red (9 min)
+## Step 2: Red (8 min)
 ```bash
 bash challenges/day-007/setup.sh b
 ```
@@ -40,7 +36,7 @@ Open `web/dashboard/components/live-service-status.test.tsx` and find these four
 - **`render(await LiveServiceStatus({ … }))`**: today's component is an `async` function. The test calls it like any other function, waits for the result, then renders that.
 - **`checkState.mock.calls`** lists every call to the fake with its arguments: asked once, at the configured address.
 
-**Your turn:** at the TODO, write the test named after your scenario. Same shape, with a fake that finds a different state. What should the page say? You don't need `stubEnv`: the first test already proves the address.
+**Your turn:** at the TODO, write the test **"the home page shows ingest-api as unavailable when it can't be reached"**. Same shape, with a fake that finds a different state. What should the page say? You don't need `stubEnv`: the first test already proves the address.
 
 **Check:** `lab test b live-service-status` → `Failed to resolve import "./live-service-status"`. Red for the right reason: the component doesn't exist yet.
 **Commit:** `lab save "failing tests: the home page shows ingest-api's real state"`
@@ -49,7 +45,7 @@ Open `web/dashboard/components/live-service-status.test.tsx` and find these four
 
 ---
 
-## Step 3: Green, a component that waits (10 min)
+## Step 3: Green, a component that waits (9 min)
 
 **Idea: a component may be `async`.** In Next.js, components run on the **server** unless you say otherwise. There, a component can be an `async` function: it waits for its data, then returns what to show. No loading flags.
 
@@ -77,14 +73,18 @@ export async function LiveCopies({ title, countCopies = countFreeCopies }: LiveC
 - **props:** `name`, and an optional `checkState` that takes an address and promises a `ServiceState`. Its default is the function from Day 005.
 - **inside:** get the address by giving `process.env.INGEST_API_URL` to the drill's function, await the check, then show the existing `ServiceStatus`.
 
-**Check:** `lab test b live-service-status` → **2 passed**.
+**Check:** `lab test b live-service-status` → **2 passed**, `lab test b` → **28 passed**, and `lab check b` is clean.
 **Commit:** `lab save "a live status asks ingest-api before it renders"`
 
 <details><summary>Hint 1: <code>expected '' to be 'Healthy'</code></summary>The page shows no words, because the state isn't one of the three: you passed the promise on instead of its result. Is there an <code>await</code> in front of the check?</details>
 <details><summary>Hint 2: the first test fails on <code>mock.calls</code></summary>Compare the two lists in the message. Did you call <code>checkState</code> (the prop), or the real function directly? Did it receive the result of the drill's function?</details>
 <details><summary>Hint 3: where do the imports come from?</summary><code>@/lib/readiness</code>, <code>@/lib/service-address</code>, <code>@/lib/service-state</code> and <code>@/components/service-status</code>. <code>@/</code> means <code>web/dashboard/</code>.</details>
 
+**That's today done.** Run `lab finish`, then `lab feedback`. Compare with `lab answer b` if you like: it also shows Day 008's page, so stop reading at "The list in `web/dashboard/app/page.tsx`".
+
 ---
+
+# Day 008 (not today)
 
 ## Step 4: On the page, behind a placeholder (10 min)
 
@@ -121,7 +121,7 @@ lab test b                                # 28 passed
 <details><summary>Hint 2: <code>lab test b</code> says it can't find the heading "Watchful"</summary>The same cause: without a <code>&lt;Suspense&gt;</code> around the waiting part, the whole page waits, heading included.</details>
 <details><summary>Hint 3: the check says a server "didn't start"</summary>It prints the path of a log file; read its last lines. If a port is busy, stop the other program, or wait a few seconds and run it again.</details>
 
-**Why does the page need a different kind of check?** The Next.js docs say test tools like Vitest don't support `async` components inside a page yet, and recommend end-to-end tests for them. `check-home.sh` is a small one. Tomorrow Playwright does it properly, in a real browser.
+**Why does the page need a different kind of check?** The Next.js docs say test tools like Vitest don't support `async` components inside a page yet, and recommend end-to-end tests for them. `check-home.sh` is a small one. Playwright does it properly, in a real browser, in a coming C challenge.
 
 ---
 
