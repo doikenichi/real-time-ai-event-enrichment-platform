@@ -34,3 +34,9 @@ day,challenge,recorded_at,prs,status,expert_minutes,planned_pace_factor,planned_
 5,B,2026-12-10T13:40:00Z,24,done,4.5,6.2,28,60,58.4,60,reported,13.3,"clarity 2, stuck at step 2 (fake passed in), low energy; no red commit; README table contradicts the spec"
 5,C-explore,2026-12-10T13:40:00Z,24,done,18,1.0,18,,22,22,commits,1.2,"time-boxed; found the camera_id length bug, missed the 202 body; thin notes and debrief"
 6,drill-A,2026-12-15T23:49:09Z,27,done,1,9.0,9,,16,16,commits,16.0,"no timer or feedback; 05:39-05:55 UTC between two commits, an upper bound that may include a break; day still open"
+6,B-fix,2026-12-16T23:52:38Z,27,done,0.5,9.0,4,,5,5,commits,10.0,"03:47-03:52 UTC, the second pass only; the first pass was the first commit of its session, so its time is unknown"
+6,A,2026-12-16T23:52:38Z,27,done,3,9.0,27,,40,40,commits,13.3,"no timer or feedback; 03:52-04:32 UTC; spec and red 22, green 8, contract 10; sheet opened after green; contract ref landed under 422 (my check only parsed the YAML)"
+6,C,2026-12-16T23:52:38Z,27,done,1.5,9.0,14,,26,26,commits,17.3,"no timer or feedback; 04:32-04:58 UTC, issue included; fixed an assertion hidden inside the with block by himself"
+7,A-fix,2026-12-16T23:52:38Z,,,0.25,12.0,3,,,,,,planned only; review pending
+7,drill-B,2026-12-16T23:52:38Z,,,1,12.0,12,,,,,,planned only; review pending
+7,B,2026-12-16T23:52:38Z,,,3,12.0,36,,,,,,planned only; review pending
