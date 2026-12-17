@@ -6,9 +6,9 @@
  *
  * Scenarios: openspec/changes/show-real-readiness/specs/dashboard-status/spec.md
  */
-import {describe, expect, test} from "vitest";
+import { describe, expect, test } from "vitest";
 
-import {stateFromReadyzStatus} from "./readiness";
+import { stateFromReadyzStatus } from "./readiness";
 
 describe("the state from a /readyz answer", () => {
   test("a ready answer shows the service as healthy", () => {

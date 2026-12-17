@@ -1,7 +1,7 @@
-import {ServiceState} from "@/lib/service-state";
+import { ServiceState } from "@/lib/service-state";
 
 /** How long to wait for `/readyz` to answer, in milliseconds. */
-export const READINESS_TIMEOUT_MS = 1000
+export const READINESS_TIMEOUT_MS = 1000;
 
 /**
  * Translates the HTTP status code of a `/readyz` response into a service state.
@@ -13,14 +13,14 @@ export const READINESS_TIMEOUT_MS = 1000
 export function stateFromReadyzStatus(status: number): ServiceState {
   // No status code (0), so there is nothing to judge
   if (!status) {
-    return "unknown"
+    return "unknown";
   }
   if (status === 200) {
-    return "ready"
+    return "ready";
   }
   // 5xx: the service answered, but says it can't serve requests
   if (status >= 500 && status <= 599) {
-    return "unavailable"
+    return "unavailable";
   }
   // Any other code (e.g. 302 or 404) doesn't tell us whether the service is healthy
   return "unknown";
@@ -43,18 +43,21 @@ export type FetchReadyz = (_url: URL, _init: RequestInit) => Promise<Response>;
  * @param fetchReadyz - Function that makes the request. Defaults to the real `fetch`.
  * @returns The state of the service.
  */
-export async function fetchServiceState(baseURL: string, fetchReadyz: FetchReadyz = fetch): Promise<ServiceState> {
+export async function fetchServiceState(
+  baseURL: string,
+  fetchReadyz: FetchReadyz = fetch,
+): Promise<ServiceState> {
   try {
     const targetURL = new URL("/readyz", baseURL);
     const response = await fetchReadyz(targetURL, {
       // Give up if the service takes too long to answer
       signal: AbortSignal.timeout(READINESS_TIMEOUT_MS),
       // Always ask the service again: a cached answer could be out of date
-      cache: "no-store"
+      cache: "no-store",
     });
-    return stateFromReadyzStatus(response.status)
+    return stateFromReadyzStatus(response.status);
   } catch {
     // Network error, timeout or invalid baseURL: we couldn't reach the service
-    return "unavailable"
+    return "unavailable";
   }
 }

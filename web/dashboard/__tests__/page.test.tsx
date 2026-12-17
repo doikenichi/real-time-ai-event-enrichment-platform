@@ -6,11 +6,23 @@
  * RED until app/page.tsx shows the heading and the statuses.
  */
 import { render, screen } from "@testing-library/react";
-import { describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import Home from "../app/page";
 import { STATE_LABELS } from "../lib/service-state";
 import { MONITORED_SERVICES } from "@/lib/services";
+
+// Day 007 (mentor): no real network in unit tests. This fetch never answers, so these tests
+// see the page as it is before ingest-api's first answer.
+beforeEach(() => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(() => new Promise<Response>(() => {})),
+  );
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe("home page", () => {
   test("the home page shows the status of every monitored service", () => {

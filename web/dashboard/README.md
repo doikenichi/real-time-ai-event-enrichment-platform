@@ -22,8 +22,8 @@ The home page lists each monitored service's state in words (e.g. "Healthy",
 `lib/services.ts`; `fetchServiceState` is implemented but not yet wired to the
 UI — that happens in Day 007.
 
-| State       | Words shown | `/readyz` answer that gives it                      |
-| ----------- | ----------- | --------------------------------------------------- |
-| ready       | Healthy     | 200                                                 |
-| unavailable | Unavailable | 500–599 (e.g. 503), timeout, or connection refused  |
-| unknown     | Unknown     | any other response (404, 301, …)                    |
+| State       | Words shown | `/readyz` answer that gives it                     |
+| ----------- | ----------- | -------------------------------------------------- |
+| ready       | Healthy     | 200                                                |
+| unavailable | Unavailable | 500–599 (e.g. 503), timeout, or connection refused |
+| unknown     | Unknown     | any other response (404, 301, …)                   |

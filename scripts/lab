@@ -118,6 +118,7 @@ cmd_check() {
       uv run mypy --strict services/ingest-api/src
       ;;
     b)
+      pnpm --dir web/dashboard format
       pnpm --dir web/dashboard exec tsc --noEmit
       pnpm --dir web/dashboard lint
       ;;
