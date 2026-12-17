@@ -1,6 +1,6 @@
 export const LOCAL_INGEST_API: string = process.env.LOCAL_INGEST_API || "";
 export function serviceAddress(configured: string | undefined): string {
-  if (!configured) {
+  if (!configured || configured.trim() === "") {
     return LOCAL_INGEST_API;
   }
   return configured;
