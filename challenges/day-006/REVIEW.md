@@ -1,67 +1,73 @@
-# Day 006 — Review so far (the day is still open)
+# Day 006 — Review
 
-Reviewed on 2026-12-15 (Alberta time) from PR #27 (open), commits `ddc8c53` and `8e536f9`. Review by the scheduled mentor run, with the `code-review-mentor` skill. It will be completed when A and C are in.
+Reviewed on 2026-12-16 (Alberta time) from PR #27 (merged), your commits `ddc8c53` to `a823444`. Review by the scheduled mentor run, with the `code-review-mentor` skill.
 
 | | Challenge | Status |
 |---|---|---|
-| B-fix | The dashboard README and specs say what the code does | **partial**: the specs are right, two things in the README aren't (issue 1, ≈2 min) |
+| B-fix | The dashboard README and specs say what the code does | **done** |
 | drill A | `EventAccepted`, the 202 answer as a type | **done** |
-| A | The route returns it | not started: **next** (≈27 min) |
-| C | Your session's bug #1 becomes an issue and a regression test | not started (≈14 min) |
+| A | The route returns it | **done**, with one contract slip (issue 1 → Day 007 A-fix) |
+| C | Your session's bug #1 becomes an issue and a regression test | **done** |
 
-**Checked by running:** your `test_event_accepted.py` and `test_events.py` pass here (16 passed, Pydantic 2.13 and pytest 9.1 on Python 3.13). With `extra="forbid"` removed from `EventAccepted`, your second test fails with `DID NOT RAISE`, so it really guards the rule. Not run here: FastAPI tests, ruff, mypy and `openspec` (no package network).
+**Checked by running everything, for the first time:** the package registries were reachable today, so this ran on Python 3.15 and Node.js 26.15. `pytest` 34 passed, Vitest 22 passed, `ruff`, `mypy --strict`, `tsc` and Oxlint clean, and all 14 OpenSpec items valid.
 
 ## Warm-up
-No results recorded for the Day 006 warm-ups yet. `lab warmup missed q3 correct rest` takes ten seconds. Without results, the same topics keep coming back.
+All recorded, thank you. One missed of 52: **q3**, why `caplog` can be empty although the code logs (the logger's level filters the record out before `caplog` sees it). The same topic came back in q13 and you had it right.
 
 ## What went well
-- **The drill is right at the first commit.** `EventAccepted` (`services/ingest-api/src/ingest_api/events.py`) uses `UUID`, like `CameraDetection.event_id`, so the route can pass the id straight through. It matches the answer sheet, and you didn't open it.
-- **Your test asserts the reason** (`errors()[0]["type"] == "extra_forbidden"`), not only that *something* failed. An invalid id would raise a `ValidationError` too; only the reason tells them apart. The drill named the reason; the test around it is yours, in the same shape as Day 002's.
-- **The spec scenario is now precise:** "nothing is listening at ingest-api's address" (`openspec/specs/dashboard-status/spec.md`). *Nobody there* and *too slow* are two different tests, and now they read that way.
-- **You replaced four "TBD" Purpose paragraphs** nobody asked you to fix. A living spec that says *why* it exists is worth reading. One detail for the next B: the dashboard's Purpose says it "polls" every service. It will ask once per page load, and only after Day 007's B.
+- **You caught a test that couldn't fail.** In `e62c71a` the assertion sat *inside* the `with pytest.raises(...)` block, after the line that raises, so Python never reached it. One minute later (`7e63365`) you moved it out. That is the best moment of the day: nothing was red, and you noticed anyway. Because of that move, the wrong reason you had guessed (`not_a_string`) could show up, and you corrected it to `string_too_short`.
+- **Red commits are back.** `596f9b7` (A) and `e62c71a` (C) are tests only. I can see the failure existed before the fix.
+- **The route is three lines** (`services/ingest-api/src/ingest_api/app.py`): the id comes from the validated detection, and the return type is the contract. It's the idiomatic FastAPI answer.
+- **Your second-id test** sends both detections and checks both whole bodies. A hard-coded id can't pass it.
+- **Issue #28 is a good defect report:** steps, expected, actual, why it matters, where it was found. A developer could start from it without asking you anything.
+- **The README table now matches the spec**, `503` included, and it says plainly that the page still shows a fixed value.
 
 ## Issues
 
-### 1. Docs: the README table still disagrees with the spec (finish it first, ≈2 min)
-In `web/dashboard/README.md`:
-- **The table:** "no response → unavailable" is fixed. But `503` is now listed under **unknown**, and the spec says *a server error (`500`–`599`) means unavailable*. `stateFromReadyzStatus` and your own boundary tests agree with the spec. This one matters: `503` is exactly what `ingest-api` answers when it isn't ready, the most common bad case.
-- **The sentence above it:** it says the real data "arrives in Phase 1" *and* that the states "are fetched live". The page still shows the fixed `"unknown"` from `lib/services.ts`; `fetchServiceState` exists, but nothing calls it until Day 007.
+### 1. Contract: the 202 schema landed under 422 (A-fix on Day 007, ≈3 min)
+In `docs/contracts/openapi.yaml`, `/events`:
+- `"202"` still has no body schema
+- `"422"` now points to `EventAccepted`; it used to point, correctly, to `ValidationProblem`
 
-The exact steps are at the top of the [README](README.md). A way to check a table like this: take each row and ask *which test proves it?* If no test does, the row is a guess.
+A client generated from this file would expect an `event_id` inside an error, and nothing in a success. The code is right; only the contract is wrong.
 
-### 2. My instruction error: the check asked for more than the steps (fixed)
-The B-fix told you to delete **two** `TODO` comments, but its "done when" wanted **zero** in every spec, and there were **five**. So the check could never pass. All five scenarios were already written, so I removed the comments in this commit, and the check is now true. Nothing for you to do.
+**This is mostly my instruction's fault.** The check I gave you was "does the YAML parse?", and it does. A check that can't fail for this mistake isn't a check. Day 007's A-fix gives you a real one: a **contract test**, red first.
 
-### 3. TDD: no commit at red (lesson, second day in a row)
-The drill arrived as one commit, with tests and code together. The red step is the only proof that the test *can* fail. I was able to check it by breaking your code; a reviewer normally can't. `setup.sh` now prints the exact `lab save "failing test…"` line after each red step, so you can copy it.
+### 2. Commit messages: one says "failing test" but holds the fix
+`b77ef58` is titled *"failing regression test…"*, but it changes `events.py`: it's the green step. The test's last correction then travelled in `a823444`, *"contract: camera id length"*. Someone running `git log` to find the fix would skip both. Tip: before `lab save`, finish the sentence "this commit makes…".
 
-### 4. Small
-- The finished `# TODO (drill A, step 3)` comment is still above your test in `test_event_accepted.py`. Delete a TODO in the commit that does it.
-- The B-fix commit has many lines that only re-wrap text (Prettier, `proseWrap: "always"`), which hides the lines you changed. Setting `proseWrap` to `"preserve"` in `.prettierrc` fixes that.
+### 3. Small
+- The finished `# TODO` comment is still above your test in `services/ingest-api/tests/test_events.py`. Delete it when you next open the file.
+- You added `pyyaml` to the **root** `pyproject.toml`, because my check needed it. It's only used by tests, so I moved it to `ingest-api`'s `dev` group, where Day 007's contract test uses it.
+- `lab check b` promised to fix formatting and didn't: my bug, fixed. It now runs Oxfmt, and I formatted the four files it found.
+- I archived `return-the-accepted-event-id` and `limit-camera-id-length` for you. **Issue #28 is still open:** close it with a link to PR #27.
 
-**Security checklist:** no secrets or personal data in the diff. `extra="forbid"` on an *answer* is a good default: an internal field can't leave by accident.
+**Security checklist:** no secrets or personal data in the diff. `camera_id` is now bounded (OWASP API4), which closes the session's finding.
 
 ## Reference solutions
-- **Drill A** (done): `lab answer drill-a`. The only difference is a one-line docstring, "The 202 answer: which detection was accepted."
-- **B-fix:** the spec is the answer; see issue 1.
-- **A and C:** after you've tried them.
+Everything is done, so only comparisons: `lab answer a 006` and `lab answer c 006`. Two differences worth a look:
+- The sheet's test sends **one** second detection; yours sends both. Yours proves more and is longer. Both are fine.
+- `parametrize("length, error_code", ...)` and `parametrize(("length", "error_code"), ...)` do the same. Ruff's optional pytest rules prefer the tuple.
 
 ## Industry insight
-A wrong table in a README is how an on-call person loses twenty minutes: the page says "Unknown", the README says "that's a 503", and both are wrong in different ways. Teams avoid it by keeping **one source of truth** (the spec or the OpenAPI file) and either generating the docs from it or linking to it. In an interview: "I treat documentation as something that can fail a review, like code."
+Issue 1 is called **contract drift**: the published API description and the real API slowly disagree. Teams stop it in CI. Some generate the OpenAPI file from the code and fail the build when the committed copy differs; others write the contract first and test the running service against it, with tools such as Schemathesis. In an interview: *"Our contract said 422 returns a success body. Every unit test was green, because none of them read the contract. So I added a test that does."*
 
-## Pace (so far)
-| Challenge | Expert min | Planned at 9.0 | Reported | Timer | Commits | Pace factor |
+## Pace
+| Challenge | Expert min | Planned (at 9.0) | Reported | Timer | Commits | Pace factor |
 |---|---|---|---|---|---|---|
-| B-fix | 0.5 | 4 | — | — | unknown (first commit of the session) | recorded when it's finished |
-| drill A | 1 | 9 | — | — | 16 (05:39–05:55 UTC) | 16.0 |
+| B-fix | 0.5 | 4 | — | — | 5 | 10.0 |
+| drill A | 1 | 9 | — | — | 16 | 16.0 |
+| A | 3 | 27 | — | — | 40 | 13.3 |
+| C | 1.5 | 14 | — | — | 26 | 17.3 |
+| **Day** | **6** | **54** | — | — | **87** | **14.5** |
 
-- The 16 minutes is an upper bound: it's the time between two commits and may include a break. **The timer wasn't started**, so I can't tell. `lab start 006` next time.
-- Too little data to change the plan. A and C keep their estimates: 2 + 27 + 14 = **43 minutes left**.
-- **Answer sheets opened:** none.
-- **"Going faster" fix to try next:** `lab start 006` first, then `lab save` at red. Together they show where the minutes go.
+- **Every minute here is a guess from commit times.** There is no timer session and no feedback for Day 006, so breaks may be counted as work. Two commands fix that: `lab start 007` before, `lab feedback` after.
+- Where A's 40 minutes went: spec and red 22, green 8, contract 10. Writing the test is still the slow part, and that's normal at this stage.
+- `labdata.py pace` gives 8.6 for the last three days, but Day 005's figure is pulled down by the time-boxed session. Coding alone ran at 13.5 and 14.5, so **Day 007 is planned at 12**: one guided challenge with its drill, plus a 3-minute fix.
+- **TDD signals:** red commits on A and C (none on Day 005). **Friction:** none. **Answer sheets:** `a`, opened after your green commit, so it counts as comparing, not as a hint.
+- **"Going faster" fix to try next:** `lab watch b` in a second terminal, so you never wait for a test run.
 
 ## Learning progress
-- **Applied with no hints reported or answer sheets opened:** a Pydantic model with `extra="forbid"`, asserting the reason, the other side of a rule.
-- **Seen once:** `model_dump(mode="json")`. Challenge A uses the same idea through the response model.
-- **Needs more practice:** red commits, docs in step with the spec.
-- **Levels:** unchanged until the day is complete (A 2, B 1, C 2).
+- **Applied without help:** a response model, string length limits, `parametrize` over pairs, boundary values, asserting the whole body.
+- **Needs more practice:** contract files (OpenAPI), commit messages that match the diff.
+- **Levels:** unchanged (A 2, B 1, C 2). A and C each have one clean challenge at level 2; one more each moves them up to 3. B stays guided: Day 005's clarity was 2.
