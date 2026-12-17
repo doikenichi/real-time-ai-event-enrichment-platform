@@ -62,7 +62,7 @@ NodeDP chapter numbers 1–4 and 10–13 are checked against Packt's table of co
 
 | Phase | NodeDP (TypeScript side) | FP (Python language) | APP (Python architecture) |
 |---|---|---|---|
-| **0** | ch. 1 "The Node.js Platform" (event loop, non-blocking I/O) · ch. 2 "The Module System" (ESM) | the Python data model; data class builders | introduction and the chapter on coupling and abstractions (why `create_app` injects its checks) |
+| **0** | ch. 1 "The Node.js Platform" (event loop, non-blocking I/O) · ch. 2 "The Module System" (ESM) · ch. 10 "Testing: Patterns and Best Practices", the unit-test section, early (day 008: what a test should assert) | the Python data model; ch. 2 "An Array of Sequences" (list comprehensions, day 008); data class builders | introduction and the chapter on coupling and abstractions (why `create_app` injects its checks) |
 | **1** | ch. 3 "Callbacks and Events" · ch. 4 async control flow patterns · promises and async/await · streams (the SSE gateway and backpressure) · ch. 13 "Messaging and Integration Patterns" | concurrency models; asynchronous programming (asyncio, TaskGroup, cancellation) | events and the message bus; commands and handlers; using events to integrate microservices |
 | **2** | the creational and structural patterns (factory, adapter, proxy for the storage clients) | interfaces, protocols and ABCs (`typing.Protocol` for ports) | repository pattern; unit of work; aggregates and consistency boundaries |
 | **3** | the behavioral patterns (strategy, middleware, command) | type hints in depth; design patterns with first-class functions (strategy for LLM providers) | the service layer; domain modelling for the enrichment rules |
