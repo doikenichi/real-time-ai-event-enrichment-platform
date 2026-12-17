@@ -43,6 +43,9 @@ arrives, the page shows the service as "Unknown".
 - **THEN** the heading "Watchful" is already there
 - **AND** the status labelled `ingest-api` shows "Unknown"
 
-<!-- TODO (learner, Day 007): add the scenario "the home page shows ingest-api as
-     unavailable when it can't be reached", in Maya's words. Then delete this comment and run:
-     openspec validate show-real-state-on-home --strict -->
+#### Scenario: he home page shows ingest-api as unavailable when it can't be reached
+
+- **GIVEN** `ingest-api` can't be reached
+- **WHEN** Maya opens the home page
+- **THEN** the heading "Watchful" is already there
+- **AND** the status labelled `ingest-api` shows "Unavailable"
