@@ -14,6 +14,10 @@ import type { ServiceState } from "@/lib/service-state";
 
 import { LiveServiceStatus } from "./live-service-status";
 
+vi.mock("next/server", () => ({
+  connection: vi.fn().mockResolvedValue(undefined),
+}));
+
 /** A fake check that always finds this state, and records which address it was given. */
 function finding(state: ServiceState) {
   return vi.fn(async (_address: string): Promise<ServiceState> => state);
