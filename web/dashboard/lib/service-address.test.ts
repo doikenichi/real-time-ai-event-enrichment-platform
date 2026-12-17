@@ -21,4 +21,7 @@ describe("ingest-api's address", () => {
 
   // TODO (drill B, step 3): "a blank configured address counts as not configured".
   // Two values: an empty text, and a text with only spaces. Use test.each, like Day 005.
+  test.each(["", " "])("a blank configured address counts as not configured", (blank) => {
+    expect(serviceAddress(blank)).toBe(LOCAL_INGEST_API);
+  });
 });
