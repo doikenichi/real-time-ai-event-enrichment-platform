@@ -52,7 +52,7 @@ describe("the dashboard reads ingest-api's real readiness", () => {
   // TODO (your spec refinement first, then this test):
   //   test("an ingest-api that can't be reached is shown as unavailable", ...)
   // When nothing listens on the port, Node's fetch rejects with TypeError("fetch failed").
-    test("an ingest-api that can't be reached is shown as unavailable", async () => {
+  test("an ingest-api that can't be reached is shown as unavailable", async () => {
     // What a real fetch does when there is no response: it rejects with a TypeError.
     const unresponsive = vi.fn(async (_url: URL, _init: RequestInit): Promise<Response> => {
       throw new TypeError("fetch failed");
