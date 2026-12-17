@@ -40,3 +40,5 @@ day,challenge,recorded_at,prs,status,expert_minutes,planned_pace_factor,planned_
 7,A-fix,2026-12-16T23:52:38Z,,,0.25,12.0,3,,,,,,planned only; review pending
 7,drill-B,2026-12-16T23:52:38Z,,,1,12.0,12,,,,,,planned only; review pending
 7,B,2026-12-16T23:52:38Z,,,3,12.0,36,,,,,,planned only; review pending
+7,B,2026-12-17T04:12:30Z,,,1.5,12.0,18,,,,,,"planned only; part 1 (component), split for the 30-minute target"
+7,A-fix,2026-12-17T04:12:30Z,,carried-over,0.25,12.0,3,,,,,,moved to day 008 for the 30-minute target

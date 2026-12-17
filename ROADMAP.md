@@ -2,7 +2,7 @@
 
 **What to build** is decided by the Lean Inception Feature Sequencer in [docs/product/lean-inception.md](docs/product/lean-inception.md). The MVP is waves 1–3. This roadmap lists the **technical milestones** those features need, by phase. **How it should feel** follows [docs/ux/PRINCIPLES.md](docs/ux/PRINCIPLES.md) (Don Norman).
 
-Every weekday has **3 challenges** (A, B, C), each taking 10–20 minutes, at most 60 minutes in total. The tracks rotate so that every area moves forward every day:
+Every weekday has **up to 3 challenges** from tracks A, B and C, about **30 minutes in total at the learner's pace**, drills included. While the pace factor is high, that's often one challenge, or part of one, and the tracks take turns:
 
 - **A — Backend:** Python and async services, Kafka, AWS SDK, agents
 - **B — Node.js and full stack:** Node.js services in TypeScript (`camera-health`, `mqtt-bridge`, `gateway`, `notifier`, `webhook-receiver`; ADR-0013) and the Next.js dashboard, alternating, end to end
@@ -15,14 +15,14 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] `SECURITY.md` and private vulnerability reporting; review the secret scanning and push protection settings (with custom patterns)
 - [ ] `CODEOWNERS`, a PR template with a security checklist, issue templates (bug, feature, security hardening)
 - [ ] Spec-driven setup: `openspec init` (configured for Claude Code and Codex), first capability spec `event-ingest`
-- [ ] Contracts skeleton: `docs/contracts/openapi.yaml`, `asyncapi.yaml`, and the first JSON Schema *(day 002: first JSON Schema; day 003: `openapi.yaml` with the probes and `POST /events`; day 007: a contract test)*
+- [ ] Contracts skeleton: `docs/contracts/openapi.yaml`, `asyncapi.yaml`, and the first JSON Schema *(day 002: first JSON Schema; day 003: `openapi.yaml` with the probes and `POST /events`; day 008: a contract test)*
 - [ ] Monorepo tooling: uv workspace (Python), pnpm workspace (TypeScript), `.editorconfig`, Makefile or justfile tasks
 - [ ] `ingest-api`: async FastAPI app, `/livez` and `/readyz` (Kubernetes deprecated the combined `/healthz`), `POST /events` with Pydantic v2 models, unit tests *(day 001: probes; day 002: the `CameraDetection` model; day 003: `POST /events`; day 006: the 202 answer as a response model with the real `event_id`, and a bounded `camera_id`, OWASP API4)*
 - [x] `POST /events` refuses unknown fields with 422 problem details (RFC 9457 `errors` with JSON Pointers) that never echo the refused values; FastAPI's default 422 copies them into `input` *(day 003, `accept-camera-detections`)*
 - [x] Refused fields are logged by name, never by value (privacy-safe logging, tested with `caplog`) *(day 004, `log-rejected-fields-safely`; follow-up on day 008: name only `extra_forbidden` fields)*
 - [ ] Event schema v1 for the surveillance domain (`CameraDetection`, `CameraHeartbeat`, `Incident`) shared through JSON Schema; privacy rule: no identity fields in any schema
 - [x] `web/dashboard`: Next.js app with strict TypeScript and a first component test (vitest + Testing Library) *(day 001)*
-- [ ] The dashboard shows each service's real readiness (F2): `GET /readyz` with a time limit, honest states for slow, unreachable and unexpected answers, then the home page with `INGEST_API_URL` and a Playwright `@smoke` scenario *(day 005: `fetchServiceState` with an injected fetch, done; day 007: the home page, an async component behind `<Suspense>`; next: the `@smoke` scenario, day 008)*
+- [ ] The dashboard shows each service's real readiness (F2): `GET /readyz` with a time limit, honest states for slow, unreachable and unexpected answers, then the home page with `INGEST_API_URL` and a Playwright `@smoke` scenario *(day 005: `fetchServiceState` with an injected fetch, done; days 007–008: the home page, an async component behind `<Suspense>`; next: the `@smoke` scenario)*
 - [x] Dev container (mentor-provided, ADR-0011): one `.devcontainer/` for every machine and Codespaces; host needs only git, Docker and an editor (`docs/how-to/develop-on-any-machine.md`)
 - [ ] Dev container as code: Dependabot for the `devcontainers` and `docker` ecosystems, a `devcontainer-lock.json`, and a CircleCI job that builds the container and runs a smoke test (`uv --version`, `pnpm --version`, `docker info`)
 - [ ] Shift left: pre-commit with ruff, mypy, oxlint, oxfmt, tsc, gitleaks, hadolint

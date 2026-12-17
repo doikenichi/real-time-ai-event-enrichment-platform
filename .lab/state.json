@@ -3,7 +3,7 @@
   "current_day": 7,
   "next_day": 8,
   "phase": 0,
-  "milestone": "Phase 0 — Foundations: the home page shows ingest-api's real state (day 007 B); next: the first Playwright e2e scenario (C), the extra_forbidden log filter (A), an exploratory session on the live page, the first CircleCI pipeline (C), CameraHeartbeat",
+  "milestone": "Phase 0 — Foundations: the home page shows ingest-api's real state (B, part 1 on day 007, part 2 on day 008); next: the first Playwright e2e scenario (C), the extra_forbidden log filter (A), an exploratory session on the live page, the first CircleCI pipeline (C), CameraHeartbeat",
   "timezone": "America/Edmonton",
   "last_reviewed_commit": "a82344426de64a1ddba9ce02badec4752d61ca3a",
   "days": [
@@ -271,25 +271,16 @@
     {
       "day": 7,
       "date": "2026-12-16",
-      "theme": "The home page tells the truth",
+      "theme": "The home page learns to ask",
       "feature_wave": 1,
       "challenges": [
         {
-          "id": "A-fix",
-          "track": "backend",
-          "title": "The contract names the right schema for each POST /events answer (contract test, red first)",
-          "feature": "F1 (wave 1), J2",
-          "minutes_at_pace": 3,
-          "level": 2,
-          "status": "assigned"
-        },
-        {
           "id": "B",
           "track": "full stack",
-          "title": "The home page shows ingest-api's real state: an async Server Component behind a Suspense placeholder (+ drill: serviceAddress, configuration from the environment)",
+          "title": "Part 1: LiveServiceStatus, an async component that asks ingest-api (+ drill: serviceAddress, configuration from the environment)",
           "feature": "F2 (wave 1), J1",
           "openspec_change": "show-real-state-on-home",
-          "minutes_at_pace": 48,
+          "minutes_at_pace": 30,
           "level": 1,
           "new_concepts": [
             "configuration from the environment (twelve-factor config, with a default)",
@@ -307,9 +298,11 @@
     }
   ],
   "carry_over": [
-    "A: log only extra_forbidden fields + arc42 §8.1 real test names (day 004 review issues 1-2) -> day 008",
-    "C: tests/e2e with Playwright and playwright-bdd, first @smoke scenario on the home page (replaces challenges/day-007/check-home.sh) -> day 008",
-    "Exploratory session on the live home page (last one: 2026-12-10) -> day 008 or 009",
+    "B part 2: guide-b steps 4-5 of day 007 (Suspense on the page, check-home.sh, README), 14 min -> day 008",
+    "A-fix: the contract test for POST /events (challenges/day-007/README.md), 3 min -> day 008",
+    "A: log only extra_forbidden fields + arc42 §8.1 real test names -> day 008",
+    "Exploratory session on the live home page (last one: 2026-12-10) -> day 009",
+    "C: tests/e2e with Playwright and playwright-bdd, first @smoke scenario on the home page (replaces check-home.sh) -> day 010 or later",
     "C: first CircleCI pipeline (lint -> unit tests, JUnit + CTRF); needs a CircleCI account"
   ],
   "skills_to_reinforce": [
@@ -350,30 +343,31 @@
       "B": 1,
       "C": 2
     },
-    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix. Day 003 review (2026-12-02): drill A partial (label words, partly my instruction), A done without hints, C-fix not saved; pace factor 6.7, plan_with 5.6; warm-up took 80 min, so it's cut to 6+6+1 items with one-line explanations. Levels unchanged (A 1, B 1, C 3). Day 004 review (2026-12-08): drill A and A done without hints (A up to level 2); C-explore and C-fix not started; no timer or feedback; pace factor 6.7, plan_with 6.2. Day 005 planned at 6.2: C-fix, the carried session, and one guided B with its drill (58 min). Day 005 review (2026-12-10): C-fix partial (my unclear instruction, finished by the mentor), C-explore done but thin, drill B and B done (clarity 2, stuck at step 2); day factor 4.5, coding factor 13.5; warm-up 60 min. C down to 2. Day 006 planned at a coding factor of 9.0: B-fix, A with drill, C (54 min). Day 006 review (2026-12-16): all done, one contract slip; no timer or feedback, pace factor 14.5 from commits. Levels unchanged (A 2, B 1, C 2; A and C one clean challenge from level 3). Day 007 planned at a coding factor of 12: A-fix, B with drill (51 min)."
+    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix. Day 003 review (2026-12-02): drill A partial (label words, partly my instruction), A done without hints, C-fix not saved; pace factor 6.7, plan_with 5.6; warm-up took 80 min, so it's cut to 6+6+1 items with one-line explanations. Levels unchanged (A 1, B 1, C 3). Day 004 review (2026-12-08): drill A and A done without hints (A up to level 2); C-explore and C-fix not started; no timer or feedback; pace factor 6.7, plan_with 6.2. Day 005 planned at 6.2: C-fix, the carried session, and one guided B with its drill (58 min). Day 005 review (2026-12-10): C-fix partial (my unclear instruction, finished by the mentor), C-explore done but thin, drill B and B done (clarity 2, stuck at step 2); day factor 4.5, coding factor 13.5; warm-up 60 min. C down to 2. Day 006 planned at a coding factor of 9.0: B-fix, A with drill, C (54 min). Day 006 review (2026-12-16): all done, one contract slip; no timer or feedback, pace factor 14.5 from commits. Levels unchanged (A 2, B 1, C 2; A and C one clean challenge from level 3). Day 007 planned at a coding factor of 12: A-fix, B with drill (51 min). 2026-12-17: the learner set the daily target to 30 minutes at their pace, drills included (it was 60).",
+    "target_minutes_per_day": 30
   },
   "planned_next": [
     {
       "day": 8,
-      "track": "C",
-      "title": "Level 2: tests/e2e with Playwright and playwright-bdd, the first @smoke scenario on the home page",
+      "track": "B",
+      "title": "Part 2: the home page shows the live status behind <Suspense> (level 1, 14 min)",
       "feature": "F2 (wave 1), J1"
     },
     {
       "day": 8,
       "track": "A",
-      "title": "Level 2: the rejection log names only extra_forbidden fields; arc42 §8.1 real test names",
+      "title": "A-fix (3 min), then the rejection log names only extra_forbidden fields (level 2, about 13 min)",
       "feature": "F1 (wave 1), J2"
     },
     {
-      "day": "8-9",
+      "day": 9,
       "track": "exploratory",
-      "title": "Session on the live home page (EST ch. 4), persona Maya"
+      "title": "Session on the live home page (EST ch. 4), persona Maya, 20 min"
     },
     {
-      "day": "9+",
+      "day": "10+",
       "track": "C",
-      "title": "First CircleCI pipeline: lint -> unit tests, JUnit and CTRF artifacts"
+      "title": "tests/e2e with Playwright and playwright-bdd, in 30-minute parts; then the first CircleCI pipeline"
     }
   ]
 }

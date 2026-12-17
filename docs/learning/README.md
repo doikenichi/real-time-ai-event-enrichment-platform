@@ -53,9 +53,10 @@ Each new concept is introduced once with a worked example, then practised until 
 | Serializing a model for the wire (`model_dump(mode="json")`) | A | day 006 (drill A) | 1 (day 006 A, through the response model) | applied without help |
 | A response model (the route's return type is a Pydantic model) | A | day 006 | 0 | applied without help (day 006) |
 | String length constraints (`Field(min_length, max_length)`) | A | day 006 (C) | 0 | applied without help (day 006) |
-| Contract files: OpenAPI responses and schemas | A | day 003 | 1 (day 006 A) | needs practice (clarity 3 on day 003; schema under the wrong answer on day 006); contract test on day 007 A-fix |
+| Contract files: OpenAPI responses and schemas | A | day 003 | 1 (day 006 A) | needs practice (clarity 3 on day 003; schema under the wrong answer on day 006); contract test on day 008 A-fix |
 | Configuration from the environment (twelve-factor config, defaults) | B | day 007 (drill B) | 0 | new |
-| An async Server Component behind a `<Suspense>` placeholder | B | day 007 | 0 | new |
+| An async Server Component | B | day 007 | 0 | new |
+| A `<Suspense>` placeholder (fallback, streaming) | B | day 008 | 0 | new |
 
 Statuses: **new** (seen once) → **practising** → **routine** (used without hints twice). Day 001 introduced more concepts than the limit, because it bootstraps everything; the next days repeat these before adding new ones.
 
@@ -73,7 +74,7 @@ lab answer a 001          # a specific day
 ```
 It asks "have you tried?" first, and adds a row to `.lab/data/answer_sheets.csv` saying you opened it, which counts as a hint in the review, not a failure.
 
-## Warm-up in the chat (outside the 60 minutes)
+## Warm-up in the chat (outside the 30 minutes)
 The scheduled daily run ends with your warm-up, and you can run it any time in Claude Code with `/lab-warmup` (your personal skill `lab-warmup`), about 10–15 minutes:
 1. **Review:** a quiz on 5–7 past concepts that are due (spaced repetition: about 1, 3, 7 and 21 days after you last used them), plus anything in `skills_to_reinforce` or missed in a recent warm-up.
 2. **Preview:** flashcards for today's new concepts, and one "predict the outcome" question.
@@ -88,7 +89,7 @@ The scheduled daily run ends with your warm-up, and you can run it any time in C
 3. **The free online editions:** Inference Engineering (baseten.co) and Architecture Patterns with Python (cosmicpython.com).
 4. **General knowledge** of the assigned chapter's concepts, labelled "check against your copy", when none of the above is available, for example in the scheduled run before you've connected the folder.
 
-Then start the timer with `lab start NNN`. The warm-up isn't counted in the lab's 60 minutes or in the pace factor.
+Then start the timer with `lab start NNN`. The warm-up isn't counted in the lab's 30 minutes or in the pace factor.
 
 **The warm-up is recorded** (ADR-0015), so each one builds on the last. Every question and card carries an id such as `[q3]` or `[f2]`, and each item is saved as a row in `.lab/data/warmup_items.csv` in the day's PR. After the warm-up, on your day branch (run `lab pull` first, so the mentor's warm-up items are there), tell it how it went in one line:
 
@@ -117,7 +118,7 @@ Commits can't see reading, thinking or setup time, so they undercount. Day 001 i
 
 **3. Calibration.** The mentor appends to `.lab/data/pace.csv`, one row per challenge per review, with the estimate, your reported minutes, the measured minutes and the ratio between them (**pace factor** = actual ÷ estimated, using your time when you gave it; for "at least N" use N, for a range use its middle). For the next day:
 - the plan uses the **average pace factor of the last 3 days**: a step estimated at 10 minutes for an expert is planned as 10 × factor
-- the day's total, at your pace, stays at or under **60 minutes**. When that doesn't fit 3 challenges, the day has fewer: one guided challenge, plus a small one if it fits. B and C wait their turn. They're carried over, not dropped.
+- the day's total, at your pace, is about **30 minutes**, drills included. When that doesn't fit 3 challenges, the day has fewer: one guided challenge, or the first part of one, split where every test is green. B and C wait their turn. They're carried over, not dropped.
 - a difficulty of 4–5 or a clarity of 1–2 on a challenge keeps that track's next challenge at the same size and level, with more examples
 - every instruction error you found is fixed in the guide format, and listed in the review
 - the factor is expected to fall over the weeks. When it reaches about 1.2, the day returns to 3 challenges.

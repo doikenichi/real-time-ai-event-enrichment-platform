@@ -35,7 +35,7 @@ Read a little, just in time, and apply it the same week. The mentor assigns read
 
 *If you meant a different "Inference Engineering" book (for example the Manning compilation), tell the mentor, and it will remap.*
 
-## How to read (about 2 × 25 min a week, outside the daily 60 minutes)
+## How to read (about 2 × 25 min a week, outside the daily 30 minutes)
 1. **Before:** skim the assigned section's headings, then read with one question in mind, taken from the challenge.
 2. **After:** write 5–10 lines in `docs/reading-notes/<book>.md`, in your own words: the key idea, where it shows up in the platform (a link), and one open question.
 3. **Apply:** the same week's challenges use the idea; their "Book reference" line points back to it.

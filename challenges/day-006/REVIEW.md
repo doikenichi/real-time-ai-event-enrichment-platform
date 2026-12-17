@@ -6,7 +6,7 @@ Reviewed on 2026-12-16 (Alberta time) from PR #27 (merged), your commits `ddc8c5
 |---|---|---|
 | B-fix | The dashboard README and specs say what the code does | **done** |
 | drill A | `EventAccepted`, the 202 answer as a type | **done** |
-| A | The route returns it | **done**, with one contract slip (issue 1 → Day 007 A-fix) |
+| A | The route returns it | **done**, with one contract slip (issue 1 → Day 008 A-fix) |
 | C | Your session's bug #1 becomes an issue and a regression test | **done** |
 
 **Checked by running everything, for the first time:** the package registries were reachable today, so this ran on Python 3.15 (beta 4, the build available here) and Node.js 26.15. `pytest` 34 passed, Vitest 22 passed, `ruff`, `mypy --strict`, `tsc` and Oxlint clean, and all 14 OpenSpec items valid.
@@ -24,21 +24,21 @@ All recorded, thank you. One missed of 52: **q3**, why `caplog` can be empty alt
 
 ## Issues
 
-### 1. Contract: the 202 schema landed under 422 (A-fix on Day 007, ≈3 min)
+### 1. Contract: the 202 schema landed under 422 (A-fix on Day 008, ≈3 min)
 In `docs/contracts/openapi.yaml`, `/events`:
 - `"202"` still has no body schema
 - `"422"` now points to `EventAccepted`; it used to point, correctly, to `ValidationProblem`
 
 A client generated from this file would expect an `event_id` inside an error, and nothing in a success. The code is right; only the contract is wrong.
 
-**This is mostly my instruction's fault.** The check I gave you was "does the YAML parse?", and it does. A check that can't fail for this mistake isn't a check. Day 007's A-fix gives you a real one: a **contract test**, red first.
+**This is mostly my instruction's fault.** The check I gave you was "does the YAML parse?", and it does. A check that can't fail for this mistake isn't a check. Day 008's A-fix gives you a real one: a **contract test**, red first.
 
 ### 2. Commit messages: one says "failing test" but holds the fix
 `b77ef58` is titled *"failing regression test…"*, but it changes `events.py`: it's the green step. The test's last correction then travelled in `a823444`, *"contract: camera id length"*. Someone running `git log` to find the fix would skip both. Tip: before `lab save`, finish the sentence "this commit makes…".
 
 ### 3. Small
 - The finished `# TODO` comment is still above your test in `services/ingest-api/tests/test_events.py`. Delete it when you next open the file.
-- You added `pyyaml` to the **root** `pyproject.toml`, because my check needed it. It's only used by tests, so I moved it to `ingest-api`'s `dev` group, where Day 007's contract test uses it.
+- You added `pyyaml` to the **root** `pyproject.toml`, because my check needed it. It's only used by tests, so I moved it to `ingest-api`'s `dev` group, where Day 008's contract test uses it.
 - `lab check b` promised to fix formatting and didn't: my bug, fixed. It now runs Oxfmt, and I formatted the four files it found.
 - I archived `return-the-accepted-event-id` and `limit-camera-id-length` for you. **Issue #28 is still open:** close it with a link to PR #27.
 
@@ -63,7 +63,7 @@ Issue 1 is called **contract drift**: the published API description and the real
 
 - **Every minute here is a guess from commit times.** There is no timer session and no feedback for Day 006, so breaks may be counted as work. Two commands fix that: `lab start 007` before, `lab feedback` after.
 - Where A's 40 minutes went: spec and red 22, green 8, contract 10. Writing the test is still the slow part, and that's normal at this stage.
-- `labdata.py pace` gives 8.6 for the last three days, but Day 005's figure is pulled down by the time-boxed session. Coding alone ran at 13.5 and 14.5, so **Day 007 is planned at 12**: one guided challenge with its drill, plus a 3-minute fix.
+- `labdata.py pace` gives 8.6 for the last three days, but Day 005's figure is pulled down by the time-boxed session. Coding alone ran at 13.5 and 14.5, so **Day 007 is planned at 12**: with your new 30-minute target, that's the drill and the first part of one guided challenge.
 - **TDD signals:** red commits on A and C (none on Day 005). **Friction:** none. **Answer sheets:** `a`, opened after your green commit, so it counts as comparing, not as a hint.
 - **"Going faster" fix to try next:** `lab watch b` in a second terminal, so you never wait for a test run.
 

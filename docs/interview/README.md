@@ -69,7 +69,7 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 | An allow-list tested on both sides (equivalence partitioning), after a bug the one-sided tests missed | `services/ingest-api/tests/test_events.py` (day 003 review → day 004 drill A) |
 | Logs tested as an output: refused fields named, values in no record (`caplog`) | `services/ingest-api/tests/test_events_api.py`, arc42 §8 (day 004) |
 | First exploratory session (charter, Antisocial tour, PROOF debrief) | `docs/testing/exploratory/sessions/day-004.md` (day 004, run on day 005) |
-| A contract test that catches drift between the API description and the service (planned) | `services/ingest-api/tests/test_contract.py`, `docs/contracts/openapi.yaml` (day 007) |
+| A contract test that catches drift between the API description and the service (planned) | `services/ingest-api/tests/test_contract.py`, `docs/contracts/openapi.yaml` (day 008) |
 | A slow or unreachable dependency simulated with an injected fake (`vi.fn`), no real timeouts in unit tests | `web/dashboard/lib/fetch-service-state.test.ts` (day 005) |
 
 ---

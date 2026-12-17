@@ -55,7 +55,7 @@ The enricher agent, the ops-agent (AI SRE), test-generation and exploratory e2e 
 
 ## Constraints
 - **Free for me to use.** Open source is preferred, as long as the tool is the industry standard.
-- **10–20 minutes per challenge, 3 challenges a day, at most 60 minutes.**
+- **About 30 minutes a day at my pace, drills included, with up to 3 challenges** (changed from 60 minutes on 2026-12-17).
 - **LLMs in development:** Claude (Claude Agent SDK, local subscription login) and OpenAI (Codex, Sign in with ChatGPT). Ollama locally is a later optimization.
 - **LLMs in deployment:** Ollama on a free-tier host, with recorded-response demo mode as the fallback. Never deploy subscription credentials.
 - **AWS stays local** (emulators). Real deployment uses non-AWS free tiers.
