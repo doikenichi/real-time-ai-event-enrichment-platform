@@ -4,7 +4,7 @@
 
 Give operators an at-a-glance view of each service's readiness so they can
 tell immediately whether the platform is healthy or needs attention. The dashboard
-polls every service's `/readyz` endpoint and renders an accessible status
+fetches every service's `/readyz` endpoint once per page visit and renders an accessible status
 indicator — using text, not colour alone — that reflects the latest answer:
 Healthy, Unavailable, or Unknown.
 
