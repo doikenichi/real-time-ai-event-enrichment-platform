@@ -15,14 +15,14 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] `SECURITY.md` and private vulnerability reporting; review the secret scanning and push protection settings (with custom patterns)
 - [ ] `CODEOWNERS`, a PR template with a security checklist, issue templates (bug, feature, security hardening)
 - [ ] Spec-driven setup: `openspec init` (configured for Claude Code and Codex), first capability spec `event-ingest`
-- [ ] Contracts skeleton: `docs/contracts/openapi.yaml`, `asyncapi.yaml`, and the first JSON Schema *(day 002: first JSON Schema; day 003: `openapi.yaml` with the probes and `POST /events`; day 008: a contract test)*
+- [ ] Contracts skeleton: `docs/contracts/openapi.yaml`, `asyncapi.yaml`, and the first JSON Schema *(day 002: first JSON Schema; day 003: `openapi.yaml` with the probes and `POST /events`; day 007: a contract test)*
 - [ ] Monorepo tooling: uv workspace (Python), pnpm workspace (TypeScript), `.editorconfig`, Makefile or justfile tasks
 - [ ] `ingest-api`: async FastAPI app, `/livez` and `/readyz` (Kubernetes deprecated the combined `/healthz`), `POST /events` with Pydantic v2 models, unit tests *(day 001: probes; day 002: the `CameraDetection` model; day 003: `POST /events`; day 006: the 202 answer as a response model with the real `event_id`, and a bounded `camera_id`, OWASP API4)*
 - [x] `POST /events` refuses unknown fields with 422 problem details (RFC 9457 `errors` with JSON Pointers) that never echo the refused values; FastAPI's default 422 copies them into `input` *(day 003, `accept-camera-detections`)*
 - [x] Refused fields are logged by name, never by value (privacy-safe logging, tested with `caplog`) *(day 004, `log-rejected-fields-safely`; follow-up on day 008: name only `extra_forbidden` fields)*
 - [ ] Event schema v1 for the surveillance domain (`CameraDetection`, `CameraHeartbeat`, `Incident`) shared through JSON Schema; privacy rule: no identity fields in any schema
 - [x] `web/dashboard`: Next.js app with strict TypeScript and a first component test (vitest + Testing Library) *(day 001)*
-- [ ] The dashboard shows each service's real readiness (F2): `GET /readyz` with a time limit, honest states for slow, unreachable and unexpected answers, then the home page with `INGEST_API_URL` and a Playwright `@smoke` scenario *(day 005: `fetchServiceState` with an injected fetch, done; days 007–008: the home page, an async component behind `<Suspense>`; next: the `@smoke` scenario)*
+- [ ] The dashboard shows each service's real readiness (F2): `GET /readyz` with a time limit, honest states for slow, unreachable and unexpected answers, then the home page with `INGEST_API_URL` and a Playwright `@smoke` scenario *(day 005: `fetchServiceState` with an injected fetch, done; day 007: the home page, an async component behind `<Suspense>`, with `connection()` so it renders per visit; day 008: the spec's local default, pinned by a test; next: the `@smoke` scenario)*
 - [x] Dev container (mentor-provided, ADR-0011): one `.devcontainer/` for every machine and Codespaces; host needs only git, Docker and an editor (`docs/how-to/develop-on-any-machine.md`)
 - [ ] Dev container as code: Dependabot for the `devcontainers` and `docker` ecosystems, a `devcontainer-lock.json`, and a CircleCI job that builds the container and runs a smoke test (`uv --version`, `pnpm --version`, `docker info`)
 - [ ] Shift left: pre-commit with ruff, mypy, oxlint, oxfmt, tsc, gitleaks, hadolint
@@ -149,6 +149,7 @@ Every challenge follows **spec → test → code → docs**: an OpenSpec change 
 - [ ] Build-insights domain as a second tenant: a **Node.js** `webhook-receiver` (ADR-0013) for GitHub (`X-Hub-Signature-256` HMAC, `X-GitHub-Delivery` dedupe) and CircleCI (`circleci-signature` HMAC-SHA256, payload `id` dedupe) into Kafka. Acceptance test: no changes to the core services
 - [ ] CI failure explainer agent: classifies failures as code, test, flaky or infrastructure, with evidence, and comments on the PR
 - [ ] DORA metrics dashboard (lead time, deployment frequency, time to restore, change failure rate, rework rate), computed from this repo's own events
+- [ ] Mutation testing as a test-quality gate: StrykerJS (Vitest runner) on the dashboard's `lib/` and mutmut on `ingest-api`'s domain code, nightly in CircleCI, with a mutation-score threshold and the surviving mutants in the report (day 008 found a tautological test by hand; tools find them at scale)
 - [ ] Testing indicators (ADR-0009, F17), from the CTRF history: pass rate, flaky rate and score, duration trends per level, coverage and mutation score trends, spec scenarios with a BDD test, escaped defects with the level that should have caught them, exploratory session findings, time to fix a red build; Prometheus series, a Grafana dashboard and alerts on regressions; a test-insights agent that explains the week's trends
 
 ## Phase 6 — The ops-agent, an AI SRE (about 2 weeks)

@@ -13,3 +13,7 @@
 
 ## 4. Docs (day 008)
 - [ ] 4.1 `web/dashboard/README.md`: the page shows the real state; `INGEST_API_URL`
+
+## 5. Fix (day 008, from the Day 007 review)
+- [ ] 5.1 Red: the address tests expect the spec's `http://localhost:8000`, written out (not `LOCAL_INGEST_API`)
+- [ ] 5.2 Green: `LOCAL_INGEST_API` is `http://localhost:8000`; README says so; `connection()` keeps its reason in a comment

@@ -69,13 +69,19 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 | An allow-list tested on both sides (equivalence partitioning), after a bug the one-sided tests missed | `services/ingest-api/tests/test_events.py` (day 003 review → day 004 drill A) |
 | Logs tested as an output: refused fields named, values in no record (`caplog`) | `services/ingest-api/tests/test_events_api.py`, arc42 §8 (day 004) |
 | First exploratory session (charter, Antisocial tour, PROOF debrief) | `docs/testing/exploratory/sessions/day-004.md` (day 004, run on day 005) |
-| A contract test that catches drift between the API description and the service (planned) | `services/ingest-api/tests/test_contract.py`, `docs/contracts/openapi.yaml` (day 008) |
+| A contract test that catches drift between the API description and the service | `services/ingest-api/tests/test_contract.py`, `docs/contracts/openapi.yaml` (day 007) |
+| A server-rendered page checked against the real, assembled system (production build + real service, up and down), which caught a page frozen at build time | `challenges/day-007/check-home.sh`, `web/dashboard/components/live-service-status.tsx` (day 007) |
+| A tautological test found and fixed: the expected value now comes from the spec, not the code (planned) | `web/dashboard/lib/service-address.test.ts` (day 008 B-fix) |
+| A negative test (no log written) made red first, plus mutation testing by hand (planned) | `services/ingest-api/tests/test_events_api.py`, `test_rejections.py` (day 008) |
 | A slow or unreachable dependency simulated with an injected fake (`vi.fn`), no real timeouts in unit tests | `web/dashboard/lib/fetch-service-state.test.ts` (day 005) |
 
 ---
 
 ## Practice answers
 Write your drill answers here, newest first. The mentor reviews them in the next day's `REVIEW.md`.
+
+### Day 008 (QA/SDET): 95% coverage, always green, bugs still reach production: can the tests catch bugs?
+> *Your answer here.*
 
 ### Day 007 (full stack): data from a service that is sometimes slow and sometimes down: what does the user see?
 > *Your answer here.*
@@ -121,6 +127,7 @@ Write your drill answers here, newest first. The mentor reviews them in the next
 ### QA / SDET focus
 - You join a team that has a brand-new microservice with no tests. How do you build its test strategy, and what do you automate first? *(Day 001)*
 - Your UI shows a service's health by calling its `/readyz`. How do you test the "service is down" and "service is slow" cases at each layer (unit, integration, e2e), without waiting for real timeouts in every test? *(Day 005)*
+- A team's suite has 95% line coverage and is always green, but bugs still reach production. How do you find out whether the tests can actually catch bugs? (tautological and assertion-free tests, negative tests that pass because nothing ran, mutation testing and the mutation score) *(Day 008)*
 - How do you build a test strategy for a new microservice? What goes in each layer of the pyramid, and why?
 - How would you design a test automation framework for REST APIs plus Kafka events?
 - How do you deal with flaky tests? Which root causes have you found?
