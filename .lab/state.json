@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "current_day": 6,
-  "next_day": 7,
+  "current_day": 7,
+  "next_day": 8,
   "phase": 0,
-  "milestone": "Phase 0 — Foundations: the 202 answer returns the real event_id (day 006 A) and the session's camera_id bug becomes a regression test (C); next: the home page shows the real state with the first Playwright e2e scenario (B), the extra_forbidden log filter (A), the first CircleCI pipeline (C), CameraHeartbeat",
+  "milestone": "Phase 0 — Foundations: the home page shows ingest-api's real state (day 007 B); next: the first Playwright e2e scenario (C), the extra_forbidden log filter (A), an exploratory session on the live page, the first CircleCI pipeline (C), CameraHeartbeat",
   "timezone": "America/Edmonton",
-  "last_reviewed_commit": "8e536f9bdc988ccc18769ec40edc34cf6aceb5f2",
+  "last_reviewed_commit": "a82344426de64a1ddba9ce02badec4752d61ca3a",
   "days": [
     {
       "day": 1,
@@ -230,7 +230,7 @@
           "feature": "F2 (wave 1), J1",
           "minutes_at_pace": 4,
           "level": 1,
-          "status": "partial"
+          "status": "done"
         },
         {
           "id": "A",
@@ -244,7 +244,7 @@
             "serializing a model for the wire (model_dump(mode='json'))",
             "a response model (the route's return type)"
           ],
-          "status": "assigned",
+          "status": "done",
           "drill_status": "done"
         },
         {
@@ -258,7 +258,7 @@
           "new_concepts": [
             "string length constraints (Field min_length / max_length)"
           ],
-          "status": "assigned"
+          "status": "done"
         }
       ],
       "interview_drill": {
@@ -266,21 +266,58 @@
         "question": "Design how Watchful decides which detections deserve to wake Maya at night: suppress false alarms, keep real intruders."
       },
       "review": "challenges/day-006/REVIEW.md",
-      "notes": "In progress (reviewed 2026-12-15): drill A done; B-fix partial (README lists 503 as unknown and says the states are fetched live; my check also asked for 0 TODO comments while the steps named 2 of 5, fixed). Left: B-fix 2 min, A 27, C 14. No timer, feedback or red commit."
+      "notes": "All done (merged 2026-12-16, PR #27). Contract slip: the 202 schema landed under 422, mostly my check's fault (it only parsed the YAML) -> day 007 A-fix with a contract test. Red commits on A and C; fixed an unreachable assertion himself; issue #28 filed. No timer or feedback: pace from commits, 14.5. Levels unchanged."
+    },
+    {
+      "day": 7,
+      "date": "2026-12-16",
+      "theme": "The home page tells the truth",
+      "feature_wave": 1,
+      "challenges": [
+        {
+          "id": "A-fix",
+          "track": "backend",
+          "title": "The contract names the right schema for each POST /events answer (contract test, red first)",
+          "feature": "F1 (wave 1), J2",
+          "minutes_at_pace": 3,
+          "level": 2,
+          "status": "assigned"
+        },
+        {
+          "id": "B",
+          "track": "full stack",
+          "title": "The home page shows ingest-api's real state: an async Server Component behind a Suspense placeholder (+ drill: serviceAddress, configuration from the environment)",
+          "feature": "F2 (wave 1), J1",
+          "openspec_change": "show-real-state-on-home",
+          "minutes_at_pace": 48,
+          "level": 1,
+          "new_concepts": [
+            "configuration from the environment (twelve-factor config, with a default)",
+            "an async Server Component behind a <Suspense> placeholder"
+          ],
+          "status": "assigned",
+          "drill_status": "assigned"
+        }
+      ],
+      "interview_drill": {
+        "angle": "full stack",
+        "question": "Your page needs data from a service that sometimes takes a second, and is sometimes down. What does the user see in each case, and where does the code decide it?"
+      },
+      "review": "challenges/day-007/REVIEW.md"
     }
   ],
   "carry_over": [
-    "A: log only extra_forbidden fields + arc42 §8.1 real test names (day 004 review issues 1-2) -> day 007",
-    "B: the home page awaits fetchServiceState with INGEST_API_URL, plus the first Playwright e2e scenario -> day 007 (level 1, more examples: day 005 clarity 2)",
-    "C: first CircleCI pipeline (lint -> unit tests, JUnit + CTRF) -> after B; needs a CircleCI account",
-    "Security upgrades (mentor deps PR when registry access allows; otherwise the learner): next 16.4.6 -> 16.5.2 (8 advisories, 15 Dec 2026), undici 8.14.0 -> 8.14.1 (dev only, through jsdom), Node.js 26 -> at least 26.15.0 in the dev container"
+    "A: log only extra_forbidden fields + arc42 §8.1 real test names (day 004 review issues 1-2) -> day 008",
+    "C: tests/e2e with Playwright and playwright-bdd, first @smoke scenario on the home page (replaces challenges/day-007/check-home.sh) -> day 008",
+    "Exploratory session on the live home page (last one: 2026-12-10) -> day 008 or 009",
+    "C: first CircleCI pipeline (lint -> unit tests, JUnit + CTRF); needs a CircleCI account"
   ],
   "skills_to_reinforce": [
-    "red before green: lab save at the red step, every time",
-    "spec, test, code and docs say the same thing (README tables, arc42 test names)",
-    "assert the whole body, not only the status code",
+    "lab start and lab feedback: day 006 has neither, so its pace is a guess",
+    "contract files: check that each answer names its own schema",
+    "commit messages that match the diff (a fix isn't a 'failing test')",
+    "red before green: keep it up (good on day 006)",
     "session notes: input -> result -> question; PROOF debrief with evidence",
-    "the 10-minute rule: open a hint after 10 minutes stuck",
     "warm-up at most 15 minutes, then lab start"
   ],
   "accounts_needed": {
@@ -298,7 +335,8 @@
     "2026-12-02: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). No package network in the mentor sandbox: Day 003 and Day 004 Python tests were reviewed by reading, not run; the logging record shape and the explore.py formatter were checked with the standard library on Python 3.13.",
     "2026-12-08: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). No Python 3.15 or packages in the mentor sandbox: Day 004 Python reviewed by reading. Day 005 B answers were run on Node.js 22 with type stripping and a small Vitest stand-in (8 drill and 4 challenge tests passed; real fetch against a closed port, a silent server (gave up after 2 s) and a 200 server); tsc, Oxlint and openspec weren't available. Repaired CRLF line endings (eol=lf) and made the lab data reader tolerate a doubled union-merged block, without removing rows.",
     "2026-12-10: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). No Python 3.15, FastAPI or package registry in the mentor sandbox: Day 006 drill A and C answers were run with Pydantic 2.13 and pytest 9.1 on Python 3.13 (red and green as the guides say); challenge A's route answer wasn't run. Upgrades: no registry access, so versions were checked on the web only; Next.js 16.5 security release on 15 Dec 2026 noted in the PR.",
-    "2026-12-15: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this run's GitHub access covers only the platform repo). Drill A and guide C's red and green steps were run against the learner's code with Pydantic 2.13 and pytest 9.1 on Python 3.13; FastAPI tests, ruff, mypy and openspec weren't available. No registry access: security upgrades listed in PR #27, not applied; the GitHub advisories' affected ranges couldn't be read."
+    "2026-12-15: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this run's GitHub access covers only the platform repo). Drill A and guide C's red and green steps were run against the learner's code with Pydantic 2.13 and pytest 9.1 on Python 3.13; FastAPI tests, ruff, mypy and openspec weren't available. No registry access: security upgrades listed in PR #27, not applied; the GitHub advisories' affected ranges couldn't be read.",
+    "2026-12-16: skills in sync at dd9507b. PyPI and npm were reachable for the first time: every suite was run on Python 3.15 (beta 4, the only 3.15 build available here) and Node.js 26.15; all Day 007 steps were run red and green, check-home.sh included (with the Google fonts removed from a scratch copy, because fonts.googleapis.com is blocked here). Upgrades are in a separate Dependencies PR. Not reachable: ghcr.io, osv.dev, nodejs.org, the skills repo's open PRs."
   ],
   "learner": {
     "experience": {
@@ -312,23 +350,28 @@
       "B": 1,
       "C": 2
     },
-    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix. Day 003 review (2026-12-02): drill A partial (label words, partly my instruction), A done without hints, C-fix not saved; pace factor 6.7, plan_with 5.6; warm-up took 80 min, so it's cut to 6+6+1 items with one-line explanations. Levels unchanged (A 1, B 1, C 3). Day 004 review (2026-12-08): drill A and A done without hints (A up to level 2); C-explore and C-fix not started; no timer or feedback; pace factor 6.7, plan_with 6.2. Day 005 planned at 6.2: C-fix, the carried session, and one guided B with its drill (58 min). Day 005 review (2026-12-10): C-fix partial (my unclear instruction, finished by the mentor), C-explore done but thin, drill B and B done (clarity 2, stuck at step 2); day factor 4.5, coding factor 13.5; warm-up 60 min. C down to 2. Day 006 planned at a coding factor of 9.0: B-fix, A with drill, C (54 min)."
+    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix. Day 003 review (2026-12-02): drill A partial (label words, partly my instruction), A done without hints, C-fix not saved; pace factor 6.7, plan_with 5.6; warm-up took 80 min, so it's cut to 6+6+1 items with one-line explanations. Levels unchanged (A 1, B 1, C 3). Day 004 review (2026-12-08): drill A and A done without hints (A up to level 2); C-explore and C-fix not started; no timer or feedback; pace factor 6.7, plan_with 6.2. Day 005 planned at 6.2: C-fix, the carried session, and one guided B with its drill (58 min). Day 005 review (2026-12-10): C-fix partial (my unclear instruction, finished by the mentor), C-explore done but thin, drill B and B done (clarity 2, stuck at step 2); day factor 4.5, coding factor 13.5; warm-up 60 min. C down to 2. Day 006 planned at a coding factor of 9.0: B-fix, A with drill, C (54 min). Day 006 review (2026-12-16): all done, one contract slip; no timer or feedback, pace factor 14.5 from commits. Levels unchanged (A 2, B 1, C 2; A and C one clean challenge from level 3). Day 007 planned at a coding factor of 12: A-fix, B with drill (51 min)."
   },
   "planned_next": [
     {
-      "day": 7,
-      "track": "B",
-      "title": "Level 1: the home page shows the real state (async Server Component, INGEST_API_URL) and the first Playwright e2e scenario",
+      "day": 8,
+      "track": "C",
+      "title": "Level 2: tests/e2e with Playwright and playwright-bdd, the first @smoke scenario on the home page",
       "feature": "F2 (wave 1), J1"
     },
     {
-      "day": 7,
+      "day": 8,
       "track": "A",
       "title": "Level 2: the rejection log names only extra_forbidden fields; arc42 §8.1 real test names",
       "feature": "F1 (wave 1), J2"
     },
     {
-      "day": "8+",
+      "day": "8-9",
+      "track": "exploratory",
+      "title": "Session on the live home page (EST ch. 4), persona Maya"
+    },
+    {
+      "day": "9+",
       "track": "C",
       "title": "First CircleCI pipeline: lint -> unit tests, JUnit and CTRF artifacts"
     }
