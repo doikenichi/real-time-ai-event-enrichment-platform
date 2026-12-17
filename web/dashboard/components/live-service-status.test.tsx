@@ -34,14 +34,13 @@ describe("the live status of ingest-api", () => {
     expect(checkState.mock.calls).toEqual([["http://ingest-api:8000"]]); // asked once, there
   });
 
-  // TODO (your spec refinement first, then this test):
   test("the home page shows ingest-api as unavailable when it can't be reached", async () => {
     vi.stubEnv("INGEST_API_URL", "http://ingest-api:8000"); // set for this test only
     const checkState = finding("unavailable");
 
     render(await LiveServiceStatus({ name: "ingest-api", checkState }));
 
-    expect(screen.getByRole("status", { name: "ingest-api" }).textContent).toBe("Healthy");
+    expect(screen.getByRole("status", { name: "ingest-api" }).textContent).toBe("Unavailable");
     expect(checkState.mock.calls).toEqual([["http://ingest-api:8000"]]); // asked once, there
   });
 });
