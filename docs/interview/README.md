@@ -62,19 +62,26 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 | Fault injection (Toxiproxy) | *TBD (Phase 5)* |
 | Regression test from a review finding (a spy proves liveness never calls dependencies) | `services/ingest-api/tests/test_health.py` (day 002) |
 | Schema validation that refuses unknown and identity fields | `services/ingest-api/src/ingest_api/events.py`, `docs/contracts/schemas/camera-detection.v1.json` (day 002) |
-| An exploratory session's bug turned into an issue and a boundary-value regression test (planned) | `services/ingest-api/tests/test_events.py`, `test_a_camera_id_outside_1_to_64_characters_is_refused` (day 006) |
-| Asserting the whole response body against a response model, not only the status (planned) | `services/ingest-api/tests/test_events_api.py`, `test_each_detection_gets_its_own_event_id_back` (day 006) |
+| An exploratory session's bug turned into an issue and a boundary-value regression test | `services/ingest-api/tests/test_events.py`, `test_a_camera_id_outside_1_to_64_characters_is_refused` (day 006) |
+| Asserting the whole response body against a response model, not only the status | `services/ingest-api/tests/test_events_api.py`, `test_each_detection_gets_its_own_event_id_back` (day 006) |
 | A test that was green for the wrong reason, made red first and pinned to its reason (`timezone_aware`) | `services/ingest-api/tests/test_events.py` (day 002 review → day 003 drill A) |
 | 422 problem details that point to fields and never echo refused values | `services/ingest-api/tests/test_events_api.py`, `docs/contracts/openapi.yaml` (day 003) |
 | An allow-list tested on both sides (equivalence partitioning), after a bug the one-sided tests missed | `services/ingest-api/tests/test_events.py` (day 003 review → day 004 drill A) |
 | Logs tested as an output: refused fields named, values in no record (`caplog`) | `services/ingest-api/tests/test_events_api.py`, arc42 §8 (day 004) |
 | First exploratory session (charter, Antisocial tour, PROOF debrief) | `docs/testing/exploratory/sessions/day-004.md` (day 004, run on day 005) |
+| A contract test that catches drift between the API description and the service (planned) | `services/ingest-api/tests/test_contract.py`, `docs/contracts/openapi.yaml` (day 007) |
 | A slow or unreachable dependency simulated with an injected fake (`vi.fn`), no real timeouts in unit tests | `web/dashboard/lib/fetch-service-state.test.ts` (day 005) |
 
 ---
 
 ## Practice answers
 Write your drill answers here, newest first. The mentor reviews them in the next day's `REVIEW.md`.
+
+### Day 007 (full stack): data from a service that is sometimes slow and sometimes down: what does the user see?
+> *Your answer here.*
+
+### Day 006 (ML/AI system design): which detections deserve to wake Maya?
+> *Your answer here.*
 
 ### Day 005 (QA/SDET): test "service down" and "service slow" at every layer, without real timeouts?
 > *Your answer here.*
@@ -128,6 +135,7 @@ Write your drill answers here, newest first. The mentor reviews them in the next
 ### Full stack focus
 - A producer sends your API an event with a field your schema doesn't define, such as `face_embedding`. Reject, ignore or strip it? How do you decide, and how do you test it? *(Day 002)*
 - A teammate wants to debug refused events by logging the whole request body at `DEBUG`, "only in development". What do you say, and how do you make the safe path the easy one? *(Day 004)*
+- Your page needs data from a service that sometimes takes a second, and is sometimes down. What does the user see in each case, and where does the code decide it? *(Day 007)*
 - How would you design an idempotent API?
 - How do you choose a Kafka partition key, and what goes wrong with a bad one?
 - How do you stream live updates to a web UI (SSE vs WebSockets), and how do you test it?
