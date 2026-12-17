@@ -9,7 +9,7 @@ Reviewed on 2026-12-16 (Alberta time) from PR #27 (merged), your commits `ddc8c5
 | A | The route returns it | **done**, with one contract slip (issue 1 → Day 007 A-fix) |
 | C | Your session's bug #1 becomes an issue and a regression test | **done** |
 
-**Checked by running everything, for the first time:** the package registries were reachable today, so this ran on Python 3.15 and Node.js 26.15. `pytest` 34 passed, Vitest 22 passed, `ruff`, `mypy --strict`, `tsc` and Oxlint clean, and all 14 OpenSpec items valid.
+**Checked by running everything, for the first time:** the package registries were reachable today, so this ran on Python 3.15 (beta 4, the build available here) and Node.js 26.15. `pytest` 34 passed, Vitest 22 passed, `ruff`, `mypy --strict`, `tsc` and Oxlint clean, and all 14 OpenSpec items valid.
 
 ## Warm-up
 All recorded, thank you. One missed of 52: **q3**, why `caplog` can be empty although the code logs (the logger's level filters the record out before `caplog` sees it). The same topic came back in q13 and you had it right.
