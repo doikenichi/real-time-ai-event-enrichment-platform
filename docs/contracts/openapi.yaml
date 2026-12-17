@@ -54,12 +54,16 @@ paths:
       responses:
         "202":
           description: the detection was accepted for processing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventAccepted"
         "422":
           description: validation failed; one or more fields are missing or invalid
           content:
             application/problem+json:
               schema:
-                $ref: "#/components/schemas/EventAccepted"
+                $ref: "#/components/schemas/ValidationProblem"
 components:
   schemas:
     EventAccepted:

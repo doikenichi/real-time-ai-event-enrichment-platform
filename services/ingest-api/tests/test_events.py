@@ -94,10 +94,6 @@ def test_a_camera_id_of_1_to_64_characters_is_accepted(length: int) -> None:
     assert detection.camera_id == camera_id
 
 
-# TODO (your spec refinement first, then this test):
-#   test_a_camera_id_outside_1_to_64_characters_is_refused
-# Lengths 0 and 65, each with its own reason (error["type"]). Parametrize over PAIRS:
-# @pytest.mark.parametrize(("length", "reason"), [(..., "..."), (..., "...")])
 @pytest.mark.parametrize(
     "length, error_code", [(0, "string_too_short"), (65, "string_too_long")]
 )
