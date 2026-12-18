@@ -8,9 +8,10 @@ pnpm dev
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-`INGEST_API_URL` is the base address of ingest-api (e.g. `http://localhost:8000`).
-When it is not set, the dashboard falls back to an empty address, so the service
-will show as "Unavailable". Set it to point at a running instance:
+`INGEST_API_URL` is the base address of ingest-api (e.g.
+`http://localhost:8000`). When it is not set, the dashboard falls back to
+`http://localhost:8000`, so the service will show as "Unavailable". Set it to
+point at a running instance:
 
 ```bash
 INGEST_API_URL=http://localhost:8000 pnpm dev
