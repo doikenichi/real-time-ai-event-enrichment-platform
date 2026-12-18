@@ -80,6 +80,9 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 ## Practice answers
 Write your drill answers here, newest first. The mentor reviews them in the next day's `REVIEW.md`.
 
+### Day 009 (ML/AI system design): notice a camera that is quietly failing, before Maya does?
+> *Your answer here.*
+
 ### Day 008 (QA/SDET): 95% coverage, always green, bugs still reach production: can the tests catch bugs?
 > *Your answer here.*
 
@@ -164,4 +167,5 @@ Asked in AI engineer and senior full stack interviews. Practise it weekly, using
 - How do you evaluate an LLM feature before and after launch? (AIE ch. 3–4; DMLS ch. 9)
 - How would you cut inference cost by 5× without losing quality? (AIE ch. 9; IE)
 - Design how Watchful decides which detections deserve to wake Maya at night: suppress false alarms, keep real intruders. Which metric matters more at 02:14, precision or recall, and what is the rule-based baseline? (MLSDI framework; DMLS ch. 6 and 8) *(day 006)*
+- Design camera-health monitoring for Watchful: how do you notice a camera that is quietly failing (online, sending heartbeats, but its detections stopped making sense) before Maya does? Anomaly detection on each camera's own history, a rule baseline first, and alert fatigue as the cost of false positives. (MLSDI framework; DMLS ch. 8) *(day 009)*
 - Re-tell an MLSDI case study (for example harmful content detection, or a recommendation system) using this platform's components.
