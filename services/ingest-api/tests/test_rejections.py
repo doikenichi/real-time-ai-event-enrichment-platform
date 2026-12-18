@@ -35,7 +35,11 @@ def test_a_value_out_of_range_is_not_named() -> None:
     assert refused_field_names(errors) == []
 
 
-# TODO (drill A, step 3): test_only_the_unknown_fields_are_named
-# Three errors, in this order: face_embedding (extra_forbidden), confidence
-# (less_than_equal), vehicle_speed (extra_forbidden). Write the expected list as a
-# literal, e.g. ["a", "b"], never by calling the function (that's Day 008's lesson).
+def test_only_the_unknown_fields_are_named() -> None:
+    errors = [
+        error(error_type="extra_forbidden", field="face_embedding"),
+        error(error_type="less_than_equal", field="confidence"),
+        error(error_type="extra_forbidden", field="vehicle_speed"),
+    ]
+
+    assert refused_field_names(errors) == ["face_embedding", "vehicle_speed"]
