@@ -48,6 +48,7 @@ arc42 §8.1 in `docs/architecture/README.md`:
 - **Docs checked by a script:** `check-arc42.sh` turns "the docs name real tests" into a check. Teams do the same with link checkers and with OpenSpec's `validate`.
 
 ## Common mistakes
+- Keeping the old list next to the helper: `if field_errors and refused_field_names(exc.errors()) != []:` while still logging `field_errors`. Green for the "invalid value" test, but the log still names `confidence` when an unknown field comes with it; `test_only_the_unknown_fields_are_named` catches it. The helper *replaces* the old list. *(Added 2026-12-18, from the Day 008 review.)*
 - Putting the `assert` inside `async with` after the request: fine here, but keep asserts after the block, as in Day 006.
 - Using the filtered list for the 422 answer too: the client would no longer see `#/confidence`.
 - Forgetting the import: `NameError: name 'refused_field_names' is not defined` at the first invalid request, not at start-up.
