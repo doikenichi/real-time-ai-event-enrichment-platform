@@ -78,9 +78,11 @@ def create_app(readiness_checks: Sequence[ReadinessCheck]) -> FastAPI:
     async def validation_error_handler(
         request: Request, exc: RequestValidationError
     ) -> JSONResponse:
-        field_errors: list[str] = [str(error["loc"][-1]) for error in exc.errors()]
-        if field_errors and refused_field_names(exc.errors()) != []:
-            logger.warning("detection_rejected", extra={"refused_fields": field_errors})
+        refused_fields = refused_field_names(exc.errors())
+        if refused_fields:
+            logger.warning(
+                "detection_rejected", extra={"refused_fields": refused_fields}
+            )
         return problem(
             422,
             "Unprocessable Content",
