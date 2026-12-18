@@ -24,6 +24,7 @@ VALID_DETECTION: dict[str, Any] = {
 # A made-up face embedding. If this text ever shows up in a response, identity data leaked.
 FACE_EMBEDDING = "0.12,0.98,0.33"
 VEHICLE_SPEED = "60 km/h"
+CONFIDENCE_OUT_OF_RANGE = 1.5
 
 
 def client() -> httpx.AsyncClient:
@@ -203,3 +204,21 @@ async def test_each_detection_gets_its_own_event_id_back() -> None:
     assert response_second.status_code == 202
     assert response_second.headers["content-type"] == "application/json"
     assert response_second.json() == {"event_id": SECOND_EVENT_ID}
+
+
+# --- Day 008 · Challenge A: the rejection log names only unknown fields ---
+# Scenarios: openspec/changes/log-only-unknown-fields/specs/event-ingest/spec.md
+@pytest.mark.asyncio
+async def test_an_invalid_value_writes_no_rejection_log(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level("WARNING")  # capture WARNING and above
+    async with client() as http:
+        response = await http.post(
+            "/events",
+            json={**VALID_DETECTION, "confidence": CONFIDENCE_OUT_OF_RANGE},
+        )
+
+    assert response.status_code == 422
+    logs = rejection_logs(caplog)
+    assert logs == []
