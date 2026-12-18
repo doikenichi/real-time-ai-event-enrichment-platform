@@ -222,3 +222,31 @@ async def test_an_invalid_value_writes_no_rejection_log(
     assert response.status_code == 422
     logs = rejection_logs(caplog)
     assert logs == []
+
+
+@pytest.mark.asyncio
+async def test_only_the_unknown_fields_are_named(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level("WARNING")  # capture WARNING and above
+    async with client() as http:
+        response = await http.post(
+            "/events",
+            json={
+                **VALID_DETECTION,
+                "face_embedding": FACE_EMBEDDING,
+                "confidence": CONFIDENCE_OUT_OF_RANGE,
+                "vehicle_speed": VEHICLE_SPEED,
+            },
+        )
+
+    assert response.status_code == 422
+    logs = rejection_logs(caplog)
+    assert len(logs) == 1  # exactly one record, not one per error
+    assert logs[0].levelname == "WARNING"
+    assert vars(logs[0])["refused_fields"] == ["face_embedding", "vehicle_speed"]
+    # The privacy rule (ADR-0007): the value is in NO record, in any attribute.
+    # caplog.text only holds the formatted messages, so check every attribute.
+    for record in caplog.records:
+        assert FACE_EMBEDDING not in repr(vars(record))
+        assert VEHICLE_SPEED not in repr(vars(record))
