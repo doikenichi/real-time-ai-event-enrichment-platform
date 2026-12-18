@@ -19,7 +19,7 @@ Each new concept is introduced once with a worked example, then practised until 
 
 | Concept | Track | Introduced | Practised | Status |
 |---|---|---|---|---|
-| Red → green → refactor | A, B, C | day 001 | 6 (day 006 A and C) | practising (red commits on day 006 A and C, none on day 005) |
+| Red → green → refactor | A, B, C | day 001 | 8 (day 008 drill A and A) | practising → nearly routine (red commits first on days 006, 007 and 008; day 008: a too-clever first green, caught by the next test) |
 | Reading a failing test and its error | A, B | day 001 | 3 (day 003) | practising (no hints on day 003) |
 | Python functions and type hints | A | day 001 | 2 (day 003) | practising |
 | FastAPI routes and the app factory | A | day 001 | 2 (day 002 liveness, day 003 POST) | practising |
@@ -43,9 +43,9 @@ Each new concept is introduced once with a worked example, then practised until 
 | A POST route with a Pydantic body; `202 Accepted` | A | day 003 | 3 (day 006 A) | practising (the 202 body is now the real `event_id`) |
 | Exception handlers; problem details that never echo input | A | day 003 | 1 (day 004 A) | practising (applied without hints; clarity 3: wanted a smaller example) |
 | Test both sides of a rule (equivalence partitioning: allowed *and* refused values) | A, B | day 004 (drill A) | 6 (day 007 drill B, day 008 A) | practising (without help on days 006 and 007) |
-| pytest `caplog`: asserting what was (and wasn't) logged | A | day 004 | 1 (day 008 A, a negative log test) | practising |
-| Structured logging: module logger, fixed message, `extra` fields, no PII | A | day 004 | 0 | applied (day 004); filter to `extra_forbidden` planned for day 008 |
-| Exploratory sessions: charter, time box, tour, PROOF debrief | A, B, C | day 004 | 1 (day 005) | practising (day 005: one real bug, thin notes; the bug became issue #28 and a regression test on day 006) |
+| pytest `caplog`: asserting what was (and wasn't) logged | A | day 004 | 2 (day 008 A: a negative log test, and every record attribute checked for values) | practising (applied without help on day 008) |
+| Structured logging: module logger, fixed message, `extra` fields, no PII | A | day 004 | 1 (day 008 A, only `extra_forbidden` fields) | practising |
+| Exploratory sessions: charter, time box, tour, PROOF debrief | A, B, C | day 004 | 1 (day 005) | practising (day 005: one real bug, thin notes; the bug became issue #28 and a regression test on day 006); due day 009 (C-explore) |
 | arc42 §8 cross-cutting concepts | A | day 004 | 0 | applied (day 004); test names in it must match the real tests |
 | Test doubles passed in (dependency injection, `vi.fn` spies) in TypeScript | B | day 005 | 0 | applied with hints (day 005, stuck at step 2); due in the next B (day 007) |
 | `async`/`await`, `fetch` and `AbortSignal.timeout` | B | day 005 | 0 | applied (day 005, with `cache: "no-store"`); due in the next B (day 007) |
@@ -54,11 +54,15 @@ Each new concept is introduced once with a worked example, then practised until 
 | A response model (the route's return type is a Pydantic model) | A | day 006 | 0 | applied without help (day 006) |
 | String length constraints (`Field(min_length, max_length)`) | A | day 006 (C) | 0 | applied without help (day 006) |
 | Contract files: OpenAPI responses and schemas | A | day 003 | 2 (day 007 A-fix, with a contract test) | practising (day 007: fixed in one commit, no hints) |
-| Configuration from the environment (twelve-factor config, defaults) | B | day 007 (drill B) | 1 (day 008 B-fix) | practising (day 007: blank handled without help; the default drifted from the spec, hidden by a tautological test) |
+| Configuration from the environment (twelve-factor config, defaults) | B | day 007 (drill B) | 1 (day 008 B-fix) | practising (day 008: the default fixed, but a second env var `LOCAL_INGEST_API` kept: one setting per value, day 009 B-fix) |
 | An async Server Component | B | day 007 | 0 | new (day 007: done, clarity 1, stuck at step 3); build time vs request time (`connection()`) found by himself |
 | A `<Suspense>` placeholder (fallback, streaming) | B | day 007 (part 2) | 0 | new (day 007: done, stuck at step 4) |
-| Tautological tests; the test oracle is the spec; break the code on purpose (mutation testing by hand) | A, B | day 008 | 0 | new |
-| A list comprehension with a filter | A | day 008 (drill A) | 0 | new |
+| Tautological tests; the test oracle is the spec; break the code on purpose (mutation testing by hand) | A, B | day 008 | 0 | applied (day 008: the address written out in the test; drill A's expected lists written out) |
+| A list comprehension with a filter | A | day 008 (drill A) | 0 | applied without hints (day 008 drill A); wiring it into the handler was the hard part |
+| Wiring a helper into its caller (the helper replaces the old value) | A | day 008 (A) | 0 | needs practice (day 008: the old list kept next to the helper in the first green) |
+| Supermodel tour (judge only the surface) | C | day 009 | 0 | new |
+| Varying the environment: a dependency slow, not ready or down (fault injection by hand) | C | day 009 | 0 | new |
+| A refactor keeps the tests green (behaviour unchanged) | B | day 009 (B-fix) | 0 | review of red → green → refactor |
 
 Statuses: **new** (seen once) → **practising** → **routine** (used without hints twice). Day 001 introduced more concepts than the limit, because it bootstraps everything; the next days repeat these before adding new ones.
 

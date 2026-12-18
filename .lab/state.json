@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "current_day": 8,
-  "next_day": 9,
+  "current_day": 9,
+  "next_day": 10,
   "phase": 0,
-  "milestone": "Phase 0 — Foundations: tests that can fail (B-fix: the spec's local address; A: the rejection log names only extra_forbidden fields, arc42 §8.1 real tests); next: an exploratory session on the live home page, the first Playwright e2e scenario (C), the first CircleCI pipeline (C), CameraHeartbeat",
+  "milestone": "Phase 0 — Foundations: the home page through Maya's eyes (C: exploratory session, Supermodel tour, ingest-api ready/slow/stalled/not ready/down; B-fix: one address setting, README); next: the first Playwright e2e scenario from the session's bugs (C), CameraHeartbeat (A), the first CircleCI pipeline (C)",
   "timezone": "America/Edmonton",
-  "last_reviewed_commit": "9e7fe22a489da763ab9aca9c865bb89e2cdfdea1",
+  "last_reviewed_commit": "ce71efac7ecaa68b4d8c98f0e968f764919c37d3",
   "days": [
     {
       "day": 1,
@@ -323,7 +323,7 @@
           "new_concepts": [
             "tautological test / test oracle"
           ],
-          "status": "assigned"
+          "status": "done"
         },
         {
           "id": "A",
@@ -337,31 +337,68 @@
             "a list comprehension with a filter",
             "expected values written out; break the code on purpose (mutation testing by hand)"
           ],
-          "status": "assigned",
-          "drill_status": "assigned"
+          "status": "done",
+          "drill_status": "done"
         }
       ],
       "interview_drill": {
         "angle": "QA/SDET",
         "question": "A team's suite has 95% line coverage and is always green, but bugs still reach production. How do you find out whether the tests can actually catch bugs?"
       },
-      "review": "challenges/day-008/REVIEW.md"
+      "review": "challenges/day-008/REVIEW.md",
+      "notes": "All done (merged 2026-12-18, PR #31), red commits first. B-fix left a second env var LOCAL_INGEST_API and a README sentence saying the default shows Unavailable -> day 009 B-fix. A: the first green kept the old list next to the helper, caught by the next test; arc42 step done by an AI helper. No timer; reported 120 for A plus 17 commit minutes for B-fix; pace 34.2 (expert minutes re-estimated); plan_with 25.6; warm-up 60 min. Levels unchanged."
+    },
+    {
+      "day": 9,
+      "date": "2026-12-18",
+      "theme": "The home page, through Maya's eyes",
+      "feature_wave": 1,
+      "challenges": [
+        {
+          "id": "C-explore",
+          "track": "cloud-devops-ai",
+          "title": "Exploratory session on the live home page: Supermodel tour, persona Maya, ingest-api ready/slow/stalled/not ready/down (challenges/day-009/stack.sh)",
+          "feature": "F2 (wave 1), J1",
+          "minutes_at_pace": 20,
+          "level": 2,
+          "new_concepts": [
+            "Supermodel tour",
+            "varying the environment (a dependency slow, not ready or down)"
+          ],
+          "status": "assigned"
+        },
+        {
+          "id": "B-fix",
+          "track": "full stack",
+          "title": "One setting for ingest-api's address (no LOCAL_INGEST_API), README says when Unavailable shows",
+          "feature": "F2 (wave 1), J1",
+          "minutes_at_pace": 8,
+          "level": 1,
+          "new_concepts": [],
+          "status": "assigned"
+        }
+      ],
+      "interview_drill": {
+        "angle": "ML/AI system design",
+        "question": "Design camera-health monitoring for Watchful: how do you notice a camera that is quietly failing (online, sending heartbeats, but its detections stopped making sense) before Maya does?"
+      },
+      "review": "challenges/day-009/REVIEW.md"
     }
   ],
   "carry_over": [
-    "Exploratory session on the live home page, persona Maya, 20 min (last one: 2026-12-10) -> day 009",
-    "C: tests/e2e with Playwright and playwright-bdd, first @smoke scenario on the home page (replaces check-home.sh), in 30-minute parts -> day 010 or later",
+    "C: tests/e2e with Playwright and playwright-bdd, first @smoke scenario on the home page (replaces check-home.sh), seeded from the day 009 session bugs, in 30-minute parts -> day 010",
+    "A: CameraHeartbeat event v1 (F1/F3), level 2, with a guided wiring step",
     "C: first CircleCI pipeline (lint -> unit tests, JUnit + CTRF); needs a CircleCI account",
-    "Archive show-real-state-on-home and log-only-unknown-fields after day 008 merges"
+    "A housekeeping: tests/test_contract.py needs types-PyYAML for mypy --strict on the tests (mentor)"
   ],
   "skills_to_reinforce": [
-    "lab start: days 006 and 007 have no timer, so their split is a guess",
-    "where does each expected value come from? the spec, never the code under test",
-    "see every new test red once (break the code on purpose if it's green at once)",
-    "negative tests: prove the code ran, then assert nothing happened",
-    "async Server Component and <Suspense>: new, practise in small steps",
-    "warm-up at most 15 minutes (day 007: 30), then lab start",
-    "stop and write feedback: on the PR when a step passes 15 minutes"
+    "lab start: days 006, 007 and 008 have no timer, so their split is a guess",
+    "a new helper replaces the old value in the caller; delete the line it makes unnecessary",
+    "after changing a value, re-read the whole paragraph of docs around it (third README drift)",
+    "one setting per value (no second env var for the same address)",
+    "see every new test red once (break the code on purpose if it is green at once)",
+    "warm-up at most 15 minutes (days 007: 30, 008: 60), then lab start",
+    "write the docs step yourself; ask an AI helper to explain or review, and say in lab feedback what it did"
   ],
   "accounts_needed": {
     "circleci": "needed soon in Phase 0 (sign in with GitHub, enable this repo)",
@@ -380,7 +417,8 @@
     "2026-12-10: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this scheduled run's GitHub access covers only the platform repo). No Python 3.15, FastAPI or package registry in the mentor sandbox: Day 006 drill A and C answers were run with Pydantic 2.13 and pytest 9.1 on Python 3.13 (red and green as the guides say); challenge A's route answer wasn't run. Upgrades: no registry access, so versions were checked on the web only; Next.js 16.5 security release on 15 Dec 2026 noted in the PR.",
     "2026-12-15: skills in sync at dd9507b. The skills repo's open PRs couldn't be listed (this run's GitHub access covers only the platform repo). Drill A and guide C's red and green steps were run against the learner's code with Pydantic 2.13 and pytest 9.1 on Python 3.13; FastAPI tests, ruff, mypy and openspec weren't available. No registry access: security upgrades listed in PR #27, not applied; the GitHub advisories' affected ranges couldn't be read.",
     "2026-12-16: skills in sync at dd9507b. PyPI and npm were reachable for the first time: every suite was run on Python 3.15 (beta 4, the only 3.15 build available here) and Node.js 26.15; all Day 007 steps were run red and green, check-home.sh included (with the Google fonts removed from a scratch copy, because fonts.googleapis.com is blocked here). Upgrades are in a separate Dependencies PR. Not reachable: ghcr.io, osv.dev, nodejs.org, the skills repo's open PRs.",
-    "2026-12-17: skills in sync at dd9507b. Node.js 26 couldn't be downloaded (nodejs.org blocked, and the npm-binary route was refused by the run's safety checks), so the dashboard ran on Node.js 22.23; Python 3.15 beta 4. All Day 008 steps run red and green in a scratch copy; check-home.sh run with and without connection(). Upgrades: Dependencies PR for @types/react 19.3.4, oxlint 1.98.0, oxfmt 0.83.0; Next 16.5.3, TypeScript 7.1.2, oxlint-tsgolint 7.1.2000, fastapi 0.168.3, mypy 2.5.0, ruff 0.17.8 and opentelemetry-api 1.46.2 are inside the 3-day cooldown and not security fixes. osv.dev unreachable for uv audit; pnpm audit clean."
+    "2026-12-17: skills in sync at dd9507b. Node.js 26 couldn't be downloaded (nodejs.org blocked, and the npm-binary route was refused by the run's safety checks), so the dashboard ran on Node.js 22.23; Python 3.15 beta 4. All Day 008 steps run red and green in a scratch copy; check-home.sh run with and without connection(). Upgrades: Dependencies PR for @types/react 19.3.4, oxlint 1.98.0, oxfmt 0.83.0; Next 16.5.3, TypeScript 7.1.2, oxlint-tsgolint 7.1.2000, fastapi 0.168.3, mypy 2.5.0, ruff 0.17.8 and opentelemetry-api 1.46.2 are inside the 3-day cooldown and not security fixes. osv.dev unreachable for uv audit; pnpm audit clean.",
+    "2026-12-18: skills in sync at dd9507b. Python 3.15.0b4 and Node.js 22.23 (Node 26 not downloadable here). All Day 008 checks run: pytest 41, vitest 28, ruff, mypy src, check-arc42, openspec validate. challenges/day-009/stack.sh run in every mode against next dev (page: Unknown then Healthy/Unavailable). next dev (16.5) re-adds an agent-upgrade block to web/dashboard/AGENTS.md; committed so the learner's tree stays clean."
   ],
   "learner": {
     "experience": {
@@ -394,24 +432,24 @@
       "B": 1,
       "C": 2
     },
-    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix. Day 003 review (2026-12-02): drill A partial (label words, partly my instruction), A done without hints, C-fix not saved; pace factor 6.7, plan_with 5.6; warm-up took 80 min, so it's cut to 6+6+1 items with one-line explanations. Levels unchanged (A 1, B 1, C 3). Day 004 review (2026-12-08): drill A and A done without hints (A up to level 2); C-explore and C-fix not started; no timer or feedback; pace factor 6.7, plan_with 6.2. Day 005 planned at 6.2: C-fix, the carried session, and one guided B with its drill (58 min). Day 005 review (2026-12-10): C-fix partial (my unclear instruction, finished by the mentor), C-explore done but thin, drill B and B done (clarity 2, stuck at step 2); day factor 4.5, coding factor 13.5; warm-up 60 min. C down to 2. Day 006 planned at a coding factor of 9.0: B-fix, A with drill, C (54 min). Day 006 review (2026-12-16): all done, one contract slip; no timer or feedback, pace factor 14.5 from commits. Levels unchanged (A 2, B 1, C 2; A and C one clean challenge from level 3). Day 007 planned at a coding factor of 12: A-fix, B with drill (51 min). 2026-12-17: the learner set the daily target to 30 minutes at their pace, drills included (it was 60). Day 007 review (2026-12-17): all done plus Day 008's part in one sitting, 120 min, difficulty 5, clarity 1; pace 28.2, plan_with 15.7; found the build-time freeze himself (connection()). Levels unchanged (A 2, B 1, C 2). Day 008 planned at 16: B-fix, drill A and A (28 min).",
+    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix. Day 003 review (2026-12-02): drill A partial (label words, partly my instruction), A done without hints, C-fix not saved; pace factor 6.7, plan_with 5.6; warm-up took 80 min, so it's cut to 6+6+1 items with one-line explanations. Levels unchanged (A 1, B 1, C 3). Day 004 review (2026-12-08): drill A and A done without hints (A up to level 2); C-explore and C-fix not started; no timer or feedback; pace factor 6.7, plan_with 6.2. Day 005 planned at 6.2: C-fix, the carried session, and one guided B with its drill (58 min). Day 005 review (2026-12-10): C-fix partial (my unclear instruction, finished by the mentor), C-explore done but thin, drill B and B done (clarity 2, stuck at step 2); day factor 4.5, coding factor 13.5; warm-up 60 min. C down to 2. Day 006 planned at a coding factor of 9.0: B-fix, A with drill, C (54 min). Day 006 review (2026-12-16): all done, one contract slip; no timer or feedback, pace factor 14.5 from commits. Levels unchanged (A 2, B 1, C 2; A and C one clean challenge from level 3). Day 007 planned at a coding factor of 12: A-fix, B with drill (51 min). 2026-12-17: the learner set the daily target to 30 minutes at their pace, drills included (it was 60). Day 007 review (2026-12-17): all done plus Day 008's part in one sitting, 120 min, difficulty 5, clarity 1; pace 28.2, plan_with 15.7; found the build-time freeze himself (connection()). Levels unchanged (A 2, B 1, C 2). Day 008 planned at 16: B-fix, drill A and A (28 min). Day 008 review (2026-12-18): all done, red commits first; B-fix left a second env var and a README sentence; A's first green kept the old list (caught by the next test); arc42 by an AI helper; 137 min for a 28-min plan, warm-up 60; pace 34.2 (expert minutes re-estimated), plan_with 25.6. Levels unchanged (A 2, B 1, C 2). Day 009 planned: a 20-min time-boxed session plus an 8-min B-fix.",
     "target_minutes_per_day": 30
   },
   "planned_next": [
     {
-      "day": 9,
-      "track": "exploratory",
-      "title": "Session on the live home page (EST ch. 4), persona Maya, 20 min"
-    },
-    {
-      "day": "10+",
+      "day": 10,
       "track": "C",
-      "title": "tests/e2e with Playwright and playwright-bdd, in 30-minute parts; then the first CircleCI pipeline"
+      "title": "tests/e2e with Playwright and playwright-bdd: the first @smoke scenario on the home page, from a day 009 bug, in 30-minute parts"
     },
     {
       "day": "10+",
       "track": "A",
-      "title": "CameraHeartbeat event v1 (F1/F3), level 2-3"
+      "title": "CameraHeartbeat event v1 (F1/F3), level 2"
+    },
+    {
+      "day": "11+",
+      "track": "C",
+      "title": "the first CircleCI pipeline (needs a CircleCI account)"
     }
   ]
 }
