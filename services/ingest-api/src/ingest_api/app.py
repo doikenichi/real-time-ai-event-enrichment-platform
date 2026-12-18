@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from ingest_api.events import CameraDetection, EventAccepted
+from ingest_api.rejections import refused_field_names
 
 logger = logging.getLogger(__name__)
 
@@ -78,7 +79,7 @@ def create_app(readiness_checks: Sequence[ReadinessCheck]) -> FastAPI:
         request: Request, exc: RequestValidationError
     ) -> JSONResponse:
         field_errors: list[str] = [str(error["loc"][-1]) for error in exc.errors()]
-        if field_errors:
+        if field_errors and refused_field_names(exc.errors()) != []:
             logger.warning("detection_rejected", extra={"refused_fields": field_errors})
         return problem(
             422,
