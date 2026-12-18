@@ -48,3 +48,8 @@ day,challenge,recorded_at,prs,status,expert_minutes,planned_pace_factor,planned_
 8,B-fix,2026-12-17T23:54:03Z,,,0.5,16.0,8,,,,,,planned only; the address test names the spec's value
 8,drill-A,2026-12-17T23:54:03Z,,,0.5,16.0,8,,,,,,planned only
 8,A,2026-12-17T23:54:03Z,,,0.75,16.0,12,,,,,,planned only
+8,B-fix,2026-12-18T23:44:21Z,31,done,1,16.0,8,,17,17,commits,17.0,expert re-estimated 0.5->1; 03:55-04:12 UTC; no feedback row; README still says Unavailable for the local default; LOCAL_INGEST_API still reads a second env var
+8,drill-A,2026-12-18T23:44:21Z,31,done,1,16.0,8,35,20,35,reported,35.0,"expert re-estimated 0.5->1; share of the 120 reported for A, split by commit minutes; red commit; listcomp with a filter"
+8,A,2026-12-18T23:44:21Z,31,done,2,16.0,12,85,48,85,reported,42.5,"expert re-estimated 0.75->2; difficulty 3, clarity 2; stuck wiring the helper into the handler; arc42 step done by an AI helper; red commit"
+9,C-explore,2026-12-18T23:48:17Z,,,20,25.6,20,,,,,,"planned only; time-boxed session, planned at its box"
+9,B-fix,2026-12-18T23:48:17Z,,,0.3,25.6,8,,,,,,planned only; refactor plus README sentence
