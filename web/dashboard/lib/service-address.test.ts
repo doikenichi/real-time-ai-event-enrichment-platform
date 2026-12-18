@@ -8,7 +8,9 @@
  */
 import { describe, expect, test } from "vitest";
 
-import { LOCAL_INGEST_API, serviceAddress } from "./service-address";
+import { serviceAddress } from "./service-address";
+
+const DEV_CONTAINER_ADDRESS: string = "http://localhost:8000";
 
 describe("ingest-api's address", () => {
   test("a configured address is used", () => {
@@ -16,12 +18,12 @@ describe("ingest-api's address", () => {
   });
 
   test("with no configured address, the local one is used", () => {
-    expect(serviceAddress(undefined)).toBe(LOCAL_INGEST_API);
+    expect(serviceAddress(undefined)).toBe(DEV_CONTAINER_ADDRESS);
   });
 
   // TODO (drill B, step 3): "a blank configured address counts as not configured".
   // Two values: an empty text, and a text with only spaces. Use test.each, like Day 005.
-  test.each(["", " "])("a blank configured address counts as not configured", (blank) => {
-    expect(serviceAddress(blank)).toBe(LOCAL_INGEST_API);
+  test.each(["   ", ""])("a blank  (%j) configured address counts as not configured", (blank) => {
+    expect(serviceAddress(blank)).toBe(DEV_CONTAINER_ADDRESS);
   });
 });
