@@ -73,8 +73,8 @@ C4Container
 ### 8.1 Logging without personal data
 **Rule:** log the *names* of refused fields, never their values.
 **Why:** ADR-0007 (privacy by design); logs are copied to places nobody reviews — dashboards, CI output, alert channels — so a value that looked harmless in the ingest service leaks into every downstream consumer.
-**Where it is enforced:** the validation handler in [services/ingest-api/src/ingest_api/app.py](../../services/ingest-api/src/ingest_api/app.py) collects the field names from the rejected payload and passes only those names to the logger.
-**Tests:** `test_refused_fields_are_logged_by_name` and `test_refused_field_values_are_not_logged` in `services/ingest-api/tests/`.
+**Where it is enforced:** the validation handler in [services/ingest-api/src/ingest_api/app.py](../../services/ingest-api/src/ingest_api/app.py) asks `refused_field_names` ([rejections.py](../../services/ingest-api/src/ingest_api/rejections.py)) for the unknown fields: it keeps only the errors of type `extra_forbidden`, and reads each field's name from `loc`, never its `input`. The handler logs those names in one warning, and writes no warning when no field is unknown (an invalid value of a known field is not a refused field).
+**Tests:** in `services/ingest-api/tests/test_events_api.py`: `test_an_identity_attribute_is_logged_without_its_value`, `test_two_unknown_fields_are_named_in_one_log_record`, `test_an_invalid_value_writes_no_rejection_log` and `test_only_the_unknown_fields_are_named` (the handler, with an unknown field and an invalid value together); in `services/ingest-api/tests/test_rejections.py`: `test_only_the_unknown_fields_are_named` (the drill's mixed test of `refused_field_names` on its own).
 
 *TBD:* observability, error handling and retries, security, testing strategy.
 
