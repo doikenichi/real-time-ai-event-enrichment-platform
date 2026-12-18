@@ -12,3 +12,5 @@ day,recorded_at,challenge,status,minutes,minutes_note,difficulty,clarity,hints_o
 5,2026-12-10T04:59:54Z,day,,,,,,,,,low,60,
 7,2026-12-17T06:03:26Z,C,done,120,a lot,5,1,50,steps 3 and 4,the hints did not help,,,
 7,2026-12-17T06:03:26Z,day,,,,,,,,,low,30,
+8,2026-12-18T05:11:02Z,A,done,120,120,3,2,2,"You got stuck connecting the pieces: your function worked alone, but the handler first passed it plain field names instead of the full errors, then kept logging every field; your names were also off (`refused_fields` for unfiltered input), and the arc42 docs step I did for you.",unclear,,,
+8,2026-12-18T05:11:02Z,day,,,,,,,,,low,60,
