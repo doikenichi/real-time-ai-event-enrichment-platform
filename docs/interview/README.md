@@ -81,7 +81,23 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 Write your drill answers here, newest first. The mentor reviews them in the next day's `REVIEW.md`.
 
 ### Day 009 (ML/AI system design): notice a camera that is quietly failing, before Maya does?
-> *Your answer here.*
+> A heartbeat only proves the camera is on, not that it sees anything useful, so I watch the detections themselves.
+> - **Requirements:** catch quiet failures (lens covered, camera moved, spider web, night mode stuck) within a few hours. These alerts go into a morning summary, not a night-time push, so Maya can tolerate some false alarms.
+> - **Framing:** unsupervised anomaly detection on each camera's own history. There are no labelled "broken camera" examples, and every camera has a different normal.
+> - **Feature:** detection rate per hour, compared with the same hour and weekday over the last 4 weeks (daily and weekly seasonality). Later: average confidence and frame brightness.
+> - **Baseline model:** a z-score per camera. Flag if |z| > 3 for 3 windows in a row, in both directions: a drop (covered lens) or a spike (a web moving in the wind). At night, use wider windows because the counts are small.
+> - **Better model, only if needed:** an isolation forest over several features together, if evaluation shows the z-score misses failures that only appear in combinations.
+> - **Evaluation:** recall and time to detect come first, because a missed camera fails silently. Offline: replay past incidents and staged failures. Online: Maya's confirm/dismiss clicks measure precision, and failures she reports herself are the misses.
+> - **Monitoring:** the 4-week baseline rolls forward, so seasonal changes such as darker winter evenings don't trigger alerts.
+>
+> Same lesson as today's session: "the service says ready" isn't "the service is working".
+
+**What I got wrong first (worked out with the mentor, 2026-12-22):**
+- I said "classification ML". Classification is supervised and needs labelled examples of broken cameras, which we don't have. The right term is **unsupervised anomaly detection**.
+- I jumped straight to the model. The MLSDI framework starts with requirements and a **simple baseline rule**, and adds ML only if the numbers justify it.
+- I compared only the same hour of day. The **same weekday** matters too (Saturday isn't Tuesday).
+- I thought evaluation meant a "p-score". The p-value is a statistics idea that sits inside the detector. Evaluation uses **precision, recall and time to detect**.
+- I picked recall correctly, but the reason matters: the metric follows **the cost of each mistake**. Here a false alarm is cheap (a summary line), and a miss is expensive. For night-time intruder alerts (day 006) it's the other way round, so precision wins there.
 
 ### Day 008 (QA/SDET): 95% coverage, always green, bugs still reach production: can the tests catch bugs?
 > *Your answer here.*
