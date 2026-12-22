@@ -14,3 +14,5 @@ day,recorded_at,challenge,status,minutes,minutes_note,difficulty,clarity,hints_o
 7,2026-12-17T06:03:26Z,day,,,,,,,,,low,30,
 8,2026-12-18T05:11:02Z,A,done,120,120,3,2,2,"You got stuck connecting the pieces: your function worked alone, but the handler first passed it plain field names instead of the full errors, then kept logging every field; your names were also off (`refused_fields` for unfiltered input), and the arc42 docs step I did for you.",unclear,,,
 8,2026-12-18T05:11:02Z,day,,,,,,,,,low,60,
+9,2026-12-22T05:11:31Z,C,done,60,a lot. low energy,2,1,0,the reading part. too lenghty and hard to follow. make simpler and to the point texts. i could not understand the concept for testing today,,,,
+9,2026-12-22T05:11:31Z,day,,,,,,,,,low,0,
