@@ -10,11 +10,13 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 `INGEST_API_URL` is the base address of ingest-api (e.g.
 `http://localhost:8000`). When it is not set, the dashboard falls back to
-`http://localhost:8000`, so the service will show as "Unavailable". Set it to
-point at a running instance:
+`http://localhost:8000`, where a local ingest-api runs in the dev container
+(`bash challenges/day-009/stack.sh api` starts it there). The service shows as
+"Unavailable" only when nothing answers at that address, for example when
+ingest-api isn't running. To use an instance somewhere else, set it:
 
 ```bash
-INGEST_API_URL=http://localhost:8000 pnpm dev
+INGEST_API_URL=http://ingest-api:8000 pnpm dev
 ```
 
 ## Test
