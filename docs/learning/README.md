@@ -45,7 +45,7 @@ Each new concept is introduced once with a worked example, then practised until 
 | Test both sides of a rule (equivalence partitioning: allowed *and* refused values) | A, B | day 004 (drill A) | 6 (day 007 drill B, day 008 A) | practising (without help on days 006 and 007) |
 | pytest `caplog`: asserting what was (and wasn't) logged | A | day 004 | 2 (day 008 A: a negative log test, and every record attribute checked for values) | practising (applied without help on day 008) |
 | Structured logging: module logger, fixed message, `extra` fields, no PII | A | day 004 | 1 (day 008 A, only `extra_forbidden` fields) | practising |
-| Exploratory sessions: charter, time box, tour, PROOF debrief | A, B, C | day 004 | 1 (day 005) | practising (day 005: one real bug, thin notes; the bug became issue #28 and a regression test on day 006); due day 009 (C-explore) |
+| Exploratory sessions: charter, time box, tour, PROOF debrief | A, B, C | day 004 | 2 (day 009) | practising (day 009: 5 notes, full PROOF, bug → issue #34 → scenario name; add times to notes) |
 | arc42 §8 cross-cutting concepts | A | day 004 | 0 | applied (day 004); test names in it must match the real tests |
 | Test doubles passed in (dependency injection, `vi.fn` spies) in TypeScript | B | day 005 | 0 | applied with hints (day 005, stuck at step 2); due in the next B (day 007) |
 | `async`/`await`, `fetch` and `AbortSignal.timeout` | B | day 005 | 0 | applied (day 005, with `cache: "no-store"`); due in the next B (day 007) |
@@ -54,15 +54,17 @@ Each new concept is introduced once with a worked example, then practised until 
 | A response model (the route's return type is a Pydantic model) | A | day 006 | 0 | applied without help (day 006) |
 | String length constraints (`Field(min_length, max_length)`) | A | day 006 (C) | 0 | applied without help (day 006) |
 | Contract files: OpenAPI responses and schemas | A | day 003 | 2 (day 007 A-fix, with a contract test) | practising (day 007: fixed in one commit, no hints) |
-| Configuration from the environment (twelve-factor config, defaults) | B | day 007 (drill B) | 1 (day 008 B-fix) | practising (day 008: the default fixed, but a second env var `LOCAL_INGEST_API` kept: one setting per value, day 009 B-fix) |
+| Configuration from the environment (twelve-factor config, defaults) | B | day 007 (drill B) | 2 (day 009 B-fix) | practising (day 009: one setting per value, after reading the day 008 answer sheet) |
 | An async Server Component | B | day 007 | 0 | new (day 007: done, clarity 1, stuck at step 3); build time vs request time (`connection()`) found by himself |
 | A `<Suspense>` placeholder (fallback, streaming) | B | day 007 (part 2) | 0 | new (day 007: done, stuck at step 4) |
 | Tautological tests; the test oracle is the spec; break the code on purpose (mutation testing by hand) | A, B | day 008 | 0 | applied (day 008: the address written out in the test; drill A's expected lists written out) |
 | A list comprehension with a filter | A | day 008 (drill A) | 0 | applied without hints (day 008 drill A); wiring it into the handler was the hard part |
 | Wiring a helper into its caller (the helper replaces the old value) | A | day 008 (A) | 0 | needs practice (day 008: the old list kept next to the helper in the first green) |
-| Supermodel tour (judge only the surface) | C | day 009 | 0 | new |
-| Varying the environment: a dependency slow, not ready or down (fault injection by hand) | C | day 009 | 0 | new |
-| A refactor keeps the tests green (behaviour unchanged) | B | day 009 (B-fix) | 0 | review of red → green → refactor |
+| Supermodel tour (judge only the surface) | C | day 009 | 0 | applied (day 009, clarity 1: the guide was too long) |
+| Varying the environment: a dependency slow, not ready or down (fault injection by hand) | C | day 009 | 0 | needs practice (day 009: read a dependency's 503 as a dashboard timeout; explained in the review) |
+| A refactor keeps the tests green (behaviour unchanged) | B | day 009 (B-fix) | 0 | applied (day 009: 28 green before and after) |
+| Gherkin feature file and step definitions (BDD, playwright-bdd) | C | day 010 | 0 | new |
+| Web-first assertion (auto-retrying `toHaveText`, no sleeps) | C | day 010 | 0 | new |
 
 Statuses: **new** (seen once) → **practising** → **routine** (used without hints twice). Day 001 introduced more concepts than the limit, because it bootstraps everything; the next days repeat these before adding new ones.
 
