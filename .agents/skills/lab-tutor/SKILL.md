@@ -46,7 +46,7 @@ Read only what you need:
 - `docs/learning/README.md` → the concept ladder (what is new, practising or routine).
 - `docs/READING.md` → which book chapter goes with each concept.
 - `docs/reading-notes/*.md` → the learner's own notes (use their words when you link a book).
-- `docs/books/` (git-ignored, only on the learner's computer) → their own copies, when present. Read only the section you need.
+- The learner's own books (see "Reading the learner's books"): read the section for today's "Book reference" before part 3.
 - `docs/interview/README.md` → the question bank, Q1's target answer, the "Evidence from this platform" table, and the learner's practice answers.
 
 Don't summarise what you read. Start teaching.
@@ -73,10 +73,34 @@ Use this loop for each new concept of the day, in the README's order:
 If the learner is stuck after two tries, give a smaller example and ask an easier question. Never answer your own question for them.
 
 ### 3. Link the book (2–3 turns)
-- Name the book, the chapter number and the section from `docs/READING.md` (for example: NodeDP 4th ed., ch. 10, the end-to-end part).
-- Say in two lines, in your own words, what that section says about the concept. If the learner has a note in `docs/reading-notes/`, start from their words.
+- Name the book, the chapter number and the section from `docs/READING.md` (for example: NodeDP 4th ed., ch. 10, the end-to-end part), plus the page in their copy ("p. 412 in your copy"), so they can open it.
+- Say in two lines, in your own words, what that section says about the concept, from **their copy** (next section). If the learner has a note in `docs/reading-notes/`, start from their words.
 - Ask one reflection question that connects the book to today's product work ("the chapter says to keep e2e tests few: which Watchful journey deserves one, and why?").
 - When the book and current practice disagree (old APIs, 2009 desktop examples), say so, and follow the current official docs.
+
+## Reading the learner's books
+
+The learner owns copies of the eleven books in `docs/READING.md`. They live only on the learner's computer, git-ignored, and they are the best source for the book link. Read them whenever a part of the class touches a book. Use "general knowledge" only when the book isn't there.
+
+**Where they are**
+- `$LAB_BOOKS_DIR` if it's set, otherwise `docs/books/` in the repo. Each book has its own folder named after its title (for example `docs/books/AI Engineering/`). A folder holds the `.pdf` and, often, an `.html` made from it by `docs/books/pdf_to_html.py`.
+- If the learner's private `book-library` skill is present (`.claude/skills/book-library/`), load it first and follow it: it describes their library.
+- List the library once per class: Glob `**/*.{html,pdf}` under the books folder. Match `docs/READING.md`'s short names (DDIA, AIE, DMLS, MLSDI, IE, LI, DOET, EST, NodeDP, FP, APP) to the folder titles.
+
+**How to read only what you need** (never a whole book)
+1. **Find the chapter.**
+   - **HTML (preferred):** the file starts with a "Contents" list of links like `<a href="#page-412">10 Testing…</a>`. Grep for the chapter title, or for a key term, to get its page number, then Grep for `id="page-412"` to find where that page starts, and Read from there. Use `offset` and `limit`, about 150 lines at a time.
+   - **PDF:** Read the first pages (`pages: "1-12"`) to find the table of contents, then Read only the chapter's pages, 20 pages at most per call. Remember that the printed page number is often not the PDF's page number, so check one page first.
+2. **Read the section the README names**, plus a page around it for context. Stop there.
+3. **Check the map.** If the chapter number or title in `docs/READING.md` doesn't match the learner's edition, tell them, and put it in the feedback's `unclear` field so the mentor fixes the map.
+4. **No text layer?** Scanned pages come back empty. Say so, and use the chapter title and the learner's notes instead.
+
+**Missing book:** say which one isn't in the library, and that `scripts/books-sync pull` copies it from their private storage (`docs/how-to/develop-on-any-machine.md`). Then teach from general knowledge, labelled "from general knowledge: check against your copy". The free online editions also work: Inference Engineering (baseten.co) and Architecture Patterns with Python (cosmicpython.com).
+
+**Copyright (always)**
+- Read to teach, then speak in your own words. At most one quote under 15 words per book per class.
+- Never copy book text into a file, a commit, a reading note, a warm-up item, a PR comment or a feedback row. Reading notes are the learner's own words.
+- Never send book files anywhere, and never commit them: `docs/books/*.pdf` and `*.html` must stay git-ignored. If `git status` ever shows one, stop and tell the learner.
 
 ### 4. Practise the drill together (most of the class)
 The learner drives and you navigate, like pair programming in class.
