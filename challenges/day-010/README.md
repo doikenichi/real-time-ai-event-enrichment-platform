@@ -7,6 +7,7 @@ Phase 0 · total ≈ 25 min at your pace · one track (C), in two small parts
 >
 > **Loop:** warm-up (15 min at most) → `lab pull` → `lab start 010` → drill C → C → `lab finish` → **`lab feedback`**.
 > Stuck 10 minutes? Open the next hint. 15 minutes? Write `feedback: step N` on the PR.
+> **Want a class instead of reading?** In Claude Code, inside the repo, run `/lab-tutor drill c`. The tutor explains each idea, links it to the book, and practises the drill with you (you type).
 
 | | What | Level | At your pace |
 |---|---|---|---|

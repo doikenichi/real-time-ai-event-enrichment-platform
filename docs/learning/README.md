@@ -155,4 +155,5 @@ Day 001's A took at least 2.5 hours against a 50-minute guided estimate. Most fi
 ## When you're stuck
 - Open hints one at a time.
 - Ask Claude or Codex to explain a step without giving the code ("explain step 4, don't give me the code"). `AGENTS.md` tells them to coach, not solve.
+- Or have a class: in Claude Code inside the repo, run `/lab-tutor` (today's concepts, the book link and the drill), `/lab-tutor drill c`, `/lab-tutor concept <name>`, `/lab-tutor book <book> <chapter>` or `/lab-tutor review`. The tutor asks one question at a time and you type the code.
 - It's fine for a day to take two sessions. Unfinished work carries over to the next day.
