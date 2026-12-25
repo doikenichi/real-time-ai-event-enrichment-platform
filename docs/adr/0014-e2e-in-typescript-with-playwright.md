@@ -29,3 +29,8 @@ pytest and Vitest stay for unit, contract and integration tests inside each serv
 - The first e2e suite can start now against `ingest-api` (probes and `POST /events`) through the `request` fixture, before any UI or Kafka exists.
 - Python-only learners would need TypeScript to write e2e tests; here that is the point.
 - The `bdd-acceptance-testing` skill still mentions pytest-bdd as an option; this ADR decides which one this repo uses.
+
+## Update 2026-12-22 (day 010): the first suite
+- `tests/e2e` pins `@playwright/test` 1.66.1 and `playwright-bdd` 10.0.0 (exact versions, both past the 3-day cooldown), checked with a real run: `bddgen` reports missing steps as the red, a web-first `toHaveText` waits through the "Unknown" placeholder.
+- The run starts its own dashboard with Playwright's `webServer` on port 3100, with `INGEST_API_URL` pointing where nothing listens (`support/stack.ts`). It uses `next dev` for now: fast, and it works without network access (a production build fetches Google Fonts). Next.js recommends the production build; the CircleCI pipeline will run that.
+- Next.js 16 allows one `next dev` per folder, so a run fails while `stack.sh web` is running; the guide and `tests/e2e/README.md` say so.
