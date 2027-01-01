@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "current_day": 9,
-  "next_day": 10,
+  "current_day": 10,
+  "next_day": 11,
   "phase": 0,
-  "milestone": "Phase 0 — Foundations: the home page through Maya's eyes (C: exploratory session, Supermodel tour, ingest-api ready/slow/stalled/not ready/down; B-fix: one address setting, README); next: the first Playwright e2e scenario from the session's bugs (C), CameraHeartbeat (A), the first CircleCI pipeline (C)",
+  "milestone": "Phase 0 — Foundations: the first Playwright e2e @smoke scenario on the home page (tests/e2e set up by the mentor; learner writes the feature and the Then steps); next: the healthy scenario (suite starts ingest-api), CameraHeartbeat (A), the first CircleCI pipeline (C)",
   "timezone": "America/Edmonton",
-  "last_reviewed_commit": "ce71efac7ecaa68b4d8c98f0e968f764919c37d3",
+  "last_reviewed_commit": "ed01750ee9c18ef9269b7e97b8cf34879149fce3",
   "days": [
     {
       "day": 1,
@@ -365,7 +365,7 @@
             "Supermodel tour",
             "varying the environment (a dependency slow, not ready or down)"
           ],
-          "status": "assigned"
+          "status": "done"
         },
         {
           "id": "B-fix",
@@ -375,30 +375,60 @@
           "minutes_at_pace": 8,
           "level": 1,
           "new_concepts": [],
-          "status": "assigned"
+          "status": "done"
         }
       ],
       "interview_drill": {
         "angle": "ML/AI system design",
         "question": "Design camera-health monitoring for Watchful: how do you notice a camera that is quietly failing (online, sending heartbeats, but its detections stopped making sense) before Maya does?"
       },
-      "review": "challenges/day-009/REVIEW.md"
+      "review": "challenges/day-009/REVIEW.md",
+      "notes": "All done (merged 2026-12-22, PR #33). C-explore: 5 notes, full PROOF, bug #34 (stalled shows Unavailable) is works-as-specified: ingest-api answers 503 after its own 0.8 s budget; the 'why' idea parked in lean-inception. B-fix clean (28 tests green), day 008 b-fix answer sheet opened first. Reported 60 for C (box 20) plus 29.5 commit minutes for B-fix; no timer; energy low, clarity 1: texts too long. Warm-up not done. Levels unchanged."
+    },
+    {
+      "day": 10,
+      "date": "2026-12-22",
+      "theme": "The home page, checked by a robot",
+      "feature_wave": 1,
+      "challenges": [
+        {
+          "id": "C",
+          "track": "cloud-devops-ai",
+          "title": "First Playwright + playwright-bdd @smoke scenario: the home page shows ingest-api as unavailable when it can't be reached (drill: the feature file; challenge: the Then steps)",
+          "feature": "F2 (wave 1), J1",
+          "openspec_change": "add-home-smoke-scenario",
+          "minutes_at_pace": 23,
+          "level": 2,
+          "new_concepts": [
+            "Gherkin feature file and step definitions (BDD)",
+            "web-first (auto-retrying) assertion"
+          ],
+          "status": "assigned",
+          "drill_status": "assigned"
+        }
+      ],
+      "interview_drill": {
+        "angle": "full stack",
+        "question": "Your page shows a placeholder first, then the real data from a slow service. How do you write an e2e test for it that is never flaky?"
+      },
+      "review": "challenges/day-010/REVIEW.md"
     }
   ],
   "carry_over": [
-    "C: tests/e2e with Playwright and playwright-bdd, first @smoke scenario on the home page (replaces check-home.sh), seeded from the day 009 session bugs, in 30-minute parts -> day 010",
+    "C: e2e part 2: the healthy scenario, with the suite starting ingest-api (webServer list), then the suite in CircleCI",
     "A: CameraHeartbeat event v1 (F1/F3), level 2, with a guided wiring step",
-    "C: first CircleCI pipeline (lint -> unit tests, JUnit + CTRF); needs a CircleCI account",
-    "A housekeeping: tests/test_contract.py needs types-PyYAML for mypy --strict on the tests (mentor)"
+    "C: first CircleCI pipeline (lint -> unit tests -> e2e @smoke, JUnit + CTRF; production build of the dashboard); needs a CircleCI account",
+    "A housekeeping: tests/test_contract.py needs types-PyYAML for mypy --strict on the tests (mentor)",
+    "#34: the learner decides: close as works-as-specified, or keep"
   ],
   "skills_to_reinforce": [
-    "lab start: days 006, 007 and 008 have no timer, so their split is a guess",
-    "a new helper replaces the old value in the caller; delete the line it makes unnecessary",
-    "after changing a value, re-read the whole paragraph of docs around it (third README drift)",
-    "one setting per value (no second env var for the same address)",
-    "see every new test red once (break the code on purpose if it is green at once)",
-    "warm-up at most 15 minutes (days 007: 30, 008: 60), then lab start",
-    "write the docs step yourself; ask an AI helper to explain or review, and say in lab feedback what it did"
+    "keep texts short: one idea per step, 1-2 lines each (learner feedback day 009)",
+    "lab start first, so the timer measures (days 006-009 have no timer)",
+    "times in exploratory session notes (19:02 ...)",
+    "a timeout in a chain of services: who gives up first, and what they answer",
+    "see every new test red once (break the code on purpose)",
+    "warm-up at most 15 minutes, then lab start",
+    "one setting per value"
   ],
   "accounts_needed": {
     "circleci": "needed soon in Phase 0 (sign in with GitHub, enable this repo)",
@@ -432,7 +462,7 @@
       "B": 1,
       "C": 2
     },
-    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix. Day 003 review (2026-12-02): drill A partial (label words, partly my instruction), A done without hints, C-fix not saved; pace factor 6.7, plan_with 5.6; warm-up took 80 min, so it's cut to 6+6+1 items with one-line explanations. Levels unchanged (A 1, B 1, C 3). Day 004 review (2026-12-08): drill A and A done without hints (A up to level 2); C-explore and C-fix not started; no timer or feedback; pace factor 6.7, plan_with 6.2. Day 005 planned at 6.2: C-fix, the carried session, and one guided B with its drill (58 min). Day 005 review (2026-12-10): C-fix partial (my unclear instruction, finished by the mentor), C-explore done but thin, drill B and B done (clarity 2, stuck at step 2); day factor 4.5, coding factor 13.5; warm-up 60 min. C down to 2. Day 006 planned at a coding factor of 9.0: B-fix, A with drill, C (54 min). Day 006 review (2026-12-16): all done, one contract slip; no timer or feedback, pace factor 14.5 from commits. Levels unchanged (A 2, B 1, C 2; A and C one clean challenge from level 3). Day 007 planned at a coding factor of 12: A-fix, B with drill (51 min). 2026-12-17: the learner set the daily target to 30 minutes at their pace, drills included (it was 60). Day 007 review (2026-12-17): all done plus Day 008's part in one sitting, 120 min, difficulty 5, clarity 1; pace 28.2, plan_with 15.7; found the build-time freeze himself (connection()). Levels unchanged (A 2, B 1, C 2). Day 008 planned at 16: B-fix, drill A and A (28 min). Day 008 review (2026-12-18): all done, red commits first; B-fix left a second env var and a README sentence; A's first green kept the old list (caught by the next test); arc42 by an AI helper; 137 min for a 28-min plan, warm-up 60; pace 34.2 (expert minutes re-estimated), plan_with 25.6. Levels unchanged (A 2, B 1, C 2). Day 009 planned: a 20-min time-boxed session plus an 8-min B-fix.",
+    "notes": "Day 001 feedback (2026-11-27): the compact instructions were too dense for a first TDD project. Start every track guided (docs/learning/README.md) and fade the scaffolding as reviews show progress. Day 001 review (2026-11-29): A done with one must-fix, B partial, C done; pace factor 2.0. Levels unchanged. Day 002 review (2026-12-01): A partial, B done, C done; pace factor 5.2 vs expert (the plan wrongly used 2.0 vs expert). C up to level 3. Day 003 planned at 5.0: one guided challenge plus a small fix. Day 003 review (2026-12-02): drill A partial (label words, partly my instruction), A done without hints, C-fix not saved; pace factor 6.7, plan_with 5.6; warm-up took 80 min, so it's cut to 6+6+1 items with one-line explanations. Levels unchanged (A 1, B 1, C 3). Day 004 review (2026-12-08): drill A and A done without hints (A up to level 2); C-explore and C-fix not started; no timer or feedback; pace factor 6.7, plan_with 6.2. Day 005 planned at 6.2: C-fix, the carried session, and one guided B with its drill (58 min). Day 005 review (2026-12-10): C-fix partial (my unclear instruction, finished by the mentor), C-explore done but thin, drill B and B done (clarity 2, stuck at step 2); day factor 4.5, coding factor 13.5; warm-up 60 min. C down to 2. Day 006 planned at a coding factor of 9.0: B-fix, A with drill, C (54 min). Day 006 review (2026-12-16): all done, one contract slip; no timer or feedback, pace factor 14.5 from commits. Levels unchanged (A 2, B 1, C 2; A and C one clean challenge from level 3). Day 007 planned at a coding factor of 12: A-fix, B with drill (51 min). 2026-12-17: the learner set the daily target to 30 minutes at their pace, drills included (it was 60). Day 007 review (2026-12-17): all done plus Day 008's part in one sitting, 120 min, difficulty 5, clarity 1; pace 28.2, plan_with 15.7; found the build-time freeze himself (connection()). Levels unchanged (A 2, B 1, C 2). Day 008 planned at 16: B-fix, drill A and A (28 min). Day 008 review (2026-12-18): all done, red commits first; B-fix left a second env var and a README sentence; A's first green kept the old list (caught by the next test); arc42 by an AI helper; 137 min for a 28-min plan, warm-up 60; pace 34.2 (expert minutes re-estimated), plan_with 25.6. Levels unchanged (A 2, B 1, C 2). Day 009 planned: a 20-min time-boxed session plus an 8-min B-fix. Day 009 review (2026-12-22): both done; #34 works as specified (explained with a sequence diagram); energy low, clarity 1, 'texts too long': day 010 texts halved. Pace: C 3.0 vs its box, B-fix 29.5; plan_with 22.2. Levels unchanged. Day 010 planned: one track, drill C (8) + C (15), e2e setup committed by the mentor.",
     "target_minutes_per_day": 30
   },
   "planned_next": [

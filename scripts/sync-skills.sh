@@ -7,6 +7,8 @@
 # The skills repo is public, so this needs no repo attachment or token: an anonymous
 # `git clone` over HTTPS is enough. Content is compared, not just commit ids: a merge
 # commit on the skills repo with identical files only moves the pointer in .lab/skills.json.
+# Lab-only skills (the "local" list in .lab/skills.json, such as lab-tutor) live only in this
+# repo: they are left out of the comparison and kept when the shared skills are copied.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -16,6 +18,9 @@ case "$url" in
   "" | *) url="https://github.com/doikenichi/spec-driven-tdd-agent-skills" ;;
 esac
 current="$(python3 -c "import json;print(json.load(open('.lab/skills.json')).get('commit',''))")"
+read -r -a local_skills <<<"$(python3 -c "import json;print(' '.join(json.load(open('.lab/skills.json')).get('local',[])))")"
+excludes=()
+for name in "${local_skills[@]}"; do excludes+=(-x "$name"); done
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 git clone --quiet --depth 1 "$url" "$tmp/repo"
@@ -23,7 +28,7 @@ head="$(git -C "$tmp/repo" rev-parse HEAD)"
 
 differs=0
 for dir in .claude/skills .agents/skills; do
-  if ! diff -rq "$tmp/repo/skills" "$dir" >/dev/null 2>&1; then differs=1; echo "content differs: $dir"; fi
+  if ! diff -rq "${excludes[@]}" "$tmp/repo/skills" "$dir" >/dev/null 2>&1; then differs=1; echo "content differs: $dir"; fi
 done
 
 if [ "${1:-}" = "--check" ]; then
@@ -33,7 +38,12 @@ if [ "${1:-}" = "--check" ]; then
 fi
 
 for dir in .claude/skills .agents/skills; do
+  mkdir -p "$tmp/keep/$dir"
+  for name in "${local_skills[@]}"; do
+    if [ -d "$dir/$name" ]; then cp -r "$dir/$name" "$tmp/keep/$dir/"; fi
+  done
   rm -rf "$dir"; mkdir -p "$dir"; cp -r "$tmp/repo/skills/." "$dir/"
+  cp -r "$tmp/keep/$dir/." "$dir/"
 done
 python3 - "$head" <<'PY'
 import json, sys

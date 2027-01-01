@@ -5,5 +5,9 @@
     ".claude/skills",
     ".agents/skills"
   ],
-  "update_command": "npx skills add doikenichi/spec-driven-tdd-agent-skills --all -a claude-code -a codex"
+  "update_command": "npx skills add doikenichi/spec-driven-tdd-agent-skills --all -a claude-code -a codex",
+  "local": [
+    "lab-tutor"
+  ],
+  "local_note": "Lab-only skills, edited in this repo (not in the skills repo). scripts/sync-skills.sh keeps them and leaves them out of its comparison."
 }

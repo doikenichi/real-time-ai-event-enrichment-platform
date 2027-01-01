@@ -74,11 +74,16 @@ Aim for about 2 minutes spoken. Use STAR (Situation, Task, Action, Result) for b
 | A tautological test found and fixed: the expected value now comes from the spec, not the code (planned) | `web/dashboard/lib/service-address.test.ts` (day 008 B-fix) |
 | A negative test (no log written) made red first, plus mutation testing by hand (planned) | `services/ingest-api/tests/test_events_api.py`, `test_rejections.py` (day 008) |
 | A slow or unreachable dependency simulated with an injected fake (`vi.fn`), no real timeouts in unit tests | `web/dashboard/lib/fetch-service-state.test.ts` (day 005) |
+| Exploratory session varying a dependency (ready, slow, stalled, not ready, down); a suspected bug traced to a 503 inside the readiness budget (works as specified) | `docs/testing/exploratory/sessions/day-009.md`, issue #34 (day 009) |
+| First BDD e2e scenario in a real browser: same name as the spec scenario, `@smoke`, web-first assertion through the "Unknown" placeholder (planned) | `tests/e2e/features/home.feature`, `tests/e2e/steps/dashboard.steps.ts` (day 010) |
 
 ---
 
 ## Practice answers
 Write your drill answers here, newest first. The mentor reviews them in the next day's `REVIEW.md`.
+
+### Day 010 (full stack): a placeholder first, then slow real data: an e2e test that is never flaky?
+> *Your answer here.*
 
 ### Day 009 (ML/AI system design): notice a camera that is quietly failing, before Maya does?
 > A heartbeat only proves the camera is on, not that it sees anything useful, so I watch the detections themselves.
@@ -162,6 +167,7 @@ Write your drill answers here, newest first. The mentor reviews them in the next
 - A producer sends your API an event with a field your schema doesn't define, such as `face_embedding`. Reject, ignore or strip it? How do you decide, and how do you test it? *(Day 002)*
 - A teammate wants to debug refused events by logging the whole request body at `DEBUG`, "only in development". What do you say, and how do you make the safe path the easy one? *(Day 004)*
 - Your page needs data from a service that sometimes takes a second, and is sometimes down. What does the user see in each case, and where does the code decide it? *(Day 007)*
+- Your page shows a placeholder first, then the real data from a slow service. How do you write an e2e test for it that is never flaky? (web-first assertions that retry, user-facing locators, a controlled dependency, no sleeps) *(Day 010)*
 - How would you design an idempotent API?
 - How do you choose a Kafka partition key, and what goes wrong with a bad one?
 - How do you stream live updates to a web UI (SSE vs WebSockets), and how do you test it?

@@ -1,0 +1,19 @@
+{
+  "name": "e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end BDD scenarios for Watchful (ADR-0014): Playwright and playwright-bdd",
+  "scripts": {
+    "test": "bddgen && playwright test",
+    "smoke": "bddgen && playwright test --grep @smoke",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "playwright-bdd": "10.0.0",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

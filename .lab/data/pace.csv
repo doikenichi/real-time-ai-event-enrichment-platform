@@ -53,3 +53,7 @@ day,challenge,recorded_at,prs,status,expert_minutes,planned_pace_factor,planned_
 8,A,2026-12-18T23:44:21Z,31,done,2,16.0,12,85,48,85,reported,42.5,"expert re-estimated 0.75->2; difficulty 3, clarity 2; stuck wiring the helper into the handler; arc42 step done by an AI helper; red commit"
 9,C-explore,2026-12-18T23:48:17Z,,,20,25.6,20,,,,,,"planned only; time-boxed session, planned at its box"
 9,B-fix,2026-12-18T23:48:17Z,,,0.3,25.6,8,,,,,,planned only; refactor plus README sentence
+9,C-explore,2026-12-22T23:58:35Z,33,done,20,25.6,20,60,33,60,reported,3.0,"time-boxed session, factor vs the 20-min box; energy low, clarity 1 (texts too long); setup 40%; bug #34 is works-as-specified"
+9,B-fix,2026-12-22T23:58:35Z,33,done,1,25.6,8,,29.5,29.5,commits,29.5,expert re-estimated 0.3->1; 03:45-04:14 UTC; opened day 008 b-fix answer sheet first; no feedback row; no timer
+10,drill-C,2026-12-22T23:58:39Z,,,0.35,22.2,8,,,,,,"planned only; Gherkin feature file, first e2e"
+10,C,2026-12-22T23:58:39Z,,,0.7,22.2,15,,,,,,"planned only; two Then steps, break on purpose, spec tag; setup committed by the mentor"

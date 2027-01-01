@@ -3,9 +3,9 @@
 #
 #   lab start [NNN]       switch to lab/day-NNN (create it from main if new) and start the timer
 #   lab pull              bring in the mentor's latest changes to your day branch (git pull --rebase)
-#   lab test a|b [filter] run the tests once (filter = part of a test name)
+#   lab test a|b|e2e [f]  run the tests once (filter = part of a test name; e2e: a tag like @smoke)
 #   lab watch a|b         re-run the tests on every save (stop with Ctrl+C)
-#   lab check a|b         auto-fix formatting and lint, then type-check
+#   lab check a|b|e2e     auto-fix formatting and lint, then type-check (e2e: type-check only)
 #   lab save "message"    commit everything as "day-NNN: message"
 #   lab stop              stop the timer; the session goes into .lab/data/sessions.csv
 #   lab finish            stop the timer, push, and open (or show) the PR into main
@@ -98,7 +98,8 @@ cmd_test() {
   case "${1:-}" in
     a) uv run --package ingest-api pytest services/ingest-api -q ${2:+-k "$2"} ;;
     b) pnpm --dir web/dashboard exec vitest --run ${2:+"$2"} ;;
-    *) die "usage: lab test a|b [filter]" ;;
+    e2e) pnpm --dir tests/e2e exec bddgen && pnpm --dir tests/e2e exec playwright test ${2:+--grep "$2"} ;;
+    *) die "usage: lab test a|b|e2e [filter]" ;;
   esac
 }
 
@@ -122,7 +123,8 @@ cmd_check() {
       pnpm --dir web/dashboard exec tsc --noEmit
       pnpm --dir web/dashboard lint
       ;;
-    *) die "usage: lab check a|b" ;;
+    e2e) pnpm --dir tests/e2e exec tsc --noEmit ;;
+    *) die "usage: lab check a|b|e2e" ;;
   esac
 }
 
